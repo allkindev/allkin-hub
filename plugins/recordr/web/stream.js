@@ -1,4 +1,4 @@
-// Worker of the Recordr page: owns the connection to the audio service.
+// Worker of the Recorder: owns the connection to the audio service.
 //
 // It receives the audio straight from the audio thread (a port handed over by
 // the page, see worklet.js), asks Allkin for a listening session with the audio
@@ -8,7 +8,7 @@
 // slowed down, a worker does not, and nothing here may wait on the page —
 // neither the audio, nor the keepalive, nor a reconnection.
 //
-//   page → worker   { type: "start", port, sampleRate, language, model } | "pause" | "resume" | "stop"
+//   page → worker   { type: "start", port, sampleRate, language, model, terms } | "pause" | "resume" | "stop"
 //   worker → page   { type: "state", state, generation }   connecting, live, paused, reconnecting, stopped
 //                   { type: "tokens", final, interim }
 //                   { type: "error", code, … }             always followed by "stopped"
@@ -25,8 +25,8 @@ const FATAL_SESSION = new Set(["no_service", "refused", "unsupported", "outside"
 /** The socket protocols this worker speaks. One per audio provider. */
 const PROTOCOLS = new Set(["soniox"]);
 
-// The page lives under /plugins/<id>/web/: the identifier in that path is the
-// one Allkin knows the plugin by. Absent when the page is opened on the
+// This script is served under /plugins/<id>/web/: the identifier in that path
+// is the one Allkin knows the plugin by. Absent when it is loaded from the
 // service's own port, outside Allkin — nobody to ask a session from, then.
 const pluginId = (self.location.pathname.match(/\/plugins\/([^/]+)\/web\//) ?? [])[1];
 const FATAL_STREAM = new Set([400, 401, 402, 403]);
@@ -34,6 +34,8 @@ const FATAL_STREAM = new Set([400, 401, 402, 403]);
 let audioPort = null;
 let sampleRate = 16000;
 let wanted = { language: "auto", model: "" };
+/** Proper nouns and terms of the trade the provider is told to expect. */
+let terms = [];
 let socket = null;
 let open = false;
 let running = false;
@@ -63,6 +65,7 @@ self.onmessage = (event) => {
     audioPort = message.port;
     sampleRate = message.sampleRate;
     wanted = { language: message.language || "auto", model: message.model || "" };
+    terms = Array.isArray(message.terms) ? message.terms.filter((term) => typeof term === "string" && term.trim()).slice(0, 200) : [];
     running = true;
     audioPort.onmessage = (audio) => onAudio(audio.data);
     void connect();
@@ -134,6 +137,7 @@ async function connect() {
         num_channels: 1,
         enable_speaker_diarization: true,
         ...(session.language && session.language !== "auto" ? { language_hints: [session.language] } : {}),
+        ...(terms.length ? { context: { terms } } : {}),
       })
     );
     open = true;

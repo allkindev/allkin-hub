@@ -1,0 +1,157 @@
+<template data-slot="views">
+  <!-- Recorder: a library of recordings, and one recording opened in it.
+       The page bar changes with what is shown — the library: the search in
+       everything said, a choice among a few (all, with audio, not sent), the
+       labels, the order; a recording: the way back, the search in its text,
+       its actions. Under the body, the recorder while this recording is being
+       made, the player once it is done, or the foot of the library with its
+       counter and "New recording". Icons are filled in by recorder.js from
+       data-rc-icon. -->
+  <div class="rc-view hidden" id="rc-view">
+    <header class="page-bar rc-bar" id="rc-bar-lib">
+      <label class="hub-search rc-search">
+        <span class="rc-icon" data-rc-icon="magnifying-glass" aria-hidden="true"></span>
+        <input type="search" id="rc-q" maxlength="200" autocomplete="off" spellcheck="false" data-i18n-placeholder="plugin.recordr.library.search" data-i18n-aria-label="plugin.recordr.library.search" />
+      </label>
+      <div class="hub-chips rc-filters" id="rc-filters" role="group" data-i18n-aria-label="plugin.recordr.filter.label"></div>
+      <button type="button" class="secondary rc-choice" id="rc-tags" aria-haspopup="menu"><span class="rc-icon" data-rc-icon="tag" aria-hidden="true"></span><span id="rc-tags-label"></span><span class="rc-caret" data-rc-icon="caret-down" aria-hidden="true"></span></button>
+      <span class="rc-gap"></span>
+      <button type="button" class="secondary rc-choice" id="rc-sort" aria-haspopup="menu"><span class="rc-icon" data-rc-icon="sort-ascending" aria-hidden="true"></span><span id="rc-sort-label"></span><span class="rc-caret" data-rc-icon="caret-down" aria-hidden="true"></span></button>
+    </header>
+
+    <header class="page-bar rc-bar hidden" id="rc-bar-open">
+      <button type="button" class="secondary rc-back" id="rc-back"><span class="rc-icon" data-rc-icon="caret-left" aria-hidden="true"></span><span data-i18n="plugin.recordr.library.name"></span></button>
+      <span class="rc-gap"></span>
+      <label class="hub-search rc-search rc-find" role="search">
+        <span class="rc-icon" data-rc-icon="magnifying-glass" aria-hidden="true"></span>
+        <input type="search" id="rc-find" maxlength="200" autocomplete="off" spellcheck="false" data-i18n-placeholder="plugin.recordr.find.placeholder" data-i18n-aria-label="plugin.recordr.find.label" />
+        <span class="rc-find-count" id="rc-find-count"></span>
+      </label>
+      <button type="button" class="secondary rc-sq" id="rc-find-prev" data-rc-icon="caret-up" data-i18n-title="plugin.recordr.find.previous" data-i18n-aria-label="plugin.recordr.find.previous"></button>
+      <button type="button" class="secondary rc-sq" id="rc-find-next" data-rc-icon="caret-down" data-i18n-title="plugin.recordr.find.next" data-i18n-aria-label="plugin.recordr.find.next"></button>
+      <button type="button" class="secondary" id="rc-send" data-i18n-title="plugin.recordr.send.title"><span class="rc-icon" data-rc-icon="robot" aria-hidden="true"></span><span data-i18n="plugin.recordr.send.title"></span></button>
+      <button type="button" class="secondary" id="rc-export" aria-haspopup="menu" data-i18n-title="plugin.recordr.export.title"><span class="rc-icon" data-rc-icon="download-simple" aria-hidden="true"></span><span data-i18n="plugin.recordr.export.title"></span></button>
+      <button type="button" class="secondary rc-sq" id="rc-more" aria-haspopup="menu" data-rc-icon="dots-three" data-i18n-title="plugin.recordr.more" data-i18n-aria-label="plugin.recordr.more"></button>
+    </header>
+
+    <p class="rc-notice hidden" id="rc-notice" role="alert"></p>
+
+    <!-- The library: the recording being made, then the others day by day. -->
+    <div class="rc-body rc-lib" id="rc-lib">
+      <section class="rc-livecard hidden" id="rc-livecard">
+        <div class="rc-livecard-text">
+          <span class="rc-state" id="rc-card-state"><i class="rc-dot"></i><span id="rc-card-state-text"></span></span>
+          <h2 id="rc-card-title"></h2>
+          <p id="rc-card-words"></p>
+        </div>
+        <canvas class="rc-wave rc-wave-card" id="rc-card-wave" aria-hidden="true"></canvas>
+        <time class="rc-clock rc-clock-xl" id="rc-card-clock">00:00</time>
+        <div class="rc-transport">
+          <button type="button" class="secondary rc-round" data-rc-act="mark" data-rc-icon="flag" data-i18n-title="plugin.recordr.marker.add" data-i18n-aria-label="plugin.recordr.marker.add"></button>
+          <button type="button" class="secondary rc-round" data-rc-act="pause" data-rc-icon="pause"></button>
+          <button type="button" class="rc-rec" data-rc-act="stop" data-rc-fill="stop" data-i18n-title="plugin.recordr.record.stop" data-i18n-aria-label="plugin.recordr.record.stop"></button>
+          <button type="button" class="rc-ghost" id="rc-card-open"><span data-i18n="plugin.recordr.open"></span><span class="rc-icon" data-rc-icon="arrow-right" aria-hidden="true"></span></button>
+        </div>
+      </section>
+      <div class="rc-list" id="rc-list"></div>
+    </div>
+
+    <!-- One recording: its head, its voices, its text. -->
+    <div class="rc-body rc-open hidden" id="rc-open">
+      <div class="rc-scroll" id="rc-scroll">
+        <header class="rc-head">
+          <input type="text" class="rc-title" id="rc-title" maxlength="200" autocomplete="off" data-i18n-placeholder="plugin.recordr.title.placeholder" data-i18n-aria-label="plugin.recordr.title.label" />
+          <p class="rc-head-meta" id="rc-head-meta"></p>
+          <div class="rc-voices" id="rc-voices"></div>
+        </header>
+        <section class="rc-script" id="rc-script" aria-live="polite"></section>
+        <div class="rc-script-empty hidden" id="rc-script-empty"></div>
+      </div>
+      <button type="button" class="secondary rc-latest hidden" id="rc-latest"><span class="rc-icon" data-rc-icon="arrow-down" aria-hidden="true"></span><span data-i18n="plugin.recordr.latest"></span></button>
+    </div>
+
+    <!-- The recorder, under the recording being made. -->
+    <footer class="rc-recbar hidden" id="rc-recbar">
+      <span class="rc-state" id="rc-bar-state"><i class="rc-dot"></i><span id="rc-bar-state-text"></span></span>
+      <canvas class="rc-wave rc-wave-bar" id="rc-bar-wave" aria-hidden="true"></canvas>
+      <span class="rc-saved" id="rc-saved"></span>
+      <time class="rc-clock" id="rc-bar-clock">00:00</time>
+      <div class="rc-transport">
+        <button type="button" class="secondary rc-round" data-rc-act="mark" data-rc-icon="flag" data-i18n-title="plugin.recordr.marker.add" data-i18n-aria-label="plugin.recordr.marker.add"></button>
+        <button type="button" class="secondary rc-round" data-rc-act="pause" data-rc-icon="pause"></button>
+        <button type="button" class="rc-rec" data-rc-act="stop" data-rc-fill="stop" data-i18n-title="plugin.recordr.record.stop" data-i18n-aria-label="plugin.recordr.record.stop"></button>
+      </div>
+    </footer>
+
+    <!-- The player of a recording whose audio was kept. -->
+    <footer class="rc-player hidden" id="rc-player">
+      <button type="button" class="secondary rc-round" id="rc-back10" data-rc-icon="arrow-counter-clockwise" data-i18n-title="plugin.recordr.player.back" data-i18n-aria-label="plugin.recordr.player.back"></button>
+      <button type="button" class="rc-play" id="rc-play" data-rc-fill="play"></button>
+      <button type="button" class="secondary rc-round" id="rc-fwd10" data-rc-icon="arrow-clockwise" data-i18n-title="plugin.recordr.player.forward" data-i18n-aria-label="plugin.recordr.player.forward"></button>
+      <time class="rc-clock rc-clock-sm" id="rc-pos">00:00</time>
+      <div class="rc-track" id="rc-track" role="slider" tabindex="0" aria-valuemin="0" data-i18n-aria-label="plugin.recordr.player.position">
+        <canvas class="rc-wave rc-wave-player" id="rc-track-wave" aria-hidden="true"></canvas>
+        <div class="rc-track-marks" id="rc-track-marks"></div>
+      </div>
+      <time class="rc-clock rc-clock-sm rc-dim" id="rc-total">00:00</time>
+      <button type="button" class="secondary rc-choice rc-speed" id="rc-speed" aria-haspopup="menu" data-i18n-title="plugin.recordr.player.speed"><span id="rc-speed-label">1×</span><span class="rc-caret" data-rc-icon="caret-down" aria-hidden="true"></span></button>
+      <audio id="rc-audio" preload="metadata"></audio>
+    </footer>
+
+    <div class="page-foot rc-foot" id="rc-foot">
+      <span class="page-foot-meta" id="rc-count" role="status"></span>
+      <div class="page-foot-actions">
+        <button type="button" class="page-foot-primary" id="rc-new"><span class="rc-icon rc-icon-rec" data-rc-fill="record" aria-hidden="true"></span><span class="page-bar-label" data-i18n="plugin.recordr.new.title"></span></button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template data-slot="body">
+  <!-- "New recording": where the sound comes from, what is kept, what is done
+       at the end. The rows are built by recorder.js. -->
+  <div class="modal-backdrop rc-backdrop hidden" id="rc-new-modal" role="dialog" aria-modal="true" aria-labelledby="rc-new-title">
+    <div class="modal modal-wide rc-modal">
+      <div class="modal-head">
+        <span class="modal-icon" id="rc-new-icon" aria-hidden="true"></span>
+        <h2 class="modal-title" id="rc-new-title" data-i18n="plugin.recordr.new.title"></h2>
+        <button type="button" class="secondary modal-close" data-rc-icon="x" data-i18n-title="plugin.recordr.close" data-i18n-aria-label="plugin.recordr.close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="rc-set" id="rc-new-body"></div>
+      </div>
+      <div class="modal-foot">
+        <span class="modal-foot-aside rc-foot-note"><span class="rc-icon" data-rc-icon="info" aria-hidden="true"></span><span data-i18n="plugin.recordr.new.kept"></span></span>
+        <button type="button" class="secondary modal-cancel" data-i18n="plugin.recordr.cancel"></button>
+        <button type="button" class="rc-lit" id="rc-new-start"><span class="rc-icon rc-icon-rec" data-rc-fill="record" aria-hidden="true"></span><span data-i18n="plugin.recordr.record.start"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- "Send to an agent": to whom, to do what, what leaves. -->
+  <div class="modal-backdrop rc-backdrop hidden" id="rc-send-modal" role="dialog" aria-modal="true" aria-labelledby="rc-send-title">
+    <form class="modal rc-modal rc-modal-send" id="rc-send-form" novalidate>
+      <div class="modal-head">
+        <h2 class="modal-title" id="rc-send-title" data-i18n="plugin.recordr.send.title"></h2>
+        <span class="modal-head-meta" id="rc-send-what"></span>
+        <button type="button" class="secondary modal-close" data-rc-icon="x" data-i18n-title="plugin.recordr.close" data-i18n-aria-label="plugin.recordr.close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="rc-sendbody">
+          <div class="rc-send-label" data-i18n="plugin.recordr.send.to"></div>
+          <div class="rc-send-agents" id="rc-send-agents" role="radiogroup"></div>
+          <div class="rc-send-label" data-i18n="plugin.recordr.send.what"></div>
+          <div class="rc-asks" id="rc-send-asks"></div>
+          <textarea class="rc-send-request" id="rc-send-request" rows="4" maxlength="2000" data-i18n-aria-label="plugin.recordr.send.request"></textarea>
+          <div class="rc-send-label" data-i18n="plugin.recordr.send.parts"></div>
+          <div class="rc-parts" id="rc-send-parts"></div>
+          <p class="rc-note"><span class="rc-icon" data-rc-icon="info" aria-hidden="true"></span><span data-i18n="plugin.recordr.send.note"></span></p>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="secondary modal-cancel" data-i18n="plugin.recordr.cancel"></button>
+        <button type="submit" class="rc-lit" id="rc-send-go"><span class="rc-icon" data-rc-icon="paper-plane-tilt" aria-hidden="true"></span><span id="rc-send-go-label"></span></button>
+      </div>
+    </form>
+  </div>
+</template>

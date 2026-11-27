@@ -1,10 +1,17 @@
 {
-  "name": "Recordr",
-  "version": "1.0.10",
-  "description": "Écoute le micro, transcrit ce qui se dit au fil de la parole et distingue les interlocuteurs. La reconnaissance est faite par le service audio que vous choisissez.",
+  "name": "Recorder",
+  "version": "1.0.11",
+  "description": "Enregistre une réunion, un appel ou une note, écrit ce qui se dit au fil de la parole et distingue les interlocuteurs. L'audio peut être gardé pour réécouter ; chaque enregistrement se retrouve par ses mots, ses étiquettes et ses marqueurs, et s'envoie à un agent pour un compte rendu. La reconnaissance est faite par le service audio que vous choisissez.",
   "author": "Allkin",
   "permissions": [
-    { "id": "network", "reason": "Écoute sur un port local pour servir sa page dans Allkin. L'audio part du navigateur directement chez le service audio choisi, avec une clé temporaire qu'Allkin lui demande." }
+    {
+      "id": "network",
+      "reason": "Écoute sur un port local pour garder les enregistrements. L'audio à transcrire part du navigateur directement chez le service audio choisi, avec une clé temporaire qu'Allkin lui demande."
+    },
+    {
+      "id": "interface",
+      "reason": "Ajoute la page de Recorder à Allkin : son onglet et son entrée dans la fenêtre Système."
+    }
   ],
   "settings": [
     {
@@ -13,7 +20,7 @@
       "type": "number",
       "default": 9330,
       "required": true,
-      "help": "Port d'écoute du service, sur 127.0.0.1 uniquement : la page passe par Allkin."
+      "help": "Port d'écoute du service, sur 127.0.0.1 uniquement : la page d'Allkin lui parle par Allkin."
     },
     {
       "key": "audioService",
@@ -22,20 +29,6 @@
       "capability": "speech",
       "required": true,
       "help": "Le service connecté qui transcrit la parole. Il s'ajoute dans Services (Soniox) ; sa clé reste dans Allkin, l'intégration ne la voit jamais."
-    },
-    {
-      "key": "language",
-      "label": "Langue parlée",
-      "type": "select",
-      "default": "auto",
-      "options": [
-        { "value": "auto", "label": "Automatique" },
-        { "value": "fr", "label": "Français" },
-        { "value": "en", "label": "English" },
-        { "value": "es", "label": "Español" },
-        { "value": "de", "label": "Deutsch" }
-      ],
-      "help": "Indiquée, elle améliore la reconnaissance. « Automatique » laisse le service la reconnaître, y compris quand elle change en cours de route."
     },
     {
       "key": "model",
@@ -47,50 +40,98 @@
   ],
   "service": {
     "command": "node",
-    "args": ["server.mjs"]
+    "args": [
+      "server.mjs"
+    ]
   },
   "web": {
     "portSetting": "port",
     "path": "/"
   },
+  "ui": {
+    "apiVersion": 1,
+    "provides": [
+      "recorder"
+    ],
+    "html": [
+      "view.html"
+    ],
+    "styles": [
+      "recorder.css"
+    ],
+    "scripts": [
+      "locales.js",
+      "recorder.js"
+    ]
+  },
   "locales": {
     "en": {
-      "name": "Recordr",
-      "description": "Listens to the microphone, transcribes what is said as it is spoken and tells the speakers apart. Recognition is done by the audio service you choose.",
+      "name": "Recorder",
+      "description": "Records a meeting, a call or a note, writes what is said as it is spoken and tells the speakers apart. The audio can be kept to listen again; each recording is found again by its words, its labels and its markers, and goes to an agent for a report. Recognition is done by the audio service you choose.",
       "permissions": {
-        "network": "Listens on a local port to serve its page in Allkin. The audio goes from the browser straight to the chosen audio service, with a temporary key Allkin asks it for."
+        "network": "Listens on a local port to keep the recordings. The audio to transcribe goes from the browser straight to the chosen audio service, with a temporary key Allkin asks it for.",
+        "interface": "Adds Recorder's page to Allkin: its tab and its entry in the System window."
       },
       "settings": {
-        "port": { "label": "Local port", "help": "The port the service listens on, on 127.0.0.1 only: the page goes through Allkin." },
-        "audioService": { "label": "Audio service", "help": "The connected service that transcribes speech. It is added in Services (Soniox); its key stays in Allkin, the integration never sees it." },
-        "language": { "label": "Spoken language", "help": "Given, it improves recognition. “Automatic” lets the service recognise it, including when it changes along the way.", "options": { "auto": "Automatic", "fr": "Français", "en": "English", "es": "Español", "de": "Deutsch" } },
-        "model": { "label": "Model", "placeholder": "the service's own", "help": "Empty = the audio service's default real-time model. Only to fill in to impose another one." }
+        "port": {
+          "label": "Local port",
+          "help": "The port the service listens on, on 127.0.0.1 only: Allkin's page talks to it through Allkin."
+        },
+        "audioService": {
+          "label": "Audio service",
+          "help": "The connected service that transcribes speech. It is added in Services (Soniox); its key stays in Allkin, the integration never sees it."
+        },
+        "model": {
+          "label": "Model",
+          "placeholder": "the service's own",
+          "help": "Empty = the audio service's default real-time model. Only to fill in to impose another one."
+        }
       }
     },
     "es": {
-      "name": "Recordr",
-      "description": "Escucha el micrófono, transcribe lo que se dice a medida que se habla y distingue a los interlocutores. El reconocimiento lo hace el servicio de audio que elijas.",
+      "name": "Recorder",
+      "description": "Graba una reunión, una llamada o una nota, escribe lo que se dice a medida que se habla y distingue a los interlocutores. El audio puede guardarse para volver a escuchar; cada grabación se encuentra por sus palabras, sus etiquetas y sus marcadores, y se envía a un agente para un informe. El reconocimiento lo hace el servicio de audio que elijas.",
       "permissions": {
-        "network": "Escucha en un puerto local para servir su página en Allkin. El audio va del navegador directamente al servicio de audio elegido, con una clave temporal que Allkin le pide."
+        "network": "Escucha en un puerto local para guardar las grabaciones. El audio que se transcribe va del navegador directamente al servicio de audio elegido, con una clave temporal que Allkin le pide.",
+        "interface": "Añade la página de Recorder a Allkin: su pestaña y su entrada en la ventana Sistema."
       },
       "settings": {
-        "port": { "label": "Puerto local", "help": "Puerto en el que escucha el servicio, solo en 127.0.0.1: la página pasa por Allkin." },
-        "audioService": { "label": "Servicio de audio", "help": "El servicio conectado que transcribe la voz. Se añade en Servicios (Soniox); su clave se queda en Allkin, la integración nunca la ve." },
-        "language": { "label": "Idioma hablado", "help": "Indicado, mejora el reconocimiento. «Automático» deja que el servicio lo reconozca, incluso cuando cambia sobre la marcha.", "options": { "auto": "Automático", "fr": "Français", "en": "English", "es": "Español", "de": "Deutsch" } },
-        "model": { "label": "Modelo", "placeholder": "el del servicio", "help": "Vacío = el modelo en tiempo real por defecto del servicio de audio. Solo se rellena para imponer otro." }
+        "port": {
+          "label": "Puerto local",
+          "help": "Puerto en el que escucha el servicio, solo en 127.0.0.1: la página de Allkin le habla a través de Allkin."
+        },
+        "audioService": {
+          "label": "Servicio de audio",
+          "help": "El servicio conectado que transcribe la voz. Se añade en Servicios (Soniox); su clave se queda en Allkin, la integración nunca la ve."
+        },
+        "model": {
+          "label": "Modelo",
+          "placeholder": "el del servicio",
+          "help": "Vacío = el modelo en tiempo real por defecto del servicio de audio. Solo se rellena para imponer otro."
+        }
       }
     },
     "de": {
-      "name": "Recordr",
-      "description": "Hört dem Mikrofon zu, schreibt mit, was gesagt wird, während gesprochen wird, und unterscheidet die Sprecher. Die Erkennung übernimmt der Audiodienst, den du wählst.",
+      "name": "Recorder",
+      "description": "Nimmt eine Besprechung, einen Anruf oder eine Notiz auf, schreibt mit, was gesagt wird, und unterscheidet die Sprecher. Der Ton kann zum Wiederanhören behalten werden; jede Aufnahme findet sich über ihre Wörter, ihre Etiketten und ihre Marker wieder und geht für ein Protokoll an einen Agenten. Die Erkennung übernimmt der Audiodienst, den du wählst.",
       "permissions": {
-        "network": "Lauscht auf einem lokalen Port, um seine Seite in Allkin auszuliefern. Der Ton geht vom Browser direkt zum gewählten Audiodienst, mit einem temporären Schlüssel, den Allkin dort anfordert."
+        "network": "Lauscht auf einem lokalen Port, um die Aufnahmen aufzubewahren. Der zu transkribierende Ton geht vom Browser direkt zum gewählten Audiodienst, mit einem temporären Schlüssel, den Allkin dort anfordert.",
+        "interface": "Fügt Allkin die Seite von Recorder hinzu: ihren Tab und ihren Eintrag im Systemfenster."
       },
       "settings": {
-        "port": { "label": "Lokaler Port", "help": "Der Port, auf dem der Dienst lauscht, nur auf 127.0.0.1: Die Seite läuft über Allkin." },
-        "audioService": { "label": "Audiodienst", "help": "Der verbundene Dienst, der Sprache transkribiert. Er wird unter Dienste hinzugefügt (Soniox); sein Schlüssel bleibt in Allkin, die Integration sieht ihn nie." },
-        "language": { "label": "Gesprochene Sprache", "help": "Angegeben verbessert sie die Erkennung. „Automatisch“ lässt den Dienst sie erkennen, auch wenn sie unterwegs wechselt.", "options": { "auto": "Automatisch", "fr": "Français", "en": "English", "es": "Español", "de": "Deutsch" } },
-        "model": { "label": "Modell", "placeholder": "das des Dienstes", "help": "Leer = das Standard-Echtzeitmodell des Audiodienstes. Nur ausfüllen, um ein anderes vorzugeben." }
+        "port": {
+          "label": "Lokaler Port",
+          "help": "Der Port, auf dem der Dienst lauscht, nur auf 127.0.0.1: Allkins Seite spricht über Allkin mit ihm."
+        },
+        "audioService": {
+          "label": "Audiodienst",
+          "help": "Der verbundene Dienst, der Sprache transkribiert. Er wird unter Dienste hinzugefügt (Soniox); sein Schlüssel bleibt in Allkin, die Integration sieht ihn nie."
+        },
+        "model": {
+          "label": "Modell",
+          "placeholder": "das des Dienstes",
+          "help": "Leer = das Standard-Echtzeitmodell des Audiodienstes. Nur ausfüllen, um ein anderes vorzugeben."
+        }
       }
     }
   }

@@ -277,64 +277,71 @@
     },
     {
       "id": "recordr",
-      "name": "Recordr",
-      "version": "1.0.10",
-      "description": "Écoute le micro, transcrit ce qui se dit au fil de la parole et distingue les interlocuteurs. La reconnaissance est faite par le service audio que vous choisissez.",
+      "name": "Recorder",
+      "version": "1.0.11",
+      "description": "Enregistre une réunion, un appel ou une note, écrit ce qui se dit au fil de la parole et distingue les interlocuteurs. L'audio peut être gardé pour réécouter ; chaque enregistrement se retrouve par ses mots, ses étiquettes et ses marqueurs, et s'envoie à un agent pour un compte rendu. La reconnaissance est faite par le service audio que vous choisissez.",
       "author": "Allkin",
       "permissions": [
         {
           "id": "network",
-          "reason": "Écoute sur un port local pour servir sa page dans Allkin. L'audio part du navigateur directement chez le service audio choisi, avec une clé temporaire qu'Allkin lui demande."
+          "reason": "Écoute sur un port local pour garder les enregistrements. L'audio à transcrire part du navigateur directement chez le service audio choisi, avec une clé temporaire qu'Allkin lui demande."
+        },
+        {
+          "id": "interface",
+          "reason": "Ajoute la page de Recorder à Allkin : son onglet et son entrée dans la fenêtre Système."
         }
       ],
       "service": true,
       "web": true,
-      "ui": false,
+      "ui": true,
       "icon": "icon.svg",
       "updatedAt": "2026-11-15T10:10:43+01:00",
       "locales": {
         "en": {
-          "name": "Recordr",
-          "description": "Listens to the microphone, transcribes what is said as it is spoken and tells the speakers apart. Recognition is done by the audio service you choose.",
+          "name": "Recorder",
+          "description": "Records a meeting, a call or a note, writes what is said as it is spoken and tells the speakers apart. The audio can be kept to listen again; each recording is found again by its words, its labels and its markers, and goes to an agent for a report. Recognition is done by the audio service you choose.",
           "permissions": {
-            "network": "Listens on a local port to serve its page in Allkin. The audio goes from the browser straight to the chosen audio service, with a temporary key Allkin asks it for."
+            "network": "Listens on a local port to keep the recordings. The audio to transcribe goes from the browser straight to the chosen audio service, with a temporary key Allkin asks it for.",
+            "interface": "Adds Recorder's page to Allkin: its tab and its entry in the System window."
           }
         },
         "es": {
-          "name": "Recordr",
-          "description": "Escucha el micrófono, transcribe lo que se dice a medida que se habla y distingue a los interlocutores. El reconocimiento lo hace el servicio de audio que elijas.",
+          "name": "Recorder",
+          "description": "Graba una reunión, una llamada o una nota, escribe lo que se dice a medida que se habla y distingue a los interlocutores. El audio puede guardarse para volver a escuchar; cada grabación se encuentra por sus palabras, sus etiquetas y sus marcadores, y se envía a un agente para un informe. El reconocimiento lo hace el servicio de audio que elijas.",
           "permissions": {
-            "network": "Escucha en un puerto local para servir su página en Allkin. El audio va del navegador directamente al servicio de audio elegido, con una clave temporal que Allkin le pide."
+            "network": "Escucha en un puerto local para guardar las grabaciones. El audio que se transcribe va del navegador directamente al servicio de audio elegido, con una clave temporal que Allkin le pide.",
+            "interface": "Añade la página de Recorder a Allkin: su pestaña y su entrada en la ventana Sistema."
           }
         },
         "de": {
-          "name": "Recordr",
-          "description": "Hört dem Mikrofon zu, schreibt mit, was gesagt wird, während gesprochen wird, und unterscheidet die Sprecher. Die Erkennung übernimmt der Audiodienst, den du wählst.",
+          "name": "Recorder",
+          "description": "Nimmt eine Besprechung, einen Anruf oder eine Notiz auf, schreibt mit, was gesagt wird, und unterscheidet die Sprecher. Der Ton kann zum Wiederanhören behalten werden; jede Aufnahme findet sich über ihre Wörter, ihre Etiketten und ihre Marker wieder und geht für ein Protokoll an einen Agenten. Die Erkennung übernimmt der Audiodienst, den du wählst.",
           "permissions": {
-            "network": "Lauscht auf einem lokalen Port, um seine Seite in Allkin auszuliefern. Der Ton geht vom Browser direkt zum gewählten Audiodienst, mit einem temporären Schlüssel, den Allkin dort anfordert."
+            "network": "Lauscht auf einem lokalen Port, um die Aufnahmen aufzubewahren. Der zu transkribierende Ton geht vom Browser direkt zum gewählten Audiodienst, mit einem temporären Schlüssel, den Allkin dort anfordert.",
+            "interface": "Fügt Allkin die Seite von Recorder hinzu: ihren Tab und ihren Eintrag im Systemfenster."
           }
         }
       },
       "files": [
         {
           "path": "README-DE.md",
-          "size": 5969,
-          "sha256": "5920fd1342ab8bea712c20899c5f50d4f277393d25dee953e9e49e0e3ae190ac"
+          "size": 9090,
+          "sha256": "46c68fefa40c1454245bcd10a5b3f29fbf6e389a0123909cc14716c006a2edd7"
         },
         {
           "path": "README-ES.md",
-          "size": 5752,
-          "sha256": "8feacd15860cb29759688ad5a733d3967ca522b907afc1c495e608ac66c55e6a"
+          "size": 8807,
+          "sha256": "81343fd12901d5723d699b62310075adc69fd56ecfde2973dc86a1065c72909f"
         },
         {
           "path": "README-FR.md",
-          "size": 5871,
-          "sha256": "ac671c39b247ef61da24594e49df579c88c8d41a7fe0a32bbca59fd30ff5d887"
+          "size": 9122,
+          "sha256": "0ae898480507f3a8bdc7d24d9327dc323f6c3ac63f60d8bb189613468f52bb4b"
         },
         {
           "path": "README.md",
-          "size": 5406,
-          "sha256": "1c85f7a7e64f7ebc20b063e1c89da1d38fe430f5be3fb5820f3966c66a67042a"
+          "size": 8065,
+          "sha256": "06d1d49eb923b39af05918710fbcf161cd04d60a394017751ca74ec86e1cb22a"
         },
         {
           "path": "icon.svg",
@@ -342,39 +349,49 @@
           "sha256": "998ad1f3720eb2053db5cf6193d376aae1eefd8a65fa35f007559f533a30a261"
         },
         {
+          "path": "locales.js",
+          "size": 62458,
+          "sha256": "0e5fdfeb1bfd41044677cc71dbd2f8fe0e5ee369b58144ae773af173ade071fe"
+        },
+        {
           "path": "plugin.json",
-          "size": 5947,
-          "sha256": "cb1b7c610095066f7956d211019b37aaf6d0d28cb5f8b67e42ab884d87f59cec"
+          "size": 6354,
+          "sha256": "e706113cd86b0cf5b8cc42683abc89f76669c767679c1fc588f7b7e5e2fe5f54"
+        },
+        {
+          "path": "recorder.css",
+          "size": 25836,
+          "sha256": "aee6e5a3dac9b2f32017f275113dbcd5936760935c8ff5a0cf11a3d80b3ee901"
+        },
+        {
+          "path": "recorder.js",
+          "size": 113749,
+          "sha256": "2ee57301c81b45d8427fd299d201000972095dec5557665c089aff1e39d6ce50"
         },
         {
           "path": "server.mjs",
-          "size": 7748,
-          "sha256": "8b1dd43783aa9e8d02aa5849abdf7d673abcfb07cc55c37d2a28b56d477417f4"
+          "size": 19331,
+          "sha256": "e09d8bf7851966924bc77a9b892b91bfb9ca19719101c00553b7e228ac983275"
         },
         {
-          "path": "web/app.js",
-          "size": 53184,
-          "sha256": "c8647ca23c3f7eca0025191a5554303afae0ed3f20aaa92bd229e40fcdcd2038"
+          "path": "view.html",
+          "size": 12102,
+          "sha256": "6f68b4831d928cfcd70b76119bdf2c5b5b2a72878d9a395709aeef76719777a7"
         },
         {
           "path": "web/index.html",
-          "size": 13866,
-          "sha256": "4603519efe813ca1ef76d4363293acbad575c134cc5e72cd7b646b9774edfafa"
+          "size": 795,
+          "sha256": "5cd1a6807fa551b039af79b608245fdb5c2b369968a5dff37359dbb9400f0657"
         },
         {
-          "path": "web/locales.js",
-          "size": 19819,
-          "sha256": "a9ac4e4c9654fd0a452c51b924186fb04d204efb8abdbf94ee366fa292b5b996"
+          "path": "web/page.js",
+          "size": 1216,
+          "sha256": "e1ab106f9aec7f629cda6fee69de0cb94fde97253d8496bddda611ac1bb76527"
         },
         {
           "path": "web/stream.js",
-          "size": 9724,
-          "sha256": "9ef13f676746cf35629f7cf79e2e66d80ed1396dceffdd5df24dca919fb8dd56"
-        },
-        {
-          "path": "web/style.css",
-          "size": 25039,
-          "sha256": "32e3822d8c8a39017120cd1402813f1f48534303228a3e51836fb65f9c7bc782"
+          "size": 10013,
+          "sha256": "ac5a76faa216f549c30acdb4ff948bb5fde49f70c70a49a0001b44c5c0ec6130"
         },
         {
           "path": "web/worklet.js",
