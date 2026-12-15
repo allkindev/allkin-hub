@@ -1,0 +1,183 @@
+{
+  "name": "Pont Telegram",
+  "version": "1.0.9",
+  "description": "Parlez à vos agents depuis Telegram : plusieurs bots, chacun relié à un ou plusieurs agents, gérés depuis une page dédiée — qui peut leur écrire, quel agent répond, les conversations en cours. Les commandes à valider arrivent avec deux boutons.",
+  "author": "Allkin",
+  "permissions": [
+    {
+      "id": "network",
+      "reason": "Interroge l'API de Telegram en continu (long polling) pour chaque bot et y renvoie les réponses des agents ; télécharge les fichiers reçus ; sert l'API de sa page sur un port local, relayée par Allkin."
+    },
+    {
+      "id": "agents",
+      "reason": "Ouvre une conversation avec l'agent de chaque chat par la socket d'Allkin, lui transmet les messages et valide ou refuse ses commandes depuis Telegram."
+    },
+    {
+      "id": "filesystem",
+      "reason": "Dépose les photos et fichiers reçus dans le dossier Upload de l'agent."
+    },
+    {
+      "id": "interface",
+      "reason": "Ajoute la page Telegram à Allkin : la liste des bots, leurs agents, qui peut leur écrire et les conversations en cours, et son entrée dans la fenêtre Système."
+    }
+  ],
+  "settings": [
+    {
+      "key": "port",
+      "label": "Port local",
+      "type": "number",
+      "default": 9340,
+      "required": true,
+      "help": "Le port où le service sert l'API de sa page, sur 127.0.0.1 seulement : la page passe par Allkin."
+    },
+    {
+      "key": "apiBase",
+      "label": "Adresse de l'API Telegram",
+      "type": "text",
+      "default": "https://api.telegram.org",
+      "help": "À ne changer que pour un serveur Bot API auto-hébergé."
+    },
+    {
+      "key": "botToken",
+      "label": "Jeton du bot (ancienne version)",
+      "type": "secret",
+      "help": "Le bot de la version précédente : il est repris une fois dans la page Telegram, où se gèrent désormais les bots. Laissez vide."
+    },
+    {
+      "key": "allowedUsers",
+      "label": "Utilisateurs autorisés (ancienne version)",
+      "type": "text",
+      "help": "Repris une fois avec le bot de la version précédente. Laissez vide : les personnes se gèrent dans la page Telegram."
+    },
+    {
+      "key": "defaultAgent",
+      "label": "Agent par défaut (ancienne version)",
+      "type": "text",
+      "help": "Repris une fois avec le bot de la version précédente. Laissez vide : les agents se choisissent dans la page Telegram."
+    }
+  ],
+  "service": {
+    "command": "node",
+    "args": [
+      "bridge.mjs"
+    ]
+  },
+  "locales": {
+    "en": {
+      "name": "Telegram bridge",
+      "description": "Talk to your agents from Telegram: several bots, each bound to one agent or several, managed from a page of their own — who may write to them, which agent answers, the conversations under way. Commands to approve come with two buttons.",
+      "permissions": {
+        "network": "Polls the Telegram API continuously (long polling) for each bot and sends the agents' answers back; downloads received files; serves its page's API on a local port, relayed by Allkin.",
+        "agents": "Opens a conversation with each chat's agent through Allkin's socket, passes the messages on, and approves or refuses its commands from Telegram.",
+        "filesystem": "Drops received photos and files into the agent's Upload folder.",
+        "interface": "Adds the Telegram page to Allkin: the list of bots, their agents, who may write to them and the conversations under way, and its entry in the System window."
+      },
+      "settings": {
+        "port": {
+          "label": "Local port",
+          "help": "The port the service serves its page's API on, on 127.0.0.1 only: the page goes through Allkin."
+        },
+        "apiBase": {
+          "label": "Telegram API address",
+          "help": "Only to change for a self-hosted Bot API server."
+        },
+        "botToken": {
+          "label": "Bot token (previous version)",
+          "help": "The bot of the previous version: it is taken over once into the Telegram page, where bots are managed now. Leave empty."
+        },
+        "allowedUsers": {
+          "label": "Allowed users (previous version)",
+          "help": "Taken over once with the bot of the previous version. Leave empty: people are managed in the Telegram page."
+        },
+        "defaultAgent": {
+          "label": "Default agent (previous version)",
+          "help": "Taken over once with the bot of the previous version. Leave empty: agents are chosen in the Telegram page."
+        }
+      }
+    },
+    "es": {
+      "name": "Puente Telegram",
+      "description": "Hable con sus agentes desde Telegram: varios bots, cada uno unido a uno o varios agentes, gestionados desde una página propia — quién puede escribirles, qué agente responde, las conversaciones en curso. Los comandos por validar llegan con dos botones.",
+      "permissions": {
+        "network": "Consulta la API de Telegram en continuo (long polling) para cada bot y devuelve las respuestas de los agentes; descarga los archivos recibidos; sirve la API de su página en un puerto local, retransmitida por Allkin.",
+        "agents": "Abre una conversación con el agente de cada chat a través del socket de Allkin, le pasa los mensajes y autoriza o rechaza sus comandos desde Telegram.",
+        "filesystem": "Deposita las fotos y archivos recibidos en la carpeta Upload del agente.",
+        "interface": "Añade la página Telegram a Allkin: la lista de bots, sus agentes, quién puede escribirles y las conversaciones en curso, y su entrada en la ventana Sistema."
+      },
+      "settings": {
+        "port": {
+          "label": "Puerto local",
+          "help": "El puerto en el que el servicio sirve la API de su página, solo en 127.0.0.1: la página pasa por Allkin."
+        },
+        "apiBase": {
+          "label": "Dirección de la API de Telegram",
+          "help": "Solo se cambia para un servidor Bot API autoalojado."
+        },
+        "botToken": {
+          "label": "Token del bot (versión anterior)",
+          "help": "El bot de la versión anterior: se retoma una vez en la página Telegram, donde ahora se gestionan los bots. Déjelo vacío."
+        },
+        "allowedUsers": {
+          "label": "Usuarios autorizados (versión anterior)",
+          "help": "Se retoman una vez con el bot de la versión anterior. Déjelo vacío: las personas se gestionan en la página Telegram."
+        },
+        "defaultAgent": {
+          "label": "Agente por defecto (versión anterior)",
+          "help": "Se retoma una vez con el bot de la versión anterior. Déjelo vacío: los agentes se eligen en la página Telegram."
+        }
+      }
+    },
+    "de": {
+      "name": "Telegram-Brücke",
+      "description": "Sprechen Sie von Telegram aus mit Ihren Agenten: mehrere Bots, jeder mit einem oder mehreren Agenten verbunden, auf einer eigenen Seite verwaltet — wer ihnen schreiben darf, welcher Agent antwortet, die laufenden Unterhaltungen. Freizugebende Befehle kommen mit zwei Schaltflächen.",
+      "permissions": {
+        "network": "Fragt die Telegram-API für jeden Bot fortlaufend ab (Long Polling) und schickt die Antworten der Agenten zurück; lädt empfangene Dateien herunter; stellt die API seiner Seite auf einem lokalen Port bereit, von Allkin weitergeleitet.",
+        "agents": "Öffnet über die Socket von Allkin eine Unterhaltung mit dem Agenten jedes Chats, reicht die Nachrichten weiter und gibt seine Befehle aus Telegram frei oder lehnt sie ab.",
+        "filesystem": "Legt empfangene Fotos und Dateien im Upload-Ordner des Agenten ab.",
+        "interface": "Fügt Allkin die Seite Telegram hinzu: die Liste der Bots, ihre Agenten, wer ihnen schreiben darf und die laufenden Unterhaltungen, und ihren Eintrag im Systemfenster."
+      },
+      "settings": {
+        "port": {
+          "label": "Lokaler Port",
+          "help": "Der Port, auf dem der Dienst die API seiner Seite bereitstellt, nur auf 127.0.0.1: Die Seite läuft über Allkin."
+        },
+        "apiBase": {
+          "label": "Adresse der Telegram-API",
+          "help": "Nur für einen selbst gehosteten Bot-API-Server zu ändern."
+        },
+        "botToken": {
+          "label": "Bot-Token (vorherige Version)",
+          "help": "Der Bot der vorherigen Version: Er wird einmal in die Seite Telegram übernommen, wo die Bots jetzt verwaltet werden. Leer lassen."
+        },
+        "allowedUsers": {
+          "label": "Erlaubte Nutzer (vorherige Version)",
+          "help": "Einmal mit dem Bot der vorherigen Version übernommen. Leer lassen: Die Personen werden in der Seite Telegram verwaltet."
+        },
+        "defaultAgent": {
+          "label": "Standard-Agent (vorherige Version)",
+          "help": "Einmal mit dem Bot der vorherigen Version übernommen. Leer lassen: Die Agenten werden in der Seite Telegram gewählt."
+        }
+      }
+    }
+  },
+  "web": {
+    "portSetting": "port",
+    "path": "/"
+  },
+  "ui": {
+    "apiVersion": 1,
+    "provides": [
+      "telegram"
+    ],
+    "html": [
+      "view.html"
+    ],
+    "styles": [
+      "telegram.css"
+    ],
+    "scripts": [
+      "locales.js",
+      "telegram.js"
+    ]
+  }
+}
