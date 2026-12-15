@@ -48,8 +48,12 @@ próxima vez, en todos tus dispositivos.
 
 - **Micrófono**, **Sonido del ordenador** o **Los dos** — el sonido del ordenador es una pestaña o
   una ventana que compartes con su audio (una videollamada): el navegador muestra su propio
-  selector. Chrome y Edge en un ordenador saben hacerlo; los demás navegadores y los teléfonos
-  solo ofrecen el micrófono.
+  selector. Chrome y Edge en un ordenador saben hacerlo; los demás navegadores —Firefox, Safari,
+  Allkin Client en un Mac— solo comparten la imagen, y los teléfonos solo ofrecen el micrófono.
+  Activa el sonido en el selector antes de confirmar. **En un Mac**, el sonido de una ventana o de
+  toda la pantalla requiere una versión reciente de Chrome y de macOS; si el selector no lo
+  ofrece, abre el vídeo o la videollamada en una pestaña de Chrome y comparte esa pestaña. Si lo
+  compartido llega sin sonido no se graba nada: la ventana vuelve y lo dice.
 - **Micrófono** — cuál, con su nivel: se mueve cuando hablas. **Atenuar el ruido** pide al
   navegador que amortigüe el teclado, una ventilación, el eco de la sala.
 - **Guardar el audio** — unos 30 MB por hora, en la máquina de Allkin. **Eliminar el audio después

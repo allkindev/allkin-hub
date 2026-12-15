@@ -46,7 +46,11 @@ next time, on every device.
 
 - **Microphone**, **Computer sound** or **Both** — the sound of the computer is a tab or a window
   you share with its audio (a video call): the browser shows its own picker. Chrome and Edge on a
-  computer can do it; other browsers and phones offer the microphone only.
+  computer can do it; other browsers — Firefox, Safari, Allkin Client on a Mac — share the picture
+  only, and phones offer the microphone only. Switch the sound on in the picker before you confirm.
+  **On a Mac**, the sound of a window or of the whole screen takes a recent Chrome and a recent
+  macOS; when the picker does not offer it, open the video or the call in a Chrome tab and share
+  that tab. A share that comes without sound records nothing: the window comes back and says so.
 - **Microphone** — which one, with its level: it moves when you speak. **Reduce noise** asks the
   browser to dampen the keyboard, a fan, the echo of the room.
 - **Keep the audio** — about 30 MB an hour, on Allkin's machine. **Delete the audio after** 30

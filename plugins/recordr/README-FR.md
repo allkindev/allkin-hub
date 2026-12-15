@@ -49,8 +49,12 @@ prochaine fois, sur tous vos appareils.
 
 - **Micro**, **Son de l'ordinateur** ou **Les deux** — le son de l'ordinateur est un onglet ou une
   fenêtre que vous partagez avec son audio (une visio) : le navigateur montre son propre sélecteur.
-  Chrome et Edge sur un ordinateur le savent ; les autres navigateurs et les téléphones ne
-  proposent que le micro.
+  Chrome et Edge sur un ordinateur le savent ; les autres navigateurs — Firefox, Safari, Allkin
+  Client sur Mac — ne partagent que l'image, et les téléphones ne proposent que le micro. Activez
+  le partage du son dans le sélecteur avant de valider. **Sur Mac**, le son d'une fenêtre ou de
+  l'écran entier demande une version récente de Chrome et de macOS ; si le sélecteur ne le propose
+  pas, ouvrez la vidéo ou la visio dans un onglet de Chrome et partagez cet onglet. Un partage
+  arrivé sans son n'enregistre rien : la fenêtre revient et le dit.
 - **Micro** — lequel, avec son niveau : il bouge quand vous parlez. **Atténuer le bruit** demande
   au navigateur d'amortir le clavier, une ventilation, l'écho de la pièce.
 - **Garder l'audio** — environ 30 Mo par heure, sur la machine d'Allkin. **Supprimer l'audio

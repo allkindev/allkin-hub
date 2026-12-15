@@ -47,8 +47,12 @@ auch beim nächsten Mal, auf allen deinen Geräten.
 
 - **Mikrofon**, **Ton des Computers** oder **Beides** — der Ton des Computers ist ein Tab oder ein
   Fenster, das du mit seinem Ton teilst (ein Videoanruf): Der Browser zeigt seine eigene Auswahl.
-  Chrome und Edge auf einem Computer können das; andere Browser und Telefone bieten nur das
-  Mikrofon an.
+  Chrome und Edge auf einem Computer können das; andere Browser – Firefox, Safari, Allkin Client
+  auf einem Mac – teilen nur das Bild, und Telefone bieten nur das Mikrofon an. Schalte den Ton in
+  der Auswahl ein, bevor du bestätigst. **Auf einem Mac** braucht der Ton eines Fensters oder des
+  ganzen Bildschirms ein aktuelles Chrome und ein aktuelles macOS; bietet die Auswahl ihn nicht
+  an, öffne das Video oder den Anruf in einem Chrome-Tab und teile diesen Tab. Kommt die Freigabe
+  ohne Ton, wird nichts aufgenommen: Das Fenster kommt zurück und sagt es.
 - **Mikrofon** — welches, mit seinem Pegel: Er bewegt sich, wenn du sprichst. **Geräusche
   dämpfen** bittet den Browser, Tastatur, Lüftung und den Hall des Raums zu dämpfen.
 - **Ton behalten** — etwa 30 MB pro Stunde, auf Allkins Maschine. **Ton löschen nach** 30 Tagen,

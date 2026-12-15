@@ -97,7 +97,7 @@
     {
       "id": "home-assistant-bridge",
       "name": "Pont Home Assistant",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "description": "Vos agents réagissent à la maison : un événement Home Assistant (une porte qui s'ouvre, un capteur, un bouton) réveille l'agent de votre choix avec le message que vous avez écrit, et sa réponse revient en notification dans Home Assistant.",
       "author": "Allkin",
       "permissions": [
@@ -169,13 +169,13 @@
         },
         {
           "path": "icon.svg",
-          "size": 858,
-          "sha256": "f2ab5f25e62f6ff973cb55dfcb1a678beb2409330aca9391ea54b063701e9b6f"
+          "size": 1311,
+          "sha256": "d7b317c1b9f0b05b9f52171e8f468fd534df8fb0b6cf0d720fb7a9b5e66e16ca"
         },
         {
           "path": "plugin.json",
           "size": 8858,
-          "sha256": "65aaff96f4c08af342b6001c7c78aa9254ac510265355962f2164240fa43fb83"
+          "sha256": "eabb8499b3529bbc478ee1dc22fb0b7035d58a174d96b2419102934232375e29"
         }
       ]
     },
@@ -278,7 +278,7 @@
     {
       "id": "recordr",
       "name": "Recorder",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "description": "Enregistre une réunion, un appel ou une note, écrit ce qui se dit au fil de la parole et distingue les interlocuteurs. L'audio peut être gardé pour réécouter ; chaque enregistrement se retrouve par ses mots, ses étiquettes et ses marqueurs, et s'envoie à un agent pour un compte rendu. La reconnaissance est faite par le service audio que vous choisissez.",
       "author": "Allkin",
       "permissions": [
@@ -325,23 +325,23 @@
       "files": [
         {
           "path": "README-DE.md",
-          "size": 9090,
-          "sha256": "46c68fefa40c1454245bcd10a5b3f29fbf6e389a0123909cc14716c006a2edd7"
+          "size": 9553,
+          "sha256": "5cd32b2f7c2ec3e01ed15851239ac28fe5f8c772cdf9520587eb4ae557e96e70"
         },
         {
           "path": "README-ES.md",
-          "size": 8807,
-          "sha256": "81343fd12901d5723d699b62310075adc69fd56ecfde2973dc86a1065c72909f"
+          "size": 9249,
+          "sha256": "5ff774956820abf73be55dbc15aea5860a5969d5b8e4183081608a2d82b8b95d"
         },
         {
           "path": "README-FR.md",
-          "size": 9122,
-          "sha256": "0ae898480507f3a8bdc7d24d9327dc323f6c3ac63f60d8bb189613468f52bb4b"
+          "size": 9569,
+          "sha256": "bddbffba559aeaaaf1c8d2ba6e0a3f47f481c3d9a3e8193415bdff173ebd70e7"
         },
         {
           "path": "README.md",
-          "size": 8065,
-          "sha256": "06d1d49eb923b39af05918710fbcf161cd04d60a394017751ca74ec86e1cb22a"
+          "size": 8483,
+          "sha256": "2beac111a17822d6ac938f2b1c5d0a4c758757f5d3be5440c5850a4d53f54e25"
         },
         {
           "path": "icon.svg",
@@ -350,23 +350,23 @@
         },
         {
           "path": "locales.js",
-          "size": 62458,
-          "sha256": "0e5fdfeb1bfd41044677cc71dbd2f8fe0e5ee369b58144ae773af173ade071fe"
+          "size": 65237,
+          "sha256": "d40a25474ff4a26ff374d0f0892233e9cd9451e485aec2e9df6e85fa9641aa3e"
         },
         {
           "path": "plugin.json",
           "size": 6354,
-          "sha256": "e706113cd86b0cf5b8cc42683abc89f76669c767679c1fc588f7b7e5e2fe5f54"
+          "sha256": "c541232a85fa1a2160629addb262da0c68c6a46d1e1c97be8b579d7fc442725a"
         },
         {
           "path": "recorder.css",
-          "size": 25836,
-          "sha256": "aee6e5a3dac9b2f32017f275113dbcd5936760935c8ff5a0cf11a3d80b3ee901"
+          "size": 26334,
+          "sha256": "0f7acc681f088b6dcc77686ca906cc17fcd3a944ad64160979be1fbc5e21db5c"
         },
         {
           "path": "recorder.js",
-          "size": 113749,
-          "sha256": "2ee57301c81b45d8427fd299d201000972095dec5557665c089aff1e39d6ce50"
+          "size": 115937,
+          "sha256": "89b4e16119ac196c3219880056bb00a6fb799e09bf02dd0fabb68d0a49ac8fd9"
         },
         {
           "path": "server.mjs",
@@ -516,7 +516,7 @@
     {
       "id": "telegram-bridge",
       "name": "Pont Telegram",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "description": "Parlez à vos agents depuis Telegram : plusieurs bots, chacun relié à un ou plusieurs agents, gérés depuis une page dédiée — qui peut leur écrire, quel agent répond, les conversations en cours. Les commandes à valider arrivent avec deux boutons.",
       "author": "Allkin",
       "permissions": [
@@ -602,8 +602,8 @@
         },
         {
           "path": "icon.svg",
-          "size": 699,
-          "sha256": "fb52d31e2ebcbdb3f8dd3336f885fc29991fbf6eec6e94509801dc43f70acd55"
+          "size": 1566,
+          "sha256": "d2ad1fe676d0c30efc784a0a5ff833aa239ee1ace6c952949158d150a2d6ceb9"
         },
         {
           "path": "locales.js",
@@ -612,8 +612,8 @@
         },
         {
           "path": "plugin.json",
-          "size": 9202,
-          "sha256": "d37b48b7fd02b6a9195f2e7c7c063d3d86bcd2bba2f7447f91724d12c60cf2c1"
+          "size": 9203,
+          "sha256": "402261ce8cf387520b8f117fe00931daa23027951a416f59be701a46aee4c36a"
         },
         {
           "path": "telegram.css",
@@ -1365,7 +1365,7 @@
     {
       "id": "create-service",
       "name": "create-service",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "description": "Use when the user asks you to connect Allkin to an external API — \"add a service for…\", \"let my agents use the API of…\", \"create a connector to…\", \"the service you made fails its test\", \"add a safeguard to that service\". Writes the service's definition in your workshop (where the API is, how the secret travels, the test, the guide for the agents, the help), checks it against Allkin's standard, and tells the user where to connect it.",
       "author": "Allkin",
       "category": "code",
@@ -1417,13 +1417,13 @@
         },
         {
           "path": "references/SERVICE-STANDARD.md",
-          "size": 10968,
-          "sha256": "e7c96ff66abce8eb640d3e5b329c0653696703f33ee5b2991ef16f90659595c2"
+          "size": 11390,
+          "sha256": "7a1f8cad1ebdfd6872eb6697f9db64497cfea72760276645ae9190244e5511a5"
         },
         {
           "path": "skill.json",
           "size": 1947,
-          "sha256": "8f79ba761b6658ca296b3c0e55610d6e831d93e5f62a39c8a0d915b64f49197c"
+          "sha256": "f39e718696ff6c374517ecd602fb447be0b48296aaa7fd2ac234a83c1231f86e"
         }
       ]
     },

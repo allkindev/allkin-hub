@@ -250,6 +250,13 @@
 .rc-backdrop .rc-srccard.is-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent); }
 .rc-srccard.is-on svg { color: var(--accent); }
 .rc-srccard:disabled { opacity: 0.5; cursor: default; }
+/* What sharing the computer's sound takes, under the three sources. */
+.rc-srcnote { display: flex; align-items: flex-start; gap: 8px; margin: calc(var(--sp-2) * -1) 0 0; color: var(--text-dim); font-size: var(--text-xs); line-height: 1.45; }
+.rc-srcnote svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.rc-srcnote p { margin: 0; }
+.rc-srcnote p + p { margin-top: 2px; }
+.rc-srcnote b { color: var(--rc-rec); font-weight: 600; }
+.rc-srcnote.is-failed svg { color: var(--rc-rec); }
 .rc-vocab { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px; max-width: 19rem; }
 .rc-agentpick { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 

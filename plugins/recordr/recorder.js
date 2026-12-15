@@ -1029,7 +1029,16 @@ function recorderType() {
   return ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"].find((type) => MediaRecorder.isTypeSupported(type)) ?? "";
 }
 
-const canShareSound = () => typeof navigator.mediaDevices?.getDisplayMedia === "function" && !window.matchMedia("(pointer: coarse) and (max-width: 720px)").matches;
+/**
+ * Only Chromium's browsers (Chrome, Edge, Brave, WebView2) hand over a sound
+ * with what they share. Firefox and WebKit — Safari, and Allkin Client on a
+ * Mac — share the picture alone, whatever is asked: offering the computer's
+ * sound there would only end in a share without sound.
+ */
+const isChromium = () => Boolean(navigator.userAgentData?.brands?.some((entry) => entry.brand === "Chromium")) || /\bChrom(e|ium)\//.test(navigator.userAgent);
+const isMac = () => /mac/i.test(navigator.userAgentData?.platform || navigator.platform || "");
+const canShareSound = () =>
+  typeof navigator.mediaDevices?.getDisplayMedia === "function" && isChromium() && !window.matchMedia("(pointer: coarse) and (max-width: 720px)").matches;
 
 async function start(options) {
   if (live.phase !== "idle") return;
@@ -1085,11 +1094,25 @@ async function start(options) {
   // the click itself, and asking for the microphone before it would use it up.
   try {
     if (options.source !== "mic") {
-      const shared = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+      const shared = await navigator.mediaDevices.getDisplayMedia({
+        video: true,
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+        // Chromium's hints: offer the sound with a window and with the whole
+        // screen too, not with a tab alone. Without `windowAudio` a shared
+        // window comes silent; a browser that does not know them ignores them.
+        systemAudio: "include",
+        windowAudio: "system",
+      });
       session.streams.push(shared);
       for (const track of shared.getVideoTracks()) track.stop();
-      // A window or a screen shared without its sound: nothing to listen to.
-      if (!shared.getAudioTracks().length) return abort("share_silent");
+      // Shared without its sound — the option left off, or a surface this
+      // system gives no sound for: nothing to listen to. The window comes
+      // back with what to share instead.
+      if (!shared.getAudioTracks().length) {
+        console.warn("[recorder] the share came without an audio track");
+        abort("share_silent");
+        return void openNew({ silent: true });
+      }
     }
   } catch (error) {
     console.error("[recorder] the computer's sound could not be shared:", error);
@@ -1940,6 +1963,24 @@ function renderNew(draft) {
     sources.appendChild(card);
   }
 
+  // What sharing the computer's sound takes, said before the browser's own
+  // window opens — and why it failed, when a share came back without sound.
+  let sourceNote = null;
+  const noteLines = !shareable
+    ? [tr(window.allkinClient ? "source.unavailableClient" : "source.unavailable")]
+    : draft.source !== "mic"
+      ? [tr("source.how"), ...(isMac() ? [tr("source.howMac")] : [])]
+      : [];
+  if (noteLines.length) {
+    const failed = shareable && newSilent;
+    sourceNote = h("div", `rc-srcnote${failed ? " is-failed" : ""}`);
+    const text = h("div");
+    if (failed) text.appendChild(h("p")).appendChild(h("b", "", tr("source.silent")));
+    for (const line of noteLines) text.appendChild(h("p", "", line));
+    sourceNote.append(iconNode(failed ? "warning" : "info"), text);
+    if (failed) sourceNote.setAttribute("role", "alert");
+  }
+
   // The microphone: its level, which moves when one speaks, and its name.
   let micRow = null;
   if (draft.source !== "computer") {
@@ -2094,13 +2135,16 @@ function renderNew(draft) {
   if (!agent) reportRow.querySelector("input").disabled = true;
   const shareRow = optionRow(tr("shareCopy.title"), tr("shareCopy.note"), switchControl(draft.shareCopy, (on) => (draft.shareCopy = on), tr("shareCopy.title")));
 
-  body.replaceChildren(...[sources, sourceGroup, optionGroup(tr("group.audio"), keepRow, daysRow, stopRow), optionGroup(tr("group.transcription"), languageRow, vocabularyRow), optionGroup(tr("group.after"), reportRow, shareRow)].filter(Boolean));
+  body.replaceChildren(...[sources, sourceNote, sourceGroup, optionGroup(tr("group.audio"), keepRow, daysRow, stopRow), optionGroup(tr("group.transcription"), languageRow, vocabularyRow), optionGroup(tr("group.after"), reportRow, shareRow)].filter(Boolean));
 }
 
 let newDraft = null;
+/** The last share came back without sound: the window says so under its sources. */
+let newSilent = false;
 
-async function openNew() {
+async function openNew({ silent = false } = {}) {
   if (live.phase !== "idle") return;
+  newSilent = silent;
   if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) return toast(errorText("insecure"), false);
   if (!view.options) {
     try {
@@ -2120,6 +2164,7 @@ async function openNew() {
 function closeNew() {
   stopPreview();
   newDraft = null;
+  newSilent = false;
   el("rc-new-modal").classList.add("hidden");
 }
 
