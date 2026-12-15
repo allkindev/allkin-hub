@@ -1,0 +1,100 @@
+{
+  "label": "Google Contacts",
+  "authType": "oauth2",
+  "category": "office",
+  "description": "Contacts: search, read, create, edit",
+  "logo": "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z",
+  "color": "#1a73e8",
+  "apiBaseUrl": "https://people.googleapis.com/v1",
+  "account": "google",
+  "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "commonScopes": [
+    {
+      "value": "https://www.googleapis.com/auth/contacts.readonly",
+      "label": "Read contacts"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/contacts",
+      "label": "Read and edit contacts"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/contacts.other.readonly",
+      "label": "Read the people written to (\"Other contacts\")"
+    }
+  ],
+  "testPath": "/people/me",
+  "testQuery": {
+    "personFields": "names"
+  },
+  "testExpect": "resourceName",
+  "sensitivePaths": [
+    {
+      "method": "DELETE",
+      "path": "*",
+      "action": "confirm",
+      "label": "Delete a contact"
+    }
+  ],
+  "agentGuide": "Base path /v1 (Google's People API). Search by name, email or phone: GET /people:searchContacts?query=anna&readMask=names,emailAddresses,phoneNumbers&pageSize=10 (results[].person; the first search of a session may come back empty while Google warms its index: call once with query= empty, then search). All contacts: GET /people/me/connections?personFields=names,emailAddresses,phoneNumbers,organizations&pageSize=100&sortOrder=LAST_MODIFIED_DESCENDING (pageToken for the next page). One contact: GET /<resourceName>?personFields=names,emailAddresses,phoneNumbers,addresses,birthdays,biographies,organizations — a resourceName is \"people/c123…\", so the path is /people/c123…. Create: POST /people:createContact {\"names\": [{\"givenName\": \"Anna\", \"familyName\": \"Martin\"}], \"emailAddresses\": [{\"value\": \"anna@example.com\"}], \"phoneNumbers\": [{\"value\": \"+33 6 …\"}], \"organizations\": [{\"name\": \"…\", \"title\": \"…\"}]}. Edit: read the contact first, then PATCH /<resourceName>:updateContact?updatePersonFields=emailAddresses,phoneNumbers with the changed fields and the \"etag\" you read (a field named in updatePersonFields is replaced whole: send every value it must keep). Delete: DELETE /<resourceName>:deleteContact. Groups (labels): GET /contactGroups. The people the user wrote to without saving them: GET /otherContacts?readMask=names,emailAddresses (its own permission).",
+  "docUrl": "https://developers.google.com/people/api/rest",
+  "locales": {
+    "fr": {
+      "description": "Contacts : chercher, lire, créer, modifier",
+      "commonScopes": [
+        {
+          "label": "Lire les contacts"
+        },
+        {
+          "label": "Lire et modifier les contacts"
+        },
+        {
+          "label": "Lire les personnes à qui l'on a écrit (« Autres contacts »)"
+        }
+      ],
+      "sensitivePaths": [
+        {
+          "label": "Supprimer un contact"
+        }
+      ]
+    },
+    "es": {
+      "description": "Contactos: buscar, leer, crear, editar",
+      "commonScopes": [
+        {
+          "label": "Leer los contactos"
+        },
+        {
+          "label": "Leer y editar los contactos"
+        },
+        {
+          "label": "Leer las personas a las que se ha escrito («Otros contactos»)"
+        }
+      ],
+      "sensitivePaths": [
+        {
+          "label": "Eliminar un contacto"
+        }
+      ]
+    },
+    "de": {
+      "description": "Kontakte: suchen, lesen, anlegen, bearbeiten",
+      "commonScopes": [
+        {
+          "label": "Kontakte lesen"
+        },
+        {
+          "label": "Kontakte lesen und bearbeiten"
+        },
+        {
+          "label": "Personen lesen, denen geschrieben wurde („Weitere Kontakte“)"
+        }
+      ],
+      "sensitivePaths": [
+        {
+          "label": "Einen Kontakt löschen"
+        }
+      ]
+    }
+  }
+}

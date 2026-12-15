@@ -1,0 +1,72 @@
+{
+  "label": "Google Forms",
+  "authType": "oauth2",
+  "category": "office",
+  "description": "Forms: create, edit, read the answers",
+  "logo": "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z",
+  "color": "#673ab7",
+  "apiBaseUrl": "https://forms.googleapis.com/v1",
+  "account": "google",
+  "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "commonScopes": [
+    {
+      "value": "https://www.googleapis.com/auth/forms.body",
+      "label": "Create and edit forms"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/forms.body.readonly",
+      "label": "Read forms"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/forms.responses.readonly",
+      "label": "Read the answers"
+    }
+  ],
+  "agentGuide": "Base path /v1; the id is the one in the form's edit URL. Read a form: GET /forms/<id> (info.title, responderUri — the link to give to those who answer —, items[] with itemId, title and questionItem.question.questionId). Answers: GET /forms/<id>/responses (responses[].answers keyed by questionId, each with textAnswers.answers[].value; createTime, respondentEmail when collected; filter=timestamp > 2026-01-31T00:00:00Z for the new ones). Create: POST /forms {\"info\": {\"title\": \"...\"}} — the title only, nothing else is accepted there; then add the questions: POST /forms/<id>:batchUpdate {\"requests\": [{\"createItem\": {\"item\": {\"title\": \"Your name?\", \"questionItem\": {\"question\": {\"required\": true, \"textQuestion\": {}}}}, \"location\": {\"index\": 0}}}]}. Kinds of question: textQuestion {\"paragraph\": true} for a long answer; choiceQuestion {\"type\": \"RADIO\" | \"CHECKBOX\" | \"DROP_DOWN\", \"options\": [{\"value\": \"...\"}]}; scaleQuestion {\"low\": 1, \"high\": 5}; dateQuestion {}; timeQuestion {}. Description of the form: {\"updateFormInfo\": {\"info\": {\"description\": \"...\"}, \"updateMask\": \"description\"}}. Change or remove a question: updateItem / deleteItem with location.index. Finding forms is Google Drive's job (mimeType = 'application/vnd.google-apps.form').",
+  "docUrl": "https://developers.google.com/forms/api/reference/rest",
+  "locales": {
+    "fr": {
+      "description": "Formulaires : créer, modifier, lire les réponses",
+      "commonScopes": [
+        {
+          "label": "Créer et modifier des formulaires"
+        },
+        {
+          "label": "Lire les formulaires"
+        },
+        {
+          "label": "Lire les réponses"
+        }
+      ]
+    },
+    "es": {
+      "description": "Formularios: crear, editar, leer las respuestas",
+      "commonScopes": [
+        {
+          "label": "Crear y editar formularios"
+        },
+        {
+          "label": "Leer los formularios"
+        },
+        {
+          "label": "Leer las respuestas"
+        }
+      ]
+    },
+    "de": {
+      "description": "Formulare: anlegen, bearbeiten, Antworten lesen",
+      "commonScopes": [
+        {
+          "label": "Formulare anlegen und bearbeiten"
+        },
+        {
+          "label": "Formulare lesen"
+        },
+        {
+          "label": "Antworten lesen"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "label": "Google",
+  "authType": "oauth2",
+  "category": "office",
+  "description": "One sign-in for Gmail, Calendar, Drive, Docs, Sheets, Contacts… — tick the products",
+  "logo": "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z",
+  "color": "#4285f4",
+  "apiBaseUrl": "https://www.googleapis.com",
+  "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "baseScopes": [
+    "openid",
+    "email"
+  ],
+  "commonScopes": [
+    {
+      "value": "https://www.googleapis.com/auth/gmail.readonly",
+      "label": "Gmail (read-only)"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/gmail.modify",
+      "label": "Gmail (read, file, send)"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/calendar",
+      "label": "Google Calendar"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/drive.readonly",
+      "label": "Google Drive (read-only)"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/drive",
+      "label": "Google Drive (all files)"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/spreadsheets",
+      "label": "Google Sheets"
+    }
+  ],
+  "testPath": "/oauth2/v3/userinfo",
+  "sensitivePaths": [
+    {
+      "method": "POST",
+      "path": "/gmail/v1/users/*/messages/send",
+      "action": "confirm",
+      "label": "Send an email",
+      "warning": "it leaves at once and cannot be recalled"
+    },
+    {
+      "method": "POST",
+      "path": "/upload/gmail/v1/users/*/messages/send",
+      "action": "confirm",
+      "label": "Send an email",
+      "warning": "it leaves at once and cannot be recalled"
+    },
+    {
+      "method": "POST",
+      "path": "/gmail/v1/users/*/drafts/send",
+      "action": "confirm",
+      "label": "Send a draft",
+      "warning": "it leaves at once and cannot be recalled"
+    },
+    {
+      "method": "POST",
+      "path": "/upload/gmail/v1/users/*/drafts/send",
+      "action": "confirm",
+      "label": "Send a draft",
+      "warning": "it leaves at once and cannot be recalled"
+    },
+    {
+      "method": "POST",
+      "path": "/gmail/v1/users/*/messages/batchDelete",
+      "action": "confirm",
+      "label": "Delete messages permanently",
+      "warning": "without going through the trash"
+    },
+    {
+      "method": "POST",
+      "path": "/gmail/v1/users/*/settings/delegates*",
+      "action": "deny",
+      "label": "Give another account access to the mailbox"
+    },
+    {
+      "method": "POST",
+      "path": "/gmail/v1/users/*/settings/*",
+      "action": "confirm",
+      "label": "Create a filter, a forwarding or a sending address",
+      "warning": "a filter applies to every mail that arrives: it can delete or forward it"
+    },
+    {
+      "method": "PUT",
+      "path": "/gmail/v1/users/*/settings/*",
+      "action": "confirm",
+      "label": "Change a setting of the mailbox"
+    },
+    {
+      "method": "PATCH",
+      "path": "/gmail/v1/users/*/settings/*",
+      "action": "confirm",
+      "label": "Change a setting of the mailbox"
+    },
+    {
+      "method": "POST",
+      "path": "/drive/v3/files/*/permissions",
+      "action": "confirm",
+      "label": "Share a file",
+      "warning": "Someone else gets access to it."
+    },
+    {
+      "method": "PATCH",
+      "path": "/drive/v3/files/*/permissions/*",
+      "action": "confirm",
+      "label": "Change who a file is shared with"
+    },
+    {
+      "method": "POST",
+      "path": "/calendar/v3/calendars/*/events*",
+      "action": "confirm",
+      "label": "Create an event (invitations may be sent)"
+    },
+    {
+      "method": "PUT",
+      "path": "/youtube/v3/videos*",
+      "action": "confirm",
+      "label": "Edit a video's title or description"
+    },
+    {
+      "method": "DELETE",
+      "path": "*",
+      "action": "confirm",
+      "label": "Delete permanently",
+      "warning": "a message, a file, an event, a video"
+    }
+  ],
+  "agentGuide": "The user's Google account, as one service: the APIs served by www.googleapis.com, within the permissions granted at connection. Prefer the dedicated services when you have them (Gmail, Google Calendar, Google Drive…): their guides are complete, and Gmail does the encoding for you there. Here — Calendar: GET /calendar/v3/calendars/primary/events?timeMin=<ISO>&singleEvents=true&orderBy=startTime. Drive: GET /drive/v3/files?q=name contains '…'&fields=files(id,name,mimeType); a binary: GET /drive/v3/files/<id>?alt=media with save_as. Gmail: GET /gmail/v1/users/me/messages?q=is:unread&maxResults=10 (identifiers only), then GET /gmail/v1/users/me/messages/<id>?format=metadata. Who the account is: GET /oauth2/v3/userinfo. Sheets, Docs, Contacts and Tasks live on other hosts: only their own services reach them. A 403 means the permission is missing, not that you are going about it wrong. Sending, sharing and deleting ask for the user's confirmation.",
+  "docUrl": "https://developers.google.com/apis-explorer",
+  "locales": {
+    "fr": {
+      "description": "Une seule connexion pour Gmail, Agenda, Drive, Docs, Sheets, Contacts… — cochez les produits",
+      "commonScopes": [
+        {
+          "label": "Gmail (lecture seule)"
+        },
+        {
+          "label": "Gmail (lire, ranger, envoyer)"
+        },
+        {
+          "label": "Google Agenda"
+        },
+        {
+          "label": "Google Drive (lecture seule)"
+        },
+        {
+          "label": "Google Drive (tous les fichiers)"
+        },
+        {
+          "label": "Google Sheets"
+        }
+      ],
+      "sensitivePaths": [
+        {
+          "label": "Envoyer un mail",
+          "warning": "il part tout de suite et ne se rattrape pas"
+        },
+        {
+          "label": "Envoyer un mail",
+          "warning": "il part tout de suite et ne se rattrape pas"
+        },
+        {
+          "label": "Envoyer un brouillon",
+          "warning": "il part tout de suite et ne se rattrape pas"
+        },
+        {
+          "label": "Envoyer un brouillon",
+          "warning": "il part tout de suite et ne se rattrape pas"
+        },
+        {
+          "label": "Supprimer des messages définitivement",
+          "warning": "sans passer par la corbeille"
+        },
+        {
+          "label": "Donner à un autre compte l'accès à la boîte"
+        },
+        {
+          "label": "Créer un filtre, un transfert ou une adresse d'envoi",
+          "warning": "un filtre s'applique à chaque mail qui arrive : il peut le supprimer ou le transférer"
+        },
+        {
+          "label": "Modifier un réglage de la boîte"
+        },
+        {
+          "label": "Modifier un réglage de la boîte"
+        },
+        {
+          "label": "Partager un fichier",
+          "warning": "Quelqu'un d'autre y aura accès."
+        },
+        {
+          "label": "Modifier le partage d'un fichier"
+        },
+        {
+          "label": "Créer un événement (des invitations peuvent partir)"
+        },
+        {
+          "label": "Modifier le titre ou la description d'une vidéo"
+        },
+        {
+          "label": "Supprimer définitivement",
+          "warning": "un message, un fichier, un événement, une vidéo"
+        }
+      ]
+    },
+    "es": {
+      "description": "Una sola conexión para Gmail, Calendar, Drive, Docs, Sheets, Contactos… — marque los productos",
+      "commonScopes": [
+        {
+          "label": "Gmail (solo lectura)"
+        },
+        {
+          "label": "Gmail (leer, ordenar, enviar)"
+        },
+        {
+          "label": "Google Calendar"
+        },
+        {
+          "label": "Google Drive (solo lectura)"
+        },
+        {
+          "label": "Google Drive (todos los archivos)"
+        },
+        {
+          "label": "Google Sheets"
+        }
+      ],
+      "sensitivePaths": [
+        {
+          "label": "Enviar un correo",
+          "warning": "sale de inmediato y no se puede recuperar"
+        },
+        {
+          "label": "Enviar un correo",
+          "warning": "sale de inmediato y no se puede recuperar"
+        },
+        {
+          "label": "Enviar un borrador",
+          "warning": "sale de inmediato y no se puede recuperar"
+        },
+        {
+          "label": "Enviar un borrador",
+          "warning": "sale de inmediato y no se puede recuperar"
+        },
+        {
+          "label": "Eliminar mensajes definitivamente",
+          "warning": "sin pasar por la papelera"
+        },
+        {
+          "label": "Dar a otra cuenta acceso al buzón"
+        },
+        {
+          "label": "Crear un filtro, un reenvío o una dirección de envío",
+          "warning": "un filtro se aplica a cada correo que llega: puede eliminarlo o reenviarlo"
+        },
+        {
+          "label": "Cambiar un ajuste del buzón"
+        },
+        {
+          "label": "Cambiar un ajuste del buzón"
+        },
+        {
+          "label": "Compartir un archivo",
+          "warning": "Otra persona tendrá acceso a él."
+        },
+        {
+          "label": "Cambiar con quién se comparte un archivo"
+        },
+        {
+          "label": "Crear un evento (pueden enviarse invitaciones)"
+        },
+        {
+          "label": "Editar el título o la descripción de un vídeo"
+        },
+        {
+          "label": "Eliminar definitivamente",
+          "warning": "un mensaje, un archivo, un evento, un vídeo"
+        }
+      ]
+    },
+    "de": {
+      "description": "Eine Anmeldung für Gmail, Kalender, Drive, Docs, Sheets, Kontakte… — kreuzen Sie die Produkte an",
+      "commonScopes": [
+        {
+          "label": "Gmail (nur lesen)"
+        },
+        {
+          "label": "Gmail (lesen, ablegen, senden)"
+        },
+        {
+          "label": "Google Kalender"
+        },
+        {
+          "label": "Google Drive (nur lesen)"
+        },
+        {
+          "label": "Google Drive (alle Dateien)"
+        },
+        {
+          "label": "Google Sheets"
+        }
+      ],
+      "sensitivePaths": [
+        {
+          "label": "Eine E-Mail senden",
+          "warning": "sie geht sofort raus und lässt sich nicht zurückholen"
+        },
+        {
+          "label": "Eine E-Mail senden",
+          "warning": "sie geht sofort raus und lässt sich nicht zurückholen"
+        },
+        {
+          "label": "Einen Entwurf senden",
+          "warning": "er geht sofort raus und lässt sich nicht zurückholen"
+        },
+        {
+          "label": "Einen Entwurf senden",
+          "warning": "er geht sofort raus und lässt sich nicht zurückholen"
+        },
+        {
+          "label": "Nachrichten endgültig löschen",
+          "warning": "ohne Umweg über den Papierkorb"
+        },
+        {
+          "label": "Einem anderen Konto Zugriff auf das Postfach geben"
+        },
+        {
+          "label": "Einen Filter, eine Weiterleitung oder eine Absenderadresse anlegen",
+          "warning": "ein Filter gilt für jede eingehende Mail: Er kann sie löschen oder weiterleiten"
+        },
+        {
+          "label": "Eine Einstellung des Postfachs ändern"
+        },
+        {
+          "label": "Eine Einstellung des Postfachs ändern"
+        },
+        {
+          "label": "Eine Datei freigeben",
+          "warning": "Jemand anderes erhält Zugriff darauf."
+        },
+        {
+          "label": "Die Freigabe einer Datei ändern"
+        },
+        {
+          "label": "Einen Termin anlegen (Einladungen können verschickt werden)"
+        },
+        {
+          "label": "Titel oder Beschreibung eines Videos ändern"
+        },
+        {
+          "label": "Endgültig löschen",
+          "warning": "eine Nachricht, eine Datei, einen Termin, ein Video"
+        }
+      ]
+    }
+  }
+}
