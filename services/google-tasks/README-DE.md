@@ -45,11 +45,20 @@ Prüfen Sie danach den Namen in der Projektauswahl oben auf der Seite: Die Konso
 
 Unter „Datenzugriff“ (*Data access*) ist nichts auszufüllen: Allkin fordert bei Google die Berechtigungen der Produkte an, die Sie ankreuzen.
 
-### 4. Die Anwendung veröffentlichen
+### 4. Ihrem Konto die Anmeldung erlauben
 
-Öffnen Sie **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)**. Unter „Veröffentlichungsstatus“ (*Publishing status*) steht die Anwendung auf **Test** (*Testing*): Klicken Sie auf **App veröffentlichen** (*Publish app*), dann auf **Bestätigen**. Sie steht nun auf **In Produktion** (*In production*).
+Öffnen Sie **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)** (*Audience*). Unter „Veröffentlichungsstatus“ (*Publishing status*) steht die Anwendung auf **Test** (*Testing*), und noch kann sich niemand anmelden. Es gibt zwei Auswege; der erste dauert eine Minute.
 
-Das ist wichtig: Im Test können sich nur die als Testnutzer eingetragenen Konten anmelden, und **die Verbindung erlischt nach sieben Tagen**. Veröffentlichen verlangt nichts weiter — für Ihre eigene Nutzung ist keine Überprüfung durch Google nötig; Google zeigt bei der Anmeldung lediglich einen Warnbildschirm (Schritt 7).
+**Der schnelle Weg — im Test bleiben.** Klicken Sie auf derselben Seite unter **Testnutzer** (*Test users*) auf **Nutzer hinzufügen** (*Add users*), tragen Sie die Adresse Ihres Google-Kontos ein, **Speichern**. Sie können sich sofort verbinden. Der Preis: Google beendet die Verbindung alle sieben Tage, und Sie klicken in Allkin erneut auf **Verbinden**.
+
+**Der dauerhafte Weg — veröffentlichen.** Die Schaltfläche **App veröffentlichen** (*Publish app*) bleibt ausgegraut, mit einem Hinweis auf die Branding-Seite, solange Google nicht die Adresse einer eigenen Website von Ihnen hat:
+
+1. Öffnen Sie **[console.cloud.google.com/auth/branding](https://console.cloud.google.com/auth/branding)** (*Branding*).
+2. **Startseite der Anwendung** (*Application home page*) und **Datenschutzerklärung der Anwendung** (*Application privacy policy*): die Adresse einer öffentlichen Seite einer Website, die Ihnen gehört — dieselbe Adresse in beiden wird angenommen. Lassen Sie die Nutzungsbedingungen (*Application terms of service*) und das Logo leer (ein Logo schickt die Anwendung in Googles Überprüfung).
+3. **Autorisierte Domains** (*Authorized domains*): die Domain dieser Adresse (`beispiel.de`).
+4. **Speichern**, zurück zur Zielgruppen-Seite, **App veröffentlichen**, dann **Bestätigen**: Sie steht nun auf **In Produktion** (*In production*).
+
+Keine eigene Website: Nehmen Sie den schnellen Weg. Für Ihre eigene Nutzung ist keine Überprüfung durch Google nötig; Google zeigt bei der Anmeldung lediglich einen Warnbildschirm (Schritt 7), im Test wie in Produktion.
 
 ### 5. Den Client anlegen
 
@@ -82,8 +91,9 @@ Eine Änderung in der Google-Konsole kann fünf Minuten bis einige Stunden brauc
 
 - **`redirect_uri_mismatch`** — die bei Google eingetragene URI ist nicht die, die Allkin gesendet hat. Kopieren Sie die aus dem Tab „Dienst“ erneut, Zeichen für Zeichen; öffnen Sie Allkin unter mehreren Adressen, tragen Sie jede ein.
 - **„Ungültige Weiterleitung: muss mit einer öffentlichen Top-Level-Domain enden“** oder **„muss https verwenden“**, beim Speichern des Clients — siehe „Bevor Sie beginnen“.
-- **„Zugriff blockiert: Allkin hat den Überprüfungsprozess von Google nicht abgeschlossen“** (Fehler 403 `access_denied`) — die Anwendung steht noch auf Test und Ihr Konto ist kein Testnutzer. Veröffentlichen Sie sie (Schritt 4).
-- **Die Verbindung endet nach einer Woche** — die Anwendung stand auf Test, als Sie sich verbunden haben. Veröffentlichen Sie sie und verbinden Sie sich erneut.
+- **„Zugriff blockiert: Allkin hat den Überprüfungsprozess von Google nicht abgeschlossen“** (Fehler 403 `access_denied`) — die Anwendung steht auf Test und Ihr Konto gehört nicht zu ihren Testnutzern. Tragen Sie es ein (Schritt 4).
+- **Die Verbindung endet nach einer Woche** — die Anwendung steht auf Test. Verbinden Sie sich erneut, oder veröffentlichen Sie sie (Schritt 4).
+- **„App veröffentlichen“ ist ausgegraut** — der Branding-Seite fehlt die Startseite, die Datenschutzerklärung oder die autorisierte Domain (Schritt 4). Im Test zu bleiben, mit Ihrem Konto als Testnutzer, funktioniert ohne sie.
 - **Ein Produkt im Fehler, „API has not been used in project… or it is disabled“** — seine API ist nicht aktiviert (Schritt 2) oder wurde in einem anderen Projekt aktiviert.
 - **Ein Agent erhält einen 403, „insufficient authentication scopes“** — eine Berechtigung blieb bei Google ohne Häkchen. Kreuzen Sie die Berechtigung des Produkts in Allkin an und verbinden Sie sich erneut, mit allen Häkchen auf Googles Bildschirm.
 - **`invalid_client`** — Client-ID oder Clientschlüssel ist falsch. Legen Sie einen neuen Schlüssel an (Schritt 6).

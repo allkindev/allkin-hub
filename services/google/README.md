@@ -52,11 +52,20 @@ Open **[console.cloud.google.com/auth/overview](https://console.cloud.google.com
 
 Nothing to fill in under "Data access": Allkin asks Google for the permissions of the products you tick.
 
-## 4. Publish the application
+## 4. Let your account sign in
 
-Open **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)**. Under "Publishing status" the application is in **Testing**: click **Publish app**, then **Confirm**. It now reads **In production**.
+Open **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)**. Under "Publishing status" the application is in **Testing**, and nobody can sign in yet. There are two ways out; the first takes a minute.
 
-This matters: in Testing, only the accounts listed as test users can sign in, and **the connection dies after seven days**. Publishing asks for nothing else — no verification by Google is needed for your own use; Google will simply show a warning screen at the sign-in (step 7).
+**The quick way — stay in Testing.** On the same page, under **Test users**, click **Add users**, type the address of your Google account, **Save**. You can connect at once. The price: Google ends the connection every seven days, and you click **Connect** again in Allkin.
+
+**The lasting way — publish.** The **Publish app** button stays greyed out, with "To publish your app, you must complete its configuration on the Branding page", until Google has the address of a site of yours:
+
+1. Open **[console.cloud.google.com/auth/branding](https://console.cloud.google.com/auth/branding)**.
+2. **Application home page** and **Application privacy policy**: the address of a public page of a site you own — the same address in both is accepted. Leave "Application terms of service" and the logo empty (a logo sends the application to Google's verification).
+3. **Authorized domains**: the domain of that address (`example.com`).
+4. **Save**, go back to the Audience page, **Publish app**, then **Confirm**: it now reads **In production**.
+
+No site of your own: take the quick way. No verification by Google is needed for your own use; Google simply shows a warning screen at the sign-in (step 7), in Testing and in production alike.
 
 ## 5. Create the client
 
@@ -89,8 +98,9 @@ A change made in the Google console can take from five minutes to a few hours to
 
 - **`redirect_uri_mismatch`** — the URI declared at Google is not the one Allkin sent. Copy the one of the "Service" tab again, character for character; if you open Allkin under several addresses, declare each one.
 - **"Invalid redirect: must end with a public top-level domain"** or **"must use https"**, when saving the client — see "Before you start".
-- **"Access blocked: Allkin has not completed the Google verification process"** (error 403 `access_denied`) — the application is still in Testing and your account is not a test user. Publish it (step 4).
-- **The connection stops after a week** — the application was in Testing when you connected. Publish it, then connect again.
+- **"Access blocked: Allkin has not completed the Google verification process"** (error 403 `access_denied`) — the application is in Testing and your account is not among its test users. Add it (step 4).
+- **The connection stops after a week** — the application is in Testing. Connect again, or publish it (step 4).
+- **"Publish app" is greyed out** — the Branding page lacks the home page, the privacy policy or the authorized domain (step 4). Staying in Testing with your account as a test user works without them.
 - **A product in error, "API has not been used in project… or it is disabled"** — its API is not enabled (step 2), or was enabled in another project.
 - **An agent gets a 403, "insufficient authentication scopes"** — a permission was left unticked at Google. Tick the product's permission in Allkin and connect again, ticking everything on Google's screen.
 - **`invalid_client`** — the Client ID or the secret is wrong. Create a new secret (step 6).

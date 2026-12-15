@@ -54,11 +54,20 @@ Abra **[console.cloud.google.com/auth/overview](https://console.cloud.google.com
 
 Nada que rellenar en «Acceso a los datos» (*Data access*): Allkin pide a Google los permisos de los productos que usted marca.
 
-## 4. Publicar la aplicación
+## 4. Autorizar su cuenta a conectarse
 
-Abra **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)**. En «Estado de publicación» (*Publishing status*), la aplicación está en **Prueba** (*Testing*): haga clic en **Publicar aplicación** (*Publish app*), y luego en **Confirmar**. Pasa a **En producción** (*In production*).
+Abra **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)** (*Audience*). En «Estado de publicación» (*Publishing status*), la aplicación está en **Prueba** (*Testing*), y nadie puede conectarse todavía. Hay dos salidas; la primera lleva un minuto.
 
-Es importante: en Prueba, solo las cuentas inscritas como usuarios de prueba pueden conectarse, y **la conexión muere a los siete días**. Publicar no exige nada más — ninguna verificación de Google es necesaria para su propio uso; Google mostrará simplemente una pantalla de advertencia al conectarse (paso 7).
+**La vía rápida — seguir en Prueba.** En la misma página, en **Usuarios de prueba** (*Test users*), haga clic en **Agregar usuarios** (*Add users*), escriba la dirección de su cuenta de Google, **Guardar**. Puede conectarse enseguida. El precio: Google corta la conexión cada siete días, y usted vuelve a hacer clic en **Conectar** en Allkin.
+
+**La vía duradera — publicar.** El botón **Publicar aplicación** (*Publish app*) sigue atenuado, con un mensaje que remite a la página de marca (*Branding*), mientras Google no tenga la dirección de un sitio suyo:
+
+1. Abra **[console.cloud.google.com/auth/branding](https://console.cloud.google.com/auth/branding)** (*Branding*).
+2. **Página principal de la aplicación** (*Application home page*) y **Política de privacidad de la aplicación** (*Application privacy policy*): la dirección de una página pública de un sitio que le pertenece — se acepta la misma dirección en ambas. Deje vacíos las condiciones del servicio (*Application terms of service*) y el logotipo (un logotipo envía la aplicación a la verificación de Google).
+3. **Dominios autorizados** (*Authorized domains*): el dominio de esa dirección (`ejemplo.es`).
+4. **Guardar**, vuelva a la página de público, **Publicar aplicación**, y luego **Confirmar**: pasa a **En producción** (*In production*).
+
+Sin sitio propio: tome la vía rápida. Ninguna verificación de Google es necesaria para su propio uso; Google muestra simplemente una pantalla de advertencia al conectarse (paso 7), en Prueba igual que en producción.
 
 ## 5. Crear el cliente
 
@@ -91,8 +100,9 @@ Un cambio hecho en la consola de Google puede tardar de cinco minutos a unas hor
 
 - **`redirect_uri_mismatch`** — la URI declarada en Google no es la que Allkin envió. Copie de nuevo la de la pestaña «Servicio», carácter por carácter; si abre Allkin con varias direcciones, declare cada una.
 - **«Redireccionamiento no válido: debe terminar con un dominio público de nivel superior»** o **«debe usar https»**, al guardar el cliente — vea «Antes de empezar».
-- **«Acceso bloqueado: Allkin no ha completado el proceso de verificación de Google»** (error 403 `access_denied`) — la aplicación sigue en Prueba y su cuenta no es usuario de prueba. Publíquela (paso 4).
-- **La conexión se corta al cabo de una semana** — la aplicación estaba en Prueba cuando usted se conectó. Publíquela y conéctese de nuevo.
+- **«Acceso bloqueado: Allkin no ha completado el proceso de verificación de Google»** (error 403 `access_denied`) — la aplicación está en Prueba y su cuenta no figura entre sus usuarios de prueba. Añádala (paso 4).
+- **La conexión se corta al cabo de una semana** — la aplicación está en Prueba. Conéctese de nuevo, o publíquela (paso 4).
+- **«Publicar aplicación» está atenuado** — a la página de marca le falta la página principal, la política de privacidad o el dominio autorizado (paso 4). Seguir en Prueba con su cuenta como usuario de prueba funciona sin ellos.
 - **Un producto en error, «API has not been used in project… or it is disabled»** — su API no está habilitada (paso 2), o se habilitó en otro proyecto.
 - **Un agente recibe un 403, «insufficient authentication scopes»** — un permiso quedó sin marcar en Google. Marque el permiso del producto en Allkin y conéctese de nuevo, marcando todo en la pantalla de Google.
 - **`invalid_client`** — el ID de cliente o el secreto es incorrecto. Cree un secreto nuevo (paso 6).

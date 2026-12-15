@@ -39,17 +39,26 @@ Ouvrez **[Google Tasks API](https://console.cloud.google.com/apis/library/tasks.
 Ouvrez **[console.cloud.google.com/auth/overview](https://console.cloud.google.com/auth/overview)** et cliquez sur **Premiers pas** (*Get started*) :
 
 1. **Informations sur l'application** (*App information*) — Nom de l'application : `Allkin`. Adresse e-mail d'assistance : la vôtre. **Suivant**.
-2. **Audience** — choisissez **Externe** (*External*). (**Interne** n'existe qu'avec Google Workspace ; choisissez-le si seule votre organisation se connectera : l'étape 4 et l'écran d'avertissement disparaissent alors.) **Suivant**.
+2. **Cible** (*Audience*) — choisissez **Externe** (*External*). (**Interne** n'existe qu'avec Google Workspace ; choisissez-le si seule votre organisation se connectera : l'étape 4 et l'écran d'avertissement disparaissent alors.) **Suivant**.
 3. **Coordonnées** (*Contact information*) — votre adresse, de nouveau. **Suivant**.
 4. Cochez l'acceptation des règles, **Continuer**, puis **Créer**.
 
 Rien à remplir dans « Accès aux données » (*Data access*) : Allkin demande à Google les autorisations des produits que vous cochez.
 
-### 4. Publier l'application
+### 4. Autoriser votre compte à se connecter
 
-Ouvrez **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)**. Sous « État de publication » (*Publishing status*), l'application est en **Test** (*Testing*) : cliquez sur **Publier l'application** (*Publish app*), puis **Confirmer**. Elle passe **En production** (*In production*).
+Ouvrez **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)** — la page s'appelle **Cible** (*Audience*). Sous « État de la publication », l'application est en **Test**, et personne ne peut encore se connecter. Deux façons d'en sortir ; la première prend une minute.
 
-C'est important : en Test, seuls les comptes inscrits comme utilisateurs de test peuvent se connecter, et **la connexion meurt au bout de sept jours**. Publier ne demande rien d'autre — aucune validation par Google n'est nécessaire pour votre propre usage ; Google affichera simplement un écran d'avertissement à la connexion (étape 7).
+**La voie rapide — rester en Test.** Sur la même page, sous **Utilisateurs tests** (*Test users*), cliquez sur **Ajouter des utilisateurs** (*Add users*), saisissez l'adresse de votre compte Google, **Enregistrer**. Vous pouvez vous connecter tout de suite. Le prix : Google coupe la connexion tous les sept jours, et vous cliquez de nouveau sur **Connecter** dans Allkin.
+
+**La voie durable — publier.** Le bouton **Publier l'application** reste grisé, avec « Pour publier votre application, vous devez terminer sa configuration sur la page de branding », tant que Google n'a pas l'adresse d'un site à vous :
+
+1. Ouvrez **[console.cloud.google.com/auth/branding](https://console.cloud.google.com/auth/branding)** (*Branding*).
+2. **Page d'accueil de l'application** (*Application home page*) et **Règles de confidentialité de l'application** (*Application privacy policy*) : l'adresse d'une page publique d'un site qui vous appartient — la même adresse dans les deux est acceptée. Laissez vides les conditions d'utilisation (*Application terms of service*) et le logo (un logo envoie l'application en validation chez Google).
+3. **Domaines autorisés** (*Authorized domains*) : le domaine de cette adresse (`exemple.fr`).
+4. **Enregistrer**, revenez à la page Cible, **Publier l'application**, puis **Confirmer** : elle passe **En production**.
+
+Pas de site à vous : prenez la voie rapide. Aucune validation par Google n'est nécessaire pour votre propre usage ; Google affiche simplement un écran d'avertissement à la connexion (étape 7), en Test comme en production.
 
 ### 5. Créer le client
 
@@ -82,8 +91,9 @@ Un changement fait dans la console Google peut mettre de cinq minutes à quelque
 
 - **`redirect_uri_mismatch`** — l'URI déclarée chez Google n'est pas celle qu'Allkin a envoyée. Recopiez celle de l'onglet « Service », caractère pour caractère ; si vous ouvrez Allkin sous plusieurs adresses, déclarez chacune.
 - **« Redirection non valide : doit se terminer par un domaine public de premier niveau »** ou **« doit utiliser https »**, à l'enregistrement du client — voyez « Avant de commencer ».
-- **« Accès bloqué : Allkin n'a pas terminé la procédure de validation de Google »** (erreur 403 `access_denied`) — l'application est encore en Test et votre compte n'est pas utilisateur de test. Publiez-la (étape 4).
-- **La connexion s'arrête au bout d'une semaine** — l'application était en Test quand vous vous êtes connecté. Publiez-la, puis reconnectez-vous.
+- **« Accès bloqué : Allkin n'a pas terminé la procédure de validation de Google »** (erreur 403 `access_denied`) — l'application est en Test et votre compte n'est pas parmi ses utilisateurs tests. Ajoutez-le (étape 4).
+- **La connexion s'arrête au bout d'une semaine** — l'application est en Test. Reconnectez-vous, ou publiez-la (étape 4).
+- **« Publier l'application » est grisé** — il manque à la page de branding la page d'accueil, les règles de confidentialité ou le domaine autorisé (étape 4). Rester en Test avec votre compte en utilisateur test fonctionne sans eux.
 - **Un produit en erreur, « API has not been used in project… or it is disabled »** — son API n'est pas activée (étape 2), ou l'a été dans un autre projet.
 - **Un agent reçoit un 403, « insufficient authentication scopes »** — une autorisation est restée décochée chez Google. Cochez l'autorisation du produit dans Allkin et reconnectez-vous, en cochant tout sur l'écran de Google.
 - **`invalid_client`** — l'ID client ou le code secret est faux. Créez un nouveau code secret (étape 6).
