@@ -1,40 +1,105 @@
 # Google
 
-Gmail, Calendar, Drive, Sheets — through OAuth2, on behalf of your account.
+One sign-in for your whole Google account. You connect once, tick the products your agents may use — Gmail, Calendar, Drive, Docs, Sheets, Slides, Forms, Tasks, Contacts, YouTube — and each product ticked becomes a service of its own, which you give to your agents one by one.
 
-## Creating the credentials
+Google asks every application for its own identifiers; Allkin has none to lend you, so you create a small application of your own in Google Cloud. It is free, it takes ten minutes, and it is done once. The links below open each screen directly.
 
-**<https://console.cloud.google.com>** → a project → **APIs and services** →
-**Credentials** → **Create credentials** → **OAuth client ID** → type **Web
-application**.
+## Before you start: the address of Allkin
 
-## The redirect URI
+Look at the redirect URI shown on the "Service" tab. Google only accepts two kinds of address:
 
-This is failure number one (`redirect_uri_mismatch`). The address shown on the
-"Service" tab must be copied **exactly** into "Authorised redirect URIs",
-character for character: protocol, port and the absence of a trailing slash all
-count.
+- **`https://` with a real domain name** — `https://allkin.example.com/api/services/oauth/callback`, or the HTTPS name Tailscale gives the machine;
+- **`http://localhost`** — `http://localhost:9191/api/services/oauth/callback`.
 
-If you open Allkin under several addresses (domain name, IP address,
-`localhost`), declare all of them: Google compares against the one you arrived
-by, not a preferred one.
+Anything else is refused when you save it: an IP address (`http://192.168.1.20:9191/…`), the bare name of a machine (`http://my-server:9191/…`), a `.local` name. If that is what the "Service" tab shows, open Allkin another way for the time of the sign-in:
 
-## Enabling the APIs
+- by its `https://` address, if it has one;
+- or through `localhost`: on the machine itself, or from your computer with an SSH tunnel — `ssh -L 9191:localhost:9191 allkin@your-server`, then open `http://localhost:9191`.
 
-Each Google service is a separate API, enabled separately under **Library**:
-Gmail API, Google Calendar API, Google Drive API, Google Sheets API. A scope
-granted on a disabled API yields a refusal that does not say why.
+Once connected, go back to your usual address: only the sign-in needs this one.
 
-## Scopes
+## 1. Create a project
 
-Tick only what the agent needs. `gmail.readonly` is enough to read a mailbox;
-only grant write access if the agent must actually send.
+Open **<https://console.cloud.google.com/projectcreate>**, name the project (`Allkin`), click **Create**.
 
-Changing the scopes of an already-connected service invalidates its token: you
-will need to click "Connect" again.
+Then check the name shown in the project selector, at the top of the page: the console often stays on another project, and everything that follows must be done in this one.
 
-## Consent screen
+## 2. Enable the APIs
 
-While the app is in **Testing** mode, only accounts added as "test users" can
-authorise it, and the refresh token expires after seven days. Move the app to
-**Production** for a lasting connection.
+Each product is a separate API. Open the link of each product you will tick and click **Enable**:
+
+- Gmail — <https://console.cloud.google.com/apis/library/gmail.googleapis.com>
+- Calendar — <https://console.cloud.google.com/apis/library/calendar-json.googleapis.com>
+- Drive — <https://console.cloud.google.com/apis/library/drive.googleapis.com>
+- Docs — <https://console.cloud.google.com/apis/library/docs.googleapis.com>
+- Sheets — <https://console.cloud.google.com/apis/library/sheets.googleapis.com>
+- Slides — <https://console.cloud.google.com/apis/library/slides.googleapis.com>
+- Forms — <https://console.cloud.google.com/apis/library/forms.googleapis.com>
+- Tasks — <https://console.cloud.google.com/apis/library/tasks.googleapis.com>
+- Contacts (People API) — <https://console.cloud.google.com/apis/library/people.googleapis.com>
+- YouTube — <https://console.cloud.google.com/apis/library/youtube.googleapis.com>
+
+A product ticked in Allkin whose API is not enabled shows as an error on its own service, with Google's message and the link that enables it.
+
+## 3. Describe the application
+
+Open **<https://console.cloud.google.com/auth/overview>** and click **Get started**:
+
+1. **App information** — App name: `Allkin`. User support email: your own address. **Next**.
+2. **Audience** — choose **External**. (**Internal** only exists with Google Workspace; choose it if only your organisation will sign in: step 4 and the warning screen then disappear.) **Next**.
+3. **Contact information** — your address again. **Next**.
+4. Tick the agreement, **Continue**, then **Create**.
+
+Nothing to fill in under "Data access": Allkin asks Google for the permissions of the products you tick.
+
+## 4. Publish the application
+
+Open **<https://console.cloud.google.com/auth/audience>**. Under "Publishing status" the application is in **Testing**: click **Publish app**, then **Confirm**. It now reads **In production**.
+
+This matters: in Testing, only the accounts listed as test users can sign in, and **the connection dies after seven days**. Publishing asks for nothing else — no verification by Google is needed for your own use; Google will simply show a warning screen at the sign-in (step 7).
+
+## 5. Create the client
+
+Open **<https://console.cloud.google.com/auth/clients>** and click **Create client**:
+
+1. **Application type**: **Web application**.
+2. **Name**: `Allkin`.
+3. Under **Authorized redirect URIs**, click **Add URI** and paste the redirect URI of the "Service" tab, **exactly** — protocol, port, no trailing slash. Leave "Authorized JavaScript origins" empty, and "Use this client for an AI-powered agent" unticked.
+4. **Create**.
+
+## 6. Copy the Client ID and the Client secret
+
+Google shows both in a window. **Copy the secret now: it is shown only this once.** Paste the Client ID and the Client secret on the "Service" tab of Allkin.
+
+A secret lost: open the client in the list, **Add secret**, copy the new one, and replace it in Allkin.
+
+## 7. Connect
+
+In Allkin, tick the products and what your agents may do with each, then **Connect**. At Google:
+
+1. Choose your account.
+2. "Google hasn't verified this app": it is your own application. Click **Advanced**, then **Go to Allkin (unsafe)**.
+3. **Tick every permission** Google lists — one left unticked is refused to your agents later — then **Continue**.
+
+Each product ticked is now in the list of your services under its own name; you give it to an agent from the agent's page, like any service. An agent that has Calendar does not reach your mail.
+
+A change made in the Google console can take from five minutes to a few hours to apply. If the sign-in fails right after a change, wait a little and try again.
+
+## When it fails
+
+- **`redirect_uri_mismatch`** — the URI declared at Google is not the one Allkin sent. Copy the one of the "Service" tab again, character for character; if you open Allkin under several addresses, declare each one.
+- **"Invalid redirect: must end with a public top-level domain"** or **"must use https"**, when saving the client — see "Before you start".
+- **"Access blocked: Allkin has not completed the Google verification process"** (error 403 `access_denied`) — the application is still in Testing and your account is not a test user. Publish it (step 4).
+- **The connection stops after a week** — the application was in Testing when you connected. Publish it, then connect again.
+- **A product in error, "API has not been used in project… or it is disabled"** — its API is not enabled (step 2), or was enabled in another project.
+- **An agent gets a 403, "insufficient authentication scopes"** — a permission was left unticked at Google. Tick the product's permission in Allkin and connect again, ticking everything on Google's screen.
+- **`invalid_client`** — the Client ID or the secret is wrong. Create a new secret (step 6).
+- **"Access blocked: your organisation's administrator must review this app"** (Google Workspace) — the administrator trusts the application in the Admin console, under Security → API controls.
+
+## The products
+
+Tick only what your agents need: "Read mail" is enough for an agent that only reads. Ticking or unticking a product changes what Google must grant: you are sent to Google again to approve the new list. A product unticked loses its service, and the agents that had it lose it.
+
+## Good to know
+
+Sending a mail, sharing a file and deleting ask for your confirmation each time, whatever the agent. A product can still be connected on its own, with its own identifiers, from its own entry of the catalogue.

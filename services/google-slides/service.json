@@ -1,0 +1,72 @@
+{
+  "label": "Google Slides",
+  "authType": "oauth2",
+  "category": "office",
+  "description": "Presentations: read, create, write",
+  "logo": "M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z",
+  "color": "#f4b400",
+  "apiBaseUrl": "https://slides.googleapis.com/v1",
+  "account": "google",
+  "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
+  "tokenUrl": "https://oauth2.googleapis.com/token",
+  "commonScopes": [
+    {
+      "value": "https://www.googleapis.com/auth/presentations",
+      "label": "Read and write presentations"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/presentations.readonly",
+      "label": "Read presentations"
+    },
+    {
+      "value": "https://www.googleapis.com/auth/drive.file",
+      "label": "Create presentations in Drive"
+    }
+  ],
+  "agentGuide": "Base path /v1; the id is the one in the presentation's URL. Read: GET /presentations/<id> (slides[].objectId; on each slide pageElements[] with objectId, shape.placeholder.type TITLE | BODY | SUBTITLE, and the text in shape.text.textElements[].textRun.content) — large: use extract, e.g. slides[].pageElements[].shape.text.textElements[].textRun.content. Create: POST /presentations {\"title\": \"...\"} (one empty title slide). Everything else is POST /presentations/<id>:batchUpdate {\"requests\": [...]}, applied in order: a slide: {\"createSlide\": {\"objectId\": \"slide_2\", \"slideLayoutReference\": {\"predefinedLayout\": \"TITLE_AND_BODY\"}, \"placeholderIdMappings\": [{\"layoutPlaceholder\": {\"type\": \"TITLE\"}, \"objectId\": \"slide_2_title\"}, {\"layoutPlaceholder\": {\"type\": \"BODY\"}, \"objectId\": \"slide_2_body\"}]}} (layouts: BLANK, TITLE, TITLE_AND_BODY, TITLE_AND_TWO_COLUMNS, SECTION_HEADER, BIG_NUMBER; ids you choose, 5 to 50 characters); text: {\"insertText\": {\"objectId\": \"slide_2_title\", \"text\": \"...\"}}; bullets: {\"createParagraphBullets\": {\"objectId\": \"slide_2_body\", \"textRange\": {\"type\": \"ALL\"}, \"bulletPreset\": \"BULLET_DISC_CIRCLE_SQUARE\"}}; replace everywhere: {\"replaceAllText\": {\"containsText\": {\"text\": \"{{name}}\", \"matchCase\": true}, \"replaceText\": \"...\"}}; an image from a public URL: {\"createImage\": {\"url\": \"https://…\", \"elementProperties\": {\"pageObjectId\": \"slide_2\"}}}; remove: {\"deleteObject\": {\"objectId\": \"...\"}}. Mapping the placeholders when you create a slide is what lets you write into them in the same call. Finding presentations, copying one as a template (POST /files/<id>/copy) and exporting to PDF or .pptx are Google Drive's job.",
+  "docUrl": "https://developers.google.com/slides/api/reference/rest",
+  "locales": {
+    "fr": {
+      "description": "Présentations : lire, créer, écrire",
+      "commonScopes": [
+        {
+          "label": "Lire et modifier les présentations"
+        },
+        {
+          "label": "Lire les présentations"
+        },
+        {
+          "label": "Créer des présentations dans Drive"
+        }
+      ]
+    },
+    "es": {
+      "description": "Presentaciones: leer, crear, escribir",
+      "commonScopes": [
+        {
+          "label": "Leer y editar las presentaciones"
+        },
+        {
+          "label": "Leer las presentaciones"
+        },
+        {
+          "label": "Crear presentaciones en Drive"
+        }
+      ]
+    },
+    "de": {
+      "description": "Präsentationen: lesen, anlegen, schreiben",
+      "commonScopes": [
+        {
+          "label": "Präsentationen lesen und bearbeiten"
+        },
+        {
+          "label": "Präsentationen lesen"
+        },
+        {
+          "label": "Präsentationen in Drive anlegen"
+        }
+      ]
+    }
+  }
+}

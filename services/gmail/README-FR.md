@@ -1,15 +1,30 @@
 # Gmail
 
-Ta boîte Gmail : lire, chercher, étiqueter, répondre et envoyer.
+Votre boîte Gmail : lire, chercher, étiqueter, rédiger des brouillons, répondre et envoyer — avec des pièces jointes.
 
-## L'application
+## Se connecter
 
-La même application Google Cloud que les autres services Google d'Allkin : **<https://console.cloud.google.com>** → un projet → **API et services → Identifiants → Créer des identifiants → ID client OAuth**, type **Application Web**, avec l'URI de redirection affichée dans l'onglet « Service » recopiée caractère pour caractère. Saisis ici son ID client et son secret, coche les portées, **Se connecter**.
+Le plus simple est le service **Google** : une seule connexion pour tout votre compte Google, où vous cochez Gmail et ce que vos agents peuvent y faire. Gmail apparaît alors parmi vos services sous son propre nom. Voyez l'aide de « Google ».
 
-Active **Gmail API** dans la **Bibliothèque** du même projet : une portée sur une API désactivée donne un refus qui ne dit pas pourquoi.
+Gmail peut aussi être connecté seul, ici, avec la même application Google Cloud que tous les services Google : celle que vous créez en suivant les étapes 1 à 6 de l'aide du service « Google » — un projet, l'API activée, l'application publiée, un client de type **Application Web**, avec l'URI de redirection de l'onglet « Service » recopiée caractère pour caractère. Saisissez son ID client et son code secret, cochez les autorisations, **Connecter**.
 
-Tant que l'écran de consentement est en *Test*, seuls les utilisateurs de test peuvent autoriser et le jeton meurt au bout de sept jours : passe-le en *Production* pour une connexion durable. Voir l'aide de « Google (toutes API) » pour le détail.
+Dans les deux cas, activez **Gmail API** dans la **Bibliothèque** du projet.
 
-## Bon à savoir
+## Les autorisations
 
-« Lire les mails » suffit pour un agent qui ne fait que lire ; « Envoyer » seulement s'il doit écrire. L'envoi demande ta confirmation.
+- **Lire les mails** : suffit à un agent qui trie, résume ou répond à vos questions.
+- **Lire, étiqueter, archiver, rédiger des brouillons et envoyer** : toute la boîte, sauf supprimer définitivement.
+- **Rédiger des brouillons et envoyer**, **Envoyer seulement** : pour un agent qui écrit sans lire vos mails.
+- **Filtres, signature, réponse automatique** : les réglages de la boîte.
+
+## Ce qu'un agent en fait
+
+Il lit un message en texte, enregistre une pièce jointe dans ses fichiers, et écrit un mail avec des pièces jointes prises dans ses fichiers. Demandez-lui un **brouillon** quand vous voulez relire avant que rien ne parte : le brouillon attend dans Gmail, et vous l'envoyez vous-même.
+
+## Garde-fous
+
+Envoyer — un mail ou un brouillon —, créer un filtre, modifier un réglage et supprimer définitivement demandent chacun votre confirmation ; donner à un autre compte l'accès à la boîte est refusé à tous les agents. L'interrupteur « lecture seule sur les services » d'un agent ferme toute écriture.
+
+## Quand un mail arrive
+
+Une action peut réveiller un agent quand un mail atteint cette boîte : dans la page d'une action, choisissez l'événement « Mail arrivé », puis la boîte. Allkin regarde alors la boîte de réception toutes les deux minutes.
