@@ -114,7 +114,7 @@
       "web": false,
       "ui": false,
       "icon": "icon.svg",
-      "updatedAt": "2026-11-15T10:10:43+01:00",
+      "updatedAt": "2026-12-15T14:27:14+01:00",
       "locales": {
         "en": {
           "name": "Home Assistant bridge",
@@ -295,7 +295,7 @@
       "web": true,
       "ui": true,
       "icon": "icon.svg",
-      "updatedAt": "2026-11-27T08:52:05+01:00",
+      "updatedAt": "2026-12-15T14:27:14+01:00",
       "locales": {
         "en": {
           "name": "Recorder",
@@ -541,7 +541,7 @@
       "web": true,
       "ui": true,
       "icon": "icon.svg",
-      "updatedAt": "2026-11-15T10:10:43+01:00",
+      "updatedAt": "2026-12-15T14:27:14+01:00",
       "locales": {
         "en": {
           "name": "Telegram bridge",
@@ -1370,7 +1370,7 @@
       "author": "Allkin",
       "category": "code",
       "drawing": "plug",
-      "updatedAt": "2026-11-21T07:33:52+01:00",
+      "updatedAt": "2026-12-15T14:27:14+01:00",
       "locales": {
         "en": {
           "name": "Create services",
@@ -11359,6 +11359,86 @@
       ]
     },
     {
+      "id": "tmdb",
+      "definition": {
+        "label": "TMDB",
+        "authType": "api_key",
+        "category": "media",
+        "description": "Films, series and people: details, cast, where to watch",
+        "logo": "M6.62 12a2.291 2.291 0 0 1 2.292-2.295h-.013A2.291 2.291 0 0 1 11.189 12a2.291 2.291 0 0 1-2.29 2.291h.013A2.291 2.291 0 0 1 6.62 12zm10.72-4.062h4.266a2.291 2.291 0 0 0 2.29-2.291 2.291 2.291 0 0 0-2.29-2.296H17.34a2.291 2.291 0 0 0-2.291 2.296 2.291 2.291 0 0 0 2.29 2.29zM2.688 20.645h8.285a2.291 2.291 0 0 0 2.291-2.292 2.291 2.291 0 0 0-2.29-2.295H2.687a2.291 2.291 0 0 0-2.291 2.295 2.291 2.291 0 0 0 2.29 2.292zm10.881-6.354h.81l1.894-4.586H15.19l-1.154 3.008h-.013l-1.135-3.008h-1.154zm4.208 0h1.011V9.705h-1.011zm2.878 0h3.235v-.93h-2.223v-.933h1.99v-.934h-1.99v-.855h2.107v-.934h-3.112zM1.31 7.941h1.01V4.247h1.31v-.895H0v.895h1.31zm3.747 0h1.011V5.959h1.958v1.984h1.011v-4.59h-1.01v1.711H6.061V3.351H5.057zm5.348 0h3.242v-.933H11.41v-.934h1.99v-.933h-1.99v-.856h2.107v-.934h-3.112zM.162 14.296h1.005v-3.52h.013l1.167 3.52h.765l1.206-3.52h.013v3.52h1.011v-4.59H3.82L2.755 12.7h-.013L1.686 9.705H.156zm14.534 6.353h1.641a3.188 3.188 0 0 0 .98-.149 2.531 2.531 0 0 0 .824-.437 2.123 2.123 0 0 0 .567-.713 2.193 2.193 0 0 0 .223-.983 2.399 2.399 0 0 0-.218-1.07 1.958 1.958 0 0 0-.586-.716 2.405 2.405 0 0 0-.873-.392 4.349 4.349 0 0 0-1.046-.13h-1.519zm1.013-3.656h.596a2.26 2.26 0 0 1 .606.08 1.514 1.514 0 0 1 .503.244 1.167 1.167 0 0 1 .34.412 1.28 1.28 0 0 1 .13.587 1.546 1.546 0 0 1-.13.658 1.127 1.127 0 0 1-.347.433 1.41 1.41 0 0 1-.518.238 2.797 2.797 0 0 1-.649.07h-.538zm4.686 3.656h1.88a2.997 2.997 0 0 0 .613-.064 1.735 1.735 0 0 0 .554-.214 1.221 1.221 0 0 0 .402-.39 1.105 1.105 0 0 0 .155-.606 1.188 1.188 0 0 0-.071-.415 1.01 1.01 0 0 0-.204-.34 1.087 1.087 0 0 0-.317-.24 1.297 1.297 0 0 0-.413-.13v-.012a1.203 1.203 0 0 0 .575-.366.962.962 0 0 0 .216-.648 1.081 1.081 0 0 0-.149-.603 1.022 1.022 0 0 0-.389-.354 1.673 1.673 0 0 0-.54-.169 4.463 4.463 0 0 0-.6-.041h-1.712zm1.011-3.734h.687a1.4 1.4 0 0 1 .24.022.748.748 0 0 1 .22.075.432.432 0 0 1 .16.147.418.418 0 0 1 .061.236.47.47 0 0 1-.055.233.433.433 0 0 1-.146.156.62.62 0 0 1-.204.084 1.058 1.058 0 0 1-.23.026h-.745zm0 1.835h.765a1.96 1.96 0 0 1 .266.02 1.015 1.015 0 0 1 .26.07.519.519 0 0 1 .204.152.406.406 0 0 1 .08.26.481.481 0 0 1-.06.253.519.519 0 0 1-.16.168.62.62 0 0 1-.217.09 1.155 1.155 0 0 1-.237.027H21.4z",
+        "color": "#01b4e4",
+        "apiBaseUrl": "https://api.themoviedb.org/3",
+        "extraHosts": [
+          "image.tmdb.org"
+        ],
+        "secretPlacement": "header",
+        "apiKeyHeader": "Authorization",
+        "apiKeyPrefix": "Bearer ",
+        "extraHeaders": {
+          "Accept": "application/json"
+        },
+        "testPath": "/authentication",
+        "testExpect": "success",
+        "sensitivePaths": [
+          {
+            "method": "POST",
+            "path": "*",
+            "action": "confirm",
+            "label": "Write to a TMDB account (rating, watchlist, favourites, list)"
+          },
+          {
+            "method": "DELETE",
+            "path": "*",
+            "action": "confirm",
+            "label": "Delete (a rating, a list, a session)"
+          }
+        ],
+        "agentGuide": "A catalogue of films, series and people, read-only here. The base already ends with /3: call /search/multi, never /3/search/multi. Add language=<the user's language as fr-FR, es-ES, de-DE> to every call (titles and overviews come translated; en-US otherwise). Search: GET /search/multi?query=<words> (each result has media_type movie, tv or person), or /search/movie?query=<title>&year=<year>, /search/tv?query=<title>&first_air_date_year=<year>, /search/person?query=<name>. One item: GET /movie/<id>, /tv/<id>, /tv/<id>/season/<n>, /person/<id>; add append_to_response=credits,videos,release_dates,recommendations,watch/providers (comma-separated, combined_credits for a person) to get several datasets in one call instead of several calls. From an IMDb id: GET /find/tt0903747?external_source=imdb_id. Lists: /trending/all/week (all, movie, tv or person; day or week), /movie/now_playing?region=FR, /movie/upcoming?region=FR, /movie/popular, /movie/top_rated, /tv/on_the_air, /tv/airing_today. Filter: GET /discover/movie?with_genres=<ids>&primary_release_year=2026&vote_average.gte=7&sort_by=popularity.desc (also /discover/tv; genre ids from /genre/movie/list and /genre/tv/list; what a streaming service offers: with_watch_providers=<ids>&watch_region=FR, provider ids from /watch/providers/movie?watch_region=FR). Where to watch: GET /movie/<id>/watch/providers or /tv/<id>/watch/providers, then results.<COUNTRY CODE>.flatrate, .rent, .buy and .link (a TMDB page: there are no direct links to the services); this data comes from JustWatch, say so when you give it. Lists come twenty per page as results[] with page and total_pages: ask page=2 for more. Pictures: poster_path, backdrop_path, profile_path and still_path are completed as https://image.tmdb.org/t/p/w500<path> (w185, w780 or original for other sizes). Dates are YYYY-MM-DD, vote_average is out of 10, runtime in minutes. Ratings, watchlist and lists of a TMDB account need a user session this service does not open: say so rather than try. The token is set by Allkin.",
+        "docUrl": "https://developer.themoviedb.org/reference/intro/getting-started",
+        "locales": {
+          "fr": {
+            "description": "Films, séries et personnalités : fiches, distribution, où regarder",
+            "sensitivePaths": [
+              {
+                "label": "Écrire sur un compte TMDB (note, liste de suivi, favoris, liste)"
+              },
+              {
+                "label": "Supprimer (une note, une liste, une session)"
+              }
+            ]
+          },
+          "es": {
+            "description": "Películas, series y personas: fichas, reparto, dónde ver",
+            "sensitivePaths": [
+              {
+                "label": "Escribir en una cuenta de TMDB (valoración, lista de seguimiento, favoritos, lista)"
+              },
+              {
+                "label": "Eliminar (una valoración, una lista, una sesión)"
+              }
+            ]
+          },
+          "de": {
+            "description": "Filme, Serien und Personen: Details, Besetzung, wo ansehen",
+            "sensitivePaths": [
+              {
+                "label": "In ein TMDB-Konto schreiben (Bewertung, Merkliste, Favoriten, Liste)"
+              },
+              {
+                "label": "Löschen (eine Bewertung, eine Liste, eine Sitzung)"
+              }
+            ]
+          }
+        }
+      },
+      "readmes": [
+        "README.md",
+        "README-FR.md",
+        "README-ES.md",
+        "README-DE.md"
+      ]
+    },
+    {
       "id": "todoist",
       "definition": {
         "label": "Todoist",
@@ -11451,6 +11531,46 @@
           },
           "de": {
             "description": "Indexer Prowlarr, Jackett – Torznab-Standard"
+          }
+        }
+      },
+      "readmes": [
+        "README.md",
+        "README-FR.md",
+        "README-ES.md",
+        "README-DE.md"
+      ]
+    },
+    {
+      "id": "trakt",
+      "definition": {
+        "label": "Trakt",
+        "authType": "api_key",
+        "category": "media",
+        "description": "What is being watched: charts, calendars, public profiles (read)",
+        "logo": "m15.082 15.107-.73-.73 9.578-9.583a4.499 4.499 0 0 0-.115-.575L13.662 14.382l1.08 1.08-.73.73-1.81-1.81L23.422 3.144c-.075-.15-.155-.3-.25-.44L11.508 14.377l2.154 2.155-.73.73-7.193-7.199.73-.73 4.309 4.31L22.546 1.86A5.618 5.618 0 0 0 18.362 0H5.635A5.637 5.637 0 0 0 0 5.634V18.37A5.632 5.632 0 0 0 5.635 24h12.732C21.477 24 24 21.48 24 18.37V6.19l-8.913 8.918zm-4.314-2.155L6.814 8.988l.73-.73 3.954 3.96zm1.075-1.084-3.954-3.96.73-.73 3.959 3.96zm9.853 5.688a4.141 4.141 0 0 1-4.14 4.14H6.438a4.144 4.144 0 0 1-4.139-4.14V6.438A4.141 4.141 0 0 1 6.44 2.3h10.387v1.04H6.438c-1.71 0-3.099 1.39-3.099 3.1V17.55c0 1.71 1.39 3.105 3.1 3.105h11.117c1.71 0 3.1-1.395 3.1-3.105v-1.754h1.04v1.754z",
+        "color": "#9f42c6",
+        "apiBaseUrl": "https://api.trakt.tv",
+        "secretPlacement": "header",
+        "apiKeyHeader": "trakt-api-key",
+        "extraHeaders": {
+          "trakt-api-version": "2",
+          "Content-Type": "application/json",
+          "User-Agent": "allkin/1.0 (+https://allk.in)"
+        },
+        "testPath": "/genres/movies",
+        "testExpect": "slug",
+        "agentGuide": "Public data of Trakt, read-only: every POST, PUT and DELETE needs a sign-in this service does not do (401) — say so rather than try. An item is named by its Trakt id, its slug (the-matrix-1999) or its IMDb id; answers carry ids {trakt, slug, imdb, tmdb}. By default an item is title, year and ids only: add extended=full for overview, rating, runtime, genres, status, first_aired — only when you need them. Search: GET /search/movie?query=<title> (movie, show, episode, person, list, or several: /search/movie,show?query=...); the exact title first: /search/movie/exact?query=<title>; from another id: /search/imdb/tt0133093, /search/tmdb/603?type=movie. One item: /movies/<id>, /shows/<id>, /shows/<id>/seasons, /shows/<id>/seasons/<n> (its episodes), /shows/<id>/seasons/<n>/episodes/<e>, /shows/<id>/next_episode, /shows/<id>/last_episode, /movies/<id>/people, /movies/<id>/ratings, /movies/<id>/related, /people/<id>, /people/<id>/movies. Charts: /movies/trending (watched right now, with watchers), /movies/popular, /movies/anticipated, /movies/boxoffice, /movies/watched/weekly (daily, weekly, monthly, yearly, all) — the same under /shows. Calendars: /calendars/all/shows/<YYYY-MM-DD>/<days> (episodes airing), /calendars/all/shows/premieres/<date>/<days>, /calendars/all/movies/<date>/<days>, /calendars/all/streaming/<date>/<days>; /calendars/my/... needs the sign-in. A member's public profile, by the username of trakt.tv/users/<username>: /users/<username>/watchlist/movies/added/desc (or shows), /users/<username>/history?limit=20 (also start_at= and end_at= as YYYY-MM-DD), /users/<username>/watched/movies, /users/<username>/watched/shows, /users/<username>/ratings/movies, /users/<username>/lists, then /users/<username>/lists/<list id>/items/movie,show. Ask the user for their username; a private profile answers 401: tell them, do not retry. /users/<username>/stats is only real for a VIP member (zeros otherwise). Lists are paged: send page=1&limit=20, an empty array is the end. Filters on charts and lists: genres=<slugs>, years=2020-2026, ratings=75-100, countries=fr. The watchnow endpoints are not open to every application: where to watch is another service's job. 500 calls per five minutes; on 429 wait what Retry-After says. 403 means the Client ID is wrong or the application is not allowed. The key and the headers are set by Allkin.",
+        "docUrl": "https://developer.trakt.tv",
+        "locales": {
+          "fr": {
+            "description": "Ce qui se regarde : classements, calendriers, profils publics (lecture)"
+          },
+          "es": {
+            "description": "Lo que se está viendo: clasificaciones, calendarios, perfiles públicos (lectura)"
+          },
+          "de": {
+            "description": "Was gerade geschaut wird: Charts, Kalender, öffentliche Profile (Lesen)"
           }
         }
       },
@@ -11712,6 +11832,68 @@
               },
               {
                 "label": "Ein Deployment auslösen"
+              }
+            ]
+          }
+        }
+      },
+      "readmes": [
+        "README.md",
+        "README-FR.md",
+        "README-ES.md",
+        "README-DE.md"
+      ]
+    },
+    {
+      "id": "watchmode",
+      "definition": {
+        "label": "Watchmode",
+        "authType": "api_key",
+        "category": "media",
+        "description": "Where to stream, rent or buy a film or a series, by country",
+        "glyph": "M3 5h18v12H3zM8 21h8M12 17v4M10 8.5v5l4.5-2.5z",
+        "color": "#0d9488",
+        "apiBaseUrl": "https://api.watchmode.com/v1",
+        "secretPlacement": "header",
+        "apiKeyHeader": "X-API-Key",
+        "testPath": "/status/",
+        "testExpect": "quota",
+        "sensitivePaths": [
+          {
+            "method": "*",
+            "path": "/title/*/incorrect-data*",
+            "action": "confirm",
+            "label": "Report incorrect data to Watchmode",
+            "warning": "The report is sent to Watchmode in your name."
+          }
+        ],
+        "agentGuide": "Where films and series can be streamed, rented or bought, country by country. Every call costs credits of a monthly allowance (2,500 on the free plan): plan the fewest calls; GET /status/ is free and gives quota and quotaUsed. Paths end with a slash. A title id is the Watchmode id (1 credit), an IMDb id (tt0903747) or a TMDB id written movie-278 or tv-1396 (2 credits): when you already hold one of those, skip the search. Search: GET /search/?search_field=name&search_value=<title>&types=movie,tv gives title_results[] (id, name, type, year, imdb_id, tmdb_id) and people_results[]. Where to watch: GET /title/<id>/sources/?regions=FR gives [{source_id, name, type, region, web_url, format, price, seasons, episodes}], type being sub (subscription), free, rent, buy or tve (a TV channel's app); group the answer by type and give the name, the price and web_url. Details and sources in one call: GET /title/<id>/details/?append_to_response=sources&regions=FR (also seasons, episodes, cast-crew; each one adds a credit) gives title, plot_overview, year, runtime_minutes, genre_names, user_rating, critic_score, trailer, poster. What a service offers: GET /list-titles/?source_ids=<ids>&regions=FR&types=movie&sort_by=popularity_desc&limit=20 (source ids from /sources/?regions=FR; one country only with source_ids; also source_types=sub,free, genres=<ids from /genres/>, release_date_start=YYYY-MM-DD; types are movie, tv_series, tv_miniseries, tv_movie, tv_special, short_film). New on streaming: GET /releases/?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD&limit=50 (mostly US dates). Leaving soon: GET /title-leaving-dates/?regions=FR (ten results only on the free plan). Episodes: /title/<id>/seasons/, /title/<id>/episodes/?season=1&include_sources=false. Only the countries of the plan answer (three chosen at sign-up on the free plan; GET /regions/ says which, plan_enabled): no source for another country means not covered, not unavailable — say which. 401 is a wrong key or an endpoint of a paid plan, 429 the allowance or the rate (120 calls a minute) used up: stop, do not retry. On the free plan, name Watchmode.com as the source when you give its data. The key is set by Allkin.",
+        "docUrl": "https://api.watchmode.com/docs/",
+        "locales": {
+          "fr": {
+            "description": "Où regarder, louer ou acheter un film ou une série, par pays",
+            "sensitivePaths": [
+              {
+                "label": "Signaler une donnée incorrecte à Watchmode",
+                "warning": "Le signalement part chez Watchmode en votre nom."
+              }
+            ]
+          },
+          "es": {
+            "description": "Dónde ver, alquilar o comprar una película o una serie, por país",
+            "sensitivePaths": [
+              {
+                "label": "Informar de un dato incorrecto a Watchmode",
+                "warning": "El aviso se envía a Watchmode en su nombre."
+              }
+            ]
+          },
+          "de": {
+            "description": "Wo ein Film oder eine Serie gestreamt, geliehen oder gekauft werden kann, nach Land",
+            "sensitivePaths": [
+              {
+                "label": "Falsche Daten an Watchmode melden",
+                "warning": "Die Meldung geht in Ihrem Namen an Watchmode."
               }
             ]
           }

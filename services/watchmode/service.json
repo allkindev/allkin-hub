@@ -1,0 +1,53 @@
+{
+  "label": "Watchmode",
+  "authType": "api_key",
+  "category": "media",
+  "description": "Where to stream, rent or buy a film or a series, by country",
+  "glyph": "M3 5h18v12H3zM8 21h8M12 17v4M10 8.5v5l4.5-2.5z",
+  "color": "#0d9488",
+  "apiBaseUrl": "https://api.watchmode.com/v1",
+  "secretPlacement": "header",
+  "apiKeyHeader": "X-API-Key",
+  "testPath": "/status/",
+  "testExpect": "quota",
+  "sensitivePaths": [
+    {
+      "method": "*",
+      "path": "/title/*/incorrect-data*",
+      "action": "confirm",
+      "label": "Report incorrect data to Watchmode",
+      "warning": "The report is sent to Watchmode in your name."
+    }
+  ],
+  "agentGuide": "Where films and series can be streamed, rented or bought, country by country. Every call costs credits of a monthly allowance (2,500 on the free plan): plan the fewest calls; GET /status/ is free and gives quota and quotaUsed. Paths end with a slash. A title id is the Watchmode id (1 credit), an IMDb id (tt0903747) or a TMDB id written movie-278 or tv-1396 (2 credits): when you already hold one of those, skip the search. Search: GET /search/?search_field=name&search_value=<title>&types=movie,tv gives title_results[] (id, name, type, year, imdb_id, tmdb_id) and people_results[]. Where to watch: GET /title/<id>/sources/?regions=FR gives [{source_id, name, type, region, web_url, format, price, seasons, episodes}], type being sub (subscription), free, rent, buy or tve (a TV channel's app); group the answer by type and give the name, the price and web_url. Details and sources in one call: GET /title/<id>/details/?append_to_response=sources&regions=FR (also seasons, episodes, cast-crew; each one adds a credit) gives title, plot_overview, year, runtime_minutes, genre_names, user_rating, critic_score, trailer, poster. What a service offers: GET /list-titles/?source_ids=<ids>&regions=FR&types=movie&sort_by=popularity_desc&limit=20 (source ids from /sources/?regions=FR; one country only with source_ids; also source_types=sub,free, genres=<ids from /genres/>, release_date_start=YYYY-MM-DD; types are movie, tv_series, tv_miniseries, tv_movie, tv_special, short_film). New on streaming: GET /releases/?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD&limit=50 (mostly US dates). Leaving soon: GET /title-leaving-dates/?regions=FR (ten results only on the free plan). Episodes: /title/<id>/seasons/, /title/<id>/episodes/?season=1&include_sources=false. Only the countries of the plan answer (three chosen at sign-up on the free plan; GET /regions/ says which, plan_enabled): no source for another country means not covered, not unavailable — say which. 401 is a wrong key or an endpoint of a paid plan, 429 the allowance or the rate (120 calls a minute) used up: stop, do not retry. On the free plan, name Watchmode.com as the source when you give its data. The key is set by Allkin.",
+  "docUrl": "https://api.watchmode.com/docs/",
+  "locales": {
+    "fr": {
+      "description": "Où regarder, louer ou acheter un film ou une série, par pays",
+      "sensitivePaths": [
+        {
+          "label": "Signaler une donnée incorrecte à Watchmode",
+          "warning": "Le signalement part chez Watchmode en votre nom."
+        }
+      ]
+    },
+    "es": {
+      "description": "Dónde ver, alquilar o comprar una película o una serie, por país",
+      "sensitivePaths": [
+        {
+          "label": "Informar de un dato incorrecto a Watchmode",
+          "warning": "El aviso se envía a Watchmode en su nombre."
+        }
+      ]
+    },
+    "de": {
+      "description": "Wo ein Film oder eine Serie gestreamt, geliehen oder gekauft werden kann, nach Land",
+      "sensitivePaths": [
+        {
+          "label": "Falsche Daten an Watchmode melden",
+          "warning": "Die Meldung geht in Ihrem Namen an Watchmode."
+        }
+      ]
+    }
+  }
+}
