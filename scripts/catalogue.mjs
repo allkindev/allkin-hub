@@ -6,13 +6,12 @@
  * and services (services/). A repository holds one of these folders or
  * several; the missing ones are simply empty in the catalogue.
  *
- *   node scripts/catalogue.mjs            rewrites catalogue.json and signs it (Allkin's repositories)
+ *   node scripts/catalogue.mjs            rewrites catalogue.json and signs it (Allkin's own repository)
  *   node scripts/catalogue.mjs --check    checks without writing (exit 1 on a difference)
  *   node scripts/catalogue.mjs --unsigned writes without signing (a repository that is not Allkin's)
  *
- * SIGNATURE. Allkin only reads the catalogue of one of its own four
- * repositories (allkin-agents, allkin-integrations, allkin-skills,
- * allkin-services) when `catalogue.json.sig` holds the owner's Ed25519
+ * SIGNATURE. Allkin only reads the catalogue of its own repository
+ * (allkin-hub) when `catalogue.json.sig` holds the owner's Ed25519
  * signature of the bytes of `catalogue.json` (see src/catalogue-signature.ts
  * in Allkin, which carries the public key). The private key never enters a
  * repository: it is read from `~/.allkin-signing/catalogue.key` (PEM), or
@@ -25,7 +24,7 @@
  * SHA-256 digest. Allkin refuses to install an entry whose files do not
  * match — hence running this script after EVERY change.
  *
- * No channel, no validation file: an entry of one of Allkin's repositories
+ * No channel, no validation file: an entry of Allkin's own repository
  * is validated by construction, one of another repository is pending. The
  * code keeps the folder names of before — plugins/, skills/ —, the user
  * reads them as integrations and competences.
