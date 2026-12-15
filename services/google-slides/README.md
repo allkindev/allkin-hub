@@ -2,13 +2,90 @@
 
 Your Google Slides presentations: read, create and write.
 
-## Connecting
+## Connecting: the Google credentials, step by step
 
-The simplest way is the **Google** service: one sign-in for your whole Google account, where you tick Google Slides and what your agents may do in it; it then appears among your services under its own name. See the help of "Google".
+Google asks every application for its own identifiers — a **Client ID** and a **Client secret** — which you create yourself in Google Cloud. It is free, it takes ten minutes, and the same two serve every Google service of Allkin: if you already have them, enable this API (step 2) and go to step 7.
 
-It can also be connected on its own, here, with the Client ID and Client Secret of your Google Cloud application and the redirect URI of the "Service" tab copied character for character.
+To connect your whole Google account at once — Gmail, Calendar, Drive… — use the **Google** service of the catalogue instead: the same steps, the same identifiers, and you tick the products there.
 
-Either way, enable **Google Slides API** under **Library** of the project: a permission on a disabled API gives a refusal that does not say why.
+### Before you start: the address of Allkin
+
+Look at the redirect URI shown on the "Service" tab. Google only accepts two kinds of address:
+
+- **`https://` with a real domain name** — `https://allkin.example.com/api/services/oauth/callback`, or the HTTPS name Tailscale gives the machine;
+- **`http://localhost`** — `http://localhost:9191/api/services/oauth/callback`.
+
+Anything else is refused when you save it: an IP address (`http://192.168.1.20:9191/…`), the bare name of a machine (`http://my-server:9191/…`), a `.local` name. If that is what the "Service" tab shows, open Allkin another way for the time of the sign-in:
+
+- by its `https://` address, if it has one;
+- or through `localhost`: on the machine itself, or from your computer with an SSH tunnel — `ssh -L 9191:localhost:9191 allkin@your-server`, then open `http://localhost:9191`.
+
+Once connected, go back to your usual address: only the sign-in needs this one.
+
+### 1. Create a project
+
+Open **[console.cloud.google.com/projectcreate](https://console.cloud.google.com/projectcreate)**, name the project (`Allkin`), click **Create**.
+
+Then check the name shown in the project selector, at the top of the page: the console often stays on another project, and everything that follows must be done in this one.
+
+### 2. Enable the API
+
+Open **[Google Slides API](https://console.cloud.google.com/apis/library/slides.googleapis.com)** and click **Enable**. Check first that the project named at the top of the page is the one you just created.
+
+### 3. Describe the application
+
+Open **[console.cloud.google.com/auth/overview](https://console.cloud.google.com/auth/overview)** and click **Get started**:
+
+1. **App information** — App name: `Allkin`. User support email: your own address. **Next**.
+2. **Audience** — choose **External**. (**Internal** only exists with Google Workspace; choose it if only your organisation will sign in: step 4 and the warning screen then disappear.) **Next**.
+3. **Contact information** — your address again. **Next**.
+4. Tick the agreement, **Continue**, then **Create**.
+
+Nothing to fill in under "Data access": Allkin asks Google for the permissions of the products you tick.
+
+### 4. Publish the application
+
+Open **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)**. Under "Publishing status" the application is in **Testing**: click **Publish app**, then **Confirm**. It now reads **In production**.
+
+This matters: in Testing, only the accounts listed as test users can sign in, and **the connection dies after seven days**. Publishing asks for nothing else — no verification by Google is needed for your own use; Google will simply show a warning screen at the sign-in (step 7).
+
+### 5. Create the client
+
+Open **[console.cloud.google.com/auth/clients](https://console.cloud.google.com/auth/clients)** and click **Create client**:
+
+1. **Application type**: **Web application**.
+2. **Name**: `Allkin`.
+3. Under **Authorized redirect URIs**, click **Add URI** and paste the redirect URI of the "Service" tab, **exactly** — protocol, port, no trailing slash. Leave "Authorized JavaScript origins" empty, and "Use this client for an AI-powered agent" unticked.
+4. **Create**.
+
+### 6. Copy the Client ID and the Client secret
+
+Google shows both in a window. **Copy the secret now: it is shown only this once.** Paste the Client ID and the Client secret on the "Service" tab of Allkin.
+
+A secret lost: open the client in the list, **Add secret**, copy the new one, and replace it in Allkin.
+
+### 7. Connect
+
+On the "Service" tab of this service, tick what your agents may do, then **Connect**. At Google:
+
+1. Choose your account.
+2. "Google hasn't verified this app": it is your own application. Click **Advanced**, then **Go to Allkin (unsafe)**.
+3. **Tick every permission** Google lists — one left unticked is refused to your agents later — then **Continue**.
+
+The service is now connected; you give it to an agent from the agent's page.
+
+A change made in the Google console can take from five minutes to a few hours to apply. If the sign-in fails right after a change, wait a little and try again.
+
+### When it fails
+
+- **`redirect_uri_mismatch`** — the URI declared at Google is not the one Allkin sent. Copy the one of the "Service" tab again, character for character; if you open Allkin under several addresses, declare each one.
+- **"Invalid redirect: must end with a public top-level domain"** or **"must use https"**, when saving the client — see "Before you start".
+- **"Access blocked: Allkin has not completed the Google verification process"** (error 403 `access_denied`) — the application is still in Testing and your account is not a test user. Publish it (step 4).
+- **The connection stops after a week** — the application was in Testing when you connected. Publish it, then connect again.
+- **A product in error, "API has not been used in project… or it is disabled"** — its API is not enabled (step 2), or was enabled in another project.
+- **An agent gets a 403, "insufficient authentication scopes"** — a permission was left unticked at Google. Tick the product's permission in Allkin and connect again, ticking everything on Google's screen.
+- **`invalid_client`** — the Client ID or the secret is wrong. Create a new secret (step 6).
+- **"Access blocked: your organisation's administrator must review this app"** (Google Workspace) — the administrator trusts the application in the Admin console, under Security → API controls.
 
 ## Good to know
 

@@ -2,13 +2,92 @@
 
 Votre boîte Gmail : lire, chercher, étiqueter, rédiger des brouillons, répondre et envoyer — avec des pièces jointes.
 
-## Se connecter
+## Se connecter : les identifiants Google, pas à pas
 
-Le plus simple est le service **Google** : une seule connexion pour tout votre compte Google, où vous cochez Gmail et ce que vos agents peuvent y faire. Gmail apparaît alors parmi vos services sous son propre nom. Voyez l'aide de « Google ».
+Google demande à chaque application ses propres identifiants — un **ID client** et un **code secret** — que vous créez vous-même dans Google Cloud. C'est gratuit, cela prend dix minutes, et les deux mêmes servent à tous les services Google d'Allkin : si vous les avez déjà, activez cette API (étape 2) et passez à l'étape 7.
 
-Gmail peut aussi être connecté seul, ici, avec la même application Google Cloud que tous les services Google : celle que vous créez en suivant les étapes 1 à 6 de l'aide du service « Google » — un projet, l'API activée, l'application publiée, un client de type **Application Web**, avec l'URI de redirection de l'onglet « Service » recopiée caractère pour caractère. Saisissez son ID client et son code secret, cochez les autorisations, **Connecter**.
+Pour connecter tout votre compte Google en une fois — Gmail, Agenda, Drive… —, utilisez plutôt le service **Google** du catalogue : les mêmes étapes, les mêmes identifiants, et vous y cochez les produits.
 
-Dans les deux cas, activez **Gmail API** dans la **Bibliothèque** du projet.
+Les libellés de la console Google changent d'une version à l'autre : quand l'un d'eux diffère, fiez-vous au lien et au nom anglais donné entre parenthèses.
+
+### Avant de commencer : l'adresse d'Allkin
+
+Regardez l'URI de redirection affichée dans l'onglet « Service ». Google n'accepte que deux sortes d'adresses :
+
+- **`https://` avec un vrai nom de domaine** — `https://allkin.exemple.fr/api/services/oauth/callback`, ou le nom HTTPS que Tailscale donne à la machine ;
+- **`http://localhost`** — `http://localhost:9191/api/services/oauth/callback`.
+
+Tout le reste est refusé à l'enregistrement : une adresse IP (`http://192.168.1.20:9191/…`), le simple nom d'une machine (`http://mon-serveur:9191/…`), un nom en `.local`. Si c'est ce que montre l'onglet « Service », ouvrez Allkin autrement le temps de la connexion :
+
+- par son adresse `https://`, s'il en a une ;
+- ou par `localhost` : sur la machine elle-même, ou depuis votre ordinateur avec un tunnel SSH — `ssh -L 9191:localhost:9191 allkin@votre-serveur`, puis ouvrez `http://localhost:9191`.
+
+Une fois connecté, revenez à votre adresse habituelle : seule la connexion a besoin de celle-ci.
+
+### 1. Créer un projet
+
+Ouvrez **[console.cloud.google.com/projectcreate](https://console.cloud.google.com/projectcreate)**, nommez le projet (`Allkin`), cliquez sur **Créer** (*Create*).
+
+Vérifiez ensuite le nom affiché dans le sélecteur de projet, en haut de la page : la console reste souvent sur un autre projet, et tout ce qui suit doit être fait dans celui-ci.
+
+### 2. Activer l'API
+
+Ouvrez **[Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com)** et cliquez sur **Activer** (*Enable*). Vérifiez d'abord que le projet nommé en haut de la page est bien celui que vous venez de créer.
+
+### 3. Décrire l'application
+
+Ouvrez **[console.cloud.google.com/auth/overview](https://console.cloud.google.com/auth/overview)** et cliquez sur **Premiers pas** (*Get started*) :
+
+1. **Informations sur l'application** (*App information*) — Nom de l'application : `Allkin`. Adresse e-mail d'assistance : la vôtre. **Suivant**.
+2. **Audience** — choisissez **Externe** (*External*). (**Interne** n'existe qu'avec Google Workspace ; choisissez-le si seule votre organisation se connectera : l'étape 4 et l'écran d'avertissement disparaissent alors.) **Suivant**.
+3. **Coordonnées** (*Contact information*) — votre adresse, de nouveau. **Suivant**.
+4. Cochez l'acceptation des règles, **Continuer**, puis **Créer**.
+
+Rien à remplir dans « Accès aux données » (*Data access*) : Allkin demande à Google les autorisations des produits que vous cochez.
+
+### 4. Publier l'application
+
+Ouvrez **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)**. Sous « État de publication » (*Publishing status*), l'application est en **Test** (*Testing*) : cliquez sur **Publier l'application** (*Publish app*), puis **Confirmer**. Elle passe **En production** (*In production*).
+
+C'est important : en Test, seuls les comptes inscrits comme utilisateurs de test peuvent se connecter, et **la connexion meurt au bout de sept jours**. Publier ne demande rien d'autre — aucune validation par Google n'est nécessaire pour votre propre usage ; Google affichera simplement un écran d'avertissement à la connexion (étape 7).
+
+### 5. Créer le client
+
+Ouvrez **[console.cloud.google.com/auth/clients](https://console.cloud.google.com/auth/clients)** et cliquez sur **Créer un client** (*Create client*) :
+
+1. **Type d'application** (*Application type*) : **Application Web** (*Web application*).
+2. **Nom** : `Allkin`.
+3. Sous **URI de redirection autorisés** (*Authorized redirect URIs*), cliquez sur **Ajouter un URI** (*Add URI*) et collez l'URI de redirection de l'onglet « Service », **à l'identique** — protocole, port, pas de barre finale. Laissez « Origines JavaScript autorisées » vide, et « Use this client for an AI-powered agent » décoché.
+4. **Créer**.
+
+### 6. Copier l'ID client et le code secret
+
+Google affiche les deux dans une fenêtre. **Copiez le code secret tout de suite : il n'est montré que cette fois.** Collez l'ID client et le code secret dans l'onglet « Service » d'Allkin.
+
+Un code secret perdu : ouvrez le client dans la liste, **Ajouter un code secret** (*Add secret*), copiez le nouveau, et remplacez-le dans Allkin.
+
+### 7. Connecter
+
+Dans l'onglet « Service » de ce service, cochez ce que vos agents peuvent faire, puis **Connecter**. Chez Google :
+
+1. Choisissez votre compte.
+2. « Google n'a pas validé cette application » : c'est votre propre application. Cliquez sur **Paramètres avancés** (*Advanced*), puis **Accéder à Allkin (non sécurisé)**.
+3. **Cochez toutes les autorisations** que Google énumère — une case laissée vide sera refusée à vos agents ensuite — puis **Continuer**.
+
+Le service est maintenant connecté ; vous le donnez à un agent depuis la page de l'agent.
+
+Un changement fait dans la console Google peut mettre de cinq minutes à quelques heures à s'appliquer. Si la connexion échoue juste après un changement, patientez un peu et réessayez.
+
+### Quand ça échoue
+
+- **`redirect_uri_mismatch`** — l'URI déclarée chez Google n'est pas celle qu'Allkin a envoyée. Recopiez celle de l'onglet « Service », caractère pour caractère ; si vous ouvrez Allkin sous plusieurs adresses, déclarez chacune.
+- **« Redirection non valide : doit se terminer par un domaine public de premier niveau »** ou **« doit utiliser https »**, à l'enregistrement du client — voyez « Avant de commencer ».
+- **« Accès bloqué : Allkin n'a pas terminé la procédure de validation de Google »** (erreur 403 `access_denied`) — l'application est encore en Test et votre compte n'est pas utilisateur de test. Publiez-la (étape 4).
+- **La connexion s'arrête au bout d'une semaine** — l'application était en Test quand vous vous êtes connecté. Publiez-la, puis reconnectez-vous.
+- **Un produit en erreur, « API has not been used in project… or it is disabled »** — son API n'est pas activée (étape 2), ou l'a été dans un autre projet.
+- **Un agent reçoit un 403, « insufficient authentication scopes »** — une autorisation est restée décochée chez Google. Cochez l'autorisation du produit dans Allkin et reconnectez-vous, en cochant tout sur l'écran de Google.
+- **`invalid_client`** — l'ID client ou le code secret est faux. Créez un nouveau code secret (étape 6).
+- **« Accès bloqué : l'administrateur de votre organisation doit examiner cette application »** (Google Workspace) — l'administrateur approuve l'application dans la console d'administration, sous Sécurité → Commandes des API.
 
 ## Les autorisations
 

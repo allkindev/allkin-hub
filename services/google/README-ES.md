@@ -22,7 +22,7 @@ Una vez conectado, vuelva a su dirección habitual: solo la conexión necesita e
 
 ## 1. Crear un proyecto
 
-Abra **<https://console.cloud.google.com/projectcreate>**, dé un nombre al proyecto (`Allkin`) y haga clic en **Crear** (*Create*).
+Abra **[console.cloud.google.com/projectcreate](https://console.cloud.google.com/projectcreate)**, dé un nombre al proyecto (`Allkin`) y haga clic en **Crear** (*Create*).
 
 Compruebe después el nombre que aparece en el selector de proyectos, en la parte superior de la página: la consola suele quedarse en otro proyecto, y todo lo que sigue debe hacerse en este.
 
@@ -30,22 +30,22 @@ Compruebe después el nombre que aparece en el selector de proyectos, en la part
 
 Cada producto es una API distinta. Abra el enlace de cada producto que vaya a marcar y haga clic en **Habilitar** (*Enable*):
 
-- Gmail — <https://console.cloud.google.com/apis/library/gmail.googleapis.com>
-- Calendar — <https://console.cloud.google.com/apis/library/calendar-json.googleapis.com>
-- Drive — <https://console.cloud.google.com/apis/library/drive.googleapis.com>
-- Docs — <https://console.cloud.google.com/apis/library/docs.googleapis.com>
-- Sheets — <https://console.cloud.google.com/apis/library/sheets.googleapis.com>
-- Slides — <https://console.cloud.google.com/apis/library/slides.googleapis.com>
-- Forms — <https://console.cloud.google.com/apis/library/forms.googleapis.com>
-- Tasks — <https://console.cloud.google.com/apis/library/tasks.googleapis.com>
-- Contactos (People API) — <https://console.cloud.google.com/apis/library/people.googleapis.com>
-- YouTube — <https://console.cloud.google.com/apis/library/youtube.googleapis.com>
+- [Gmail](https://console.cloud.google.com/apis/library/gmail.googleapis.com)
+- [Calendar](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com)
+- [Drive](https://console.cloud.google.com/apis/library/drive.googleapis.com)
+- [Docs](https://console.cloud.google.com/apis/library/docs.googleapis.com)
+- [Sheets](https://console.cloud.google.com/apis/library/sheets.googleapis.com)
+- [Slides](https://console.cloud.google.com/apis/library/slides.googleapis.com)
+- [Forms](https://console.cloud.google.com/apis/library/forms.googleapis.com)
+- [Tasks](https://console.cloud.google.com/apis/library/tasks.googleapis.com)
+- [Contactos (People API)](https://console.cloud.google.com/apis/library/people.googleapis.com)
+- [YouTube](https://console.cloud.google.com/apis/library/youtube.googleapis.com)
 
 Un producto marcado en Allkin cuya API no está habilitada aparece en error en su propio servicio, con el mensaje de Google y el enlace que la habilita.
 
 ## 3. Describir la aplicación
 
-Abra **<https://console.cloud.google.com/auth/overview>** y haga clic en **Comenzar** (*Get started*):
+Abra **[console.cloud.google.com/auth/overview](https://console.cloud.google.com/auth/overview)** y haga clic en **Comenzar** (*Get started*):
 
 1. **Información de la aplicación** (*App information*) — Nombre de la aplicación: `Allkin`. Correo de asistencia al usuario: el suyo. **Siguiente**.
 2. **Público** (*Audience*) — elija **Externo** (*External*). (**Interno** solo existe con Google Workspace; elíjalo si solo su organización va a conectarse: el paso 4 y la pantalla de advertencia desaparecen entonces.) **Siguiente**.
@@ -56,13 +56,13 @@ Nada que rellenar en «Acceso a los datos» (*Data access*): Allkin pide a Googl
 
 ## 4. Publicar la aplicación
 
-Abra **<https://console.cloud.google.com/auth/audience>**. En «Estado de publicación» (*Publishing status*), la aplicación está en **Prueba** (*Testing*): haga clic en **Publicar aplicación** (*Publish app*), y luego en **Confirmar**. Pasa a **En producción** (*In production*).
+Abra **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)**. En «Estado de publicación» (*Publishing status*), la aplicación está en **Prueba** (*Testing*): haga clic en **Publicar aplicación** (*Publish app*), y luego en **Confirmar**. Pasa a **En producción** (*In production*).
 
 Es importante: en Prueba, solo las cuentas inscritas como usuarios de prueba pueden conectarse, y **la conexión muere a los siete días**. Publicar no exige nada más — ninguna verificación de Google es necesaria para su propio uso; Google mostrará simplemente una pantalla de advertencia al conectarse (paso 7).
 
 ## 5. Crear el cliente
 
-Abra **<https://console.cloud.google.com/auth/clients>** y haga clic en **Crear cliente** (*Create client*):
+Abra **[console.cloud.google.com/auth/clients](https://console.cloud.google.com/auth/clients)** y haga clic en **Crear cliente** (*Create client*):
 
 1. **Tipo de aplicación** (*Application type*): **Aplicación web** (*Web application*).
 2. **Nombre**: `Allkin`.

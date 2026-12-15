@@ -20,7 +20,7 @@ Once connected, go back to your usual address: only the sign-in needs this one.
 
 ## 1. Create a project
 
-Open **<https://console.cloud.google.com/projectcreate>**, name the project (`Allkin`), click **Create**.
+Open **[console.cloud.google.com/projectcreate](https://console.cloud.google.com/projectcreate)**, name the project (`Allkin`), click **Create**.
 
 Then check the name shown in the project selector, at the top of the page: the console often stays on another project, and everything that follows must be done in this one.
 
@@ -28,22 +28,22 @@ Then check the name shown in the project selector, at the top of the page: the c
 
 Each product is a separate API. Open the link of each product you will tick and click **Enable**:
 
-- Gmail — <https://console.cloud.google.com/apis/library/gmail.googleapis.com>
-- Calendar — <https://console.cloud.google.com/apis/library/calendar-json.googleapis.com>
-- Drive — <https://console.cloud.google.com/apis/library/drive.googleapis.com>
-- Docs — <https://console.cloud.google.com/apis/library/docs.googleapis.com>
-- Sheets — <https://console.cloud.google.com/apis/library/sheets.googleapis.com>
-- Slides — <https://console.cloud.google.com/apis/library/slides.googleapis.com>
-- Forms — <https://console.cloud.google.com/apis/library/forms.googleapis.com>
-- Tasks — <https://console.cloud.google.com/apis/library/tasks.googleapis.com>
-- Contacts (People API) — <https://console.cloud.google.com/apis/library/people.googleapis.com>
-- YouTube — <https://console.cloud.google.com/apis/library/youtube.googleapis.com>
+- [Gmail](https://console.cloud.google.com/apis/library/gmail.googleapis.com)
+- [Calendar](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com)
+- [Drive](https://console.cloud.google.com/apis/library/drive.googleapis.com)
+- [Docs](https://console.cloud.google.com/apis/library/docs.googleapis.com)
+- [Sheets](https://console.cloud.google.com/apis/library/sheets.googleapis.com)
+- [Slides](https://console.cloud.google.com/apis/library/slides.googleapis.com)
+- [Forms](https://console.cloud.google.com/apis/library/forms.googleapis.com)
+- [Tasks](https://console.cloud.google.com/apis/library/tasks.googleapis.com)
+- [Contacts (People API)](https://console.cloud.google.com/apis/library/people.googleapis.com)
+- [YouTube](https://console.cloud.google.com/apis/library/youtube.googleapis.com)
 
 A product ticked in Allkin whose API is not enabled shows as an error on its own service, with Google's message and the link that enables it.
 
 ## 3. Describe the application
 
-Open **<https://console.cloud.google.com/auth/overview>** and click **Get started**:
+Open **[console.cloud.google.com/auth/overview](https://console.cloud.google.com/auth/overview)** and click **Get started**:
 
 1. **App information** — App name: `Allkin`. User support email: your own address. **Next**.
 2. **Audience** — choose **External**. (**Internal** only exists with Google Workspace; choose it if only your organisation will sign in: step 4 and the warning screen then disappear.) **Next**.
@@ -54,13 +54,13 @@ Nothing to fill in under "Data access": Allkin asks Google for the permissions o
 
 ## 4. Publish the application
 
-Open **<https://console.cloud.google.com/auth/audience>**. Under "Publishing status" the application is in **Testing**: click **Publish app**, then **Confirm**. It now reads **In production**.
+Open **[console.cloud.google.com/auth/audience](https://console.cloud.google.com/auth/audience)**. Under "Publishing status" the application is in **Testing**: click **Publish app**, then **Confirm**. It now reads **In production**.
 
 This matters: in Testing, only the accounts listed as test users can sign in, and **the connection dies after seven days**. Publishing asks for nothing else — no verification by Google is needed for your own use; Google will simply show a warning screen at the sign-in (step 7).
 
 ## 5. Create the client
 
-Open **<https://console.cloud.google.com/auth/clients>** and click **Create client**:
+Open **[console.cloud.google.com/auth/clients](https://console.cloud.google.com/auth/clients)** and click **Create client**:
 
 1. **Application type**: **Web application**.
 2. **Name**: `Allkin`.
