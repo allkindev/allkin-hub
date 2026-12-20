@@ -2,9 +2,13 @@
    mockups/browser with the capsule of B. Allkin's tokens only; every class
    is prefixed .brw-. */
 
-.brw-view { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.brw-view { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; overflow: hidden; }
 .brw-view svg { width: 16px; height: 16px; flex: none; }
-.brw-bar { gap: var(--sp-2); }
+/* The view has no padding of its own: its bar and its foot take the side
+   padding of a page, and the view the whole height, so the foot stays at the
+   bottom (2026-12-18). */
+.brw-bar.page-bar { margin: 0; padding: 0 var(--sp-4); gap: var(--sp-2); }
+.brw-foot.page-foot { margin: 0; padding: 0 var(--sp-4); }
 .brw-nav { display: inline-flex; gap: 4px; flex: none; }
 .brw-nav button { width: var(--page-ctl-h); padding: 0; }
 .brw-view[data-hand="agent"] .brw-nav button { opacity: 0.55; }

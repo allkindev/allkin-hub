@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "skills": [
+    {
+      "id": "file-memory",
+      "name": "file-memory",
+      "description": "Use when the user sends or names a file to keep or to remember — \"keep this\", \"remember this document\", an attachment, a photo, a scan, a recording, a video, a mail, an archive — or asks about something they sent before (\"what did the lease say about…\", \"when did I send you…\", \"who is…\", \"find the invoice of…\"). Keeps every file in your library, reads it once whatever its kind, writes a card per file and a map of the people, projects, places and subjects, and answers from it with its sources."
+    }
+  ],
+  "services": []
+}

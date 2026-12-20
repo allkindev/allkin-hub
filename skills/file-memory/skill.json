@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "author": "Allkin",
+  "category": "organisation",
+  "drawing": "brain",
+  "locales": {
+    "en": {
+      "name": "File memory",
+      "description": "Keeps every file you send the agent — documents, spreadsheets, presentations, books, mails, archives, pictures, recordings and videos — reads it once whatever its kind, writes a card per file and a map of the people, projects and subjects, and answers from it with its sources."
+    },
+    "fr": {
+      "name": "Mémoire de fichiers",
+      "description": "Garde chaque fichier que vous envoyez à l'agent — documents, tableurs, présentations, livres, mails, archives, images, enregistrements et vidéos —, le lit une fois quel que soit son format, écrit une fiche par fichier et une carte des personnes, projets et sujets, et répond à partir d'elle en citant ses sources."
+    },
+    "es": {
+      "name": "Memoria de archivos",
+      "description": "Guarda cada archivo que envía al agente — documentos, hojas de cálculo, presentaciones, libros, correos, archivos comprimidos, imágenes, grabaciones y vídeos —, lo lee una vez sea cual sea su formato, escribe una ficha por archivo y un mapa de las personas, proyectos y temas, y responde a partir de él citando sus fuentes."
+    },
+    "de": {
+      "name": "Dateigedächtnis",
+      "description": "Bewahrt jede Datei auf, die Sie dem Agenten senden – Dokumente, Tabellen, Präsentationen, Bücher, E-Mails, Archive, Bilder, Aufnahmen und Videos –, liest sie einmal, gleich welches Format, schreibt eine Karte pro Datei und eine Landkarte der Personen, Projekte und Themen und antwortet daraus mit Quellenangabe."
+    }
+  }
+}

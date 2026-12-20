@@ -1,0 +1,28 @@
+{
+  "name": "Memory",
+  "version": "1.0.0",
+  "description": "Your second memory: every file you send — documents, spreadsheets, slides, books, mails, archives, pictures, recordings, videos — kept, read once, filed on a card and tied to a map of your life; ask it later, it answers with the file it comes from.",
+  "author": "Allkin",
+  "canRemember": true,
+  "skillIds": [
+    "file-memory"
+  ],
+  "locales": {
+    "en": {
+      "name": "Memory",
+      "description": "Your second memory: every file you send — documents, spreadsheets, slides, books, mails, archives, pictures, recordings, videos — kept, read once, filed on a card and tied to a map of your life; ask it later, it answers with the file it comes from."
+    },
+    "fr": {
+      "name": "Memory",
+      "description": "Votre seconde mémoire : chaque fichier envoyé — documents, tableurs, présentations, livres, mails, archives, images, enregistrements, vidéos — gardé, lu une fois, résumé sur une fiche et relié à une carte de votre vie ; il répond en citant le fichier source."
+    },
+    "es": {
+      "name": "Memory",
+      "description": "Su segunda memoria: cada archivo enviado — documentos, hojas de cálculo, presentaciones, libros, correos, archivos, imágenes, grabaciones, vídeos — guardado, leído una vez, resumido en una ficha y ligado a un mapa de su vida; responde citando el archivo."
+    },
+    "de": {
+      "name": "Memory",
+      "description": "Ihr zweites Gedächtnis: jede gesendete Datei – Dokumente, Tabellen, Folien, Bücher, E-Mails, Archive, Bilder, Aufnahmen, Videos – aufbewahrt, einmal gelesen, auf einer Karte festgehalten und mit einer Landkarte Ihres Lebens verknüpft; er antwortet mit der Quelle."
+    }
+  }
+}

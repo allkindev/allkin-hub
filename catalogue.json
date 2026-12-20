@@ -4,7 +4,7 @@
     {
       "id": "browser",
       "name": "Navigateur",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "La vue en direct du navigateur de vos agents : un onglet par agent où vous regardez la page qu'il manipule, reprenez la main d'un clic pour vous connecter à un site ou corriger, puis la lui rendez. Les outils du navigateur sont ceux d'Allkin (droit « Navigateur » de la page de l'agent) : cette intégration les montre.",
       "author": "Allkin",
       "permissions": [
@@ -64,8 +64,8 @@
         },
         {
           "path": "browser.css",
-          "size": 6132,
-          "sha256": "cf303cd308060ab56f070f9598c973dbc935b86a5b823e889e72c917e69be9d4"
+          "size": 6428,
+          "sha256": "54e106779e270cf471b8e113d4049d2b8da1c3406a2dcd5ba16cecb52703b27a"
         },
         {
           "path": "browser.js",
@@ -85,7 +85,7 @@
         {
           "path": "plugin.json",
           "size": 2476,
-          "sha256": "8805fdb5a5e61869737cd6ffca2b06d2149c7b07b7f94ecdcf2fd15b2d70f5de"
+          "sha256": "b3395c5491049f2046374cdebc56f974e77c61e153f8748550cc21679ce9d391"
         },
         {
           "path": "view.html",
@@ -1578,6 +1578,66 @@
       ]
     },
     {
+      "id": "file-memory",
+      "name": "file-memory",
+      "version": "1.0.0",
+      "description": "Use when the user sends or names a file to keep or to remember — \"keep this\", \"remember this document\", an attachment, a photo, a scan, a recording, a video, a mail, an archive — or asks about something they sent before (\"what did the lease say about…\", \"when did I send you…\", \"who is…\", \"find the invoice of…\"). Keeps every file in your library, reads it once whatever its kind, writes a card per file and a map of the people, projects, places and subjects, and answers from it with its sources.",
+      "author": "Allkin",
+      "category": "organisation",
+      "drawing": "brain",
+      "updatedAt": "2026-12-20T06:50:04.405Z",
+      "locales": {
+        "en": {
+          "name": "File memory",
+          "description": "Keeps every file you send the agent — documents, spreadsheets, presentations, books, mails, archives, pictures, recordings and videos — reads it once whatever its kind, writes a card per file and a map of the people, projects and subjects, and answers from it with its sources."
+        },
+        "fr": {
+          "name": "Mémoire de fichiers",
+          "description": "Garde chaque fichier que vous envoyez à l'agent — documents, tableurs, présentations, livres, mails, archives, images, enregistrements et vidéos —, le lit une fois quel que soit son format, écrit une fiche par fichier et une carte des personnes, projets et sujets, et répond à partir d'elle en citant ses sources."
+        },
+        "es": {
+          "name": "Memoria de archivos",
+          "description": "Guarda cada archivo que envía al agente — documentos, hojas de cálculo, presentaciones, libros, correos, archivos comprimidos, imágenes, grabaciones y vídeos —, lo lee una vez sea cual sea su formato, escribe una ficha por archivo y un mapa de las personas, proyectos y temas, y responde a partir de él citando sus fuentes."
+        },
+        "de": {
+          "name": "Dateigedächtnis",
+          "description": "Bewahrt jede Datei auf, die Sie dem Agenten senden – Dokumente, Tabellen, Präsentationen, Bücher, E-Mails, Archive, Bilder, Aufnahmen und Videos –, liest sie einmal, gleich welches Format, schreibt eine Karte pro Datei und eine Landkarte der Personen, Projekte und Themen und antwortet daraus mit Quellenangabe."
+        }
+      },
+      "files": [
+        {
+          "path": "README-DE.md",
+          "size": 2569,
+          "sha256": "c7b08a05976a9951e998fc33739ad0338949d827ac8a748b999f4e48bf3056ed"
+        },
+        {
+          "path": "README-ES.md",
+          "size": 2532,
+          "sha256": "36ff460b5bf52e3114a54f2b6e673335ff3ea688e9b879dcd708c147e041e995"
+        },
+        {
+          "path": "README-FR.md",
+          "size": 2595,
+          "sha256": "ec0e7cf7bceb498e01fa74543d824fb2c25717e5cafd65e32b3a7404d061e236"
+        },
+        {
+          "path": "README.md",
+          "size": 2232,
+          "sha256": "3648bcdc3d0c48d2f0fc3d1091bb19021530d4b5d68eee91b5b7446d2b9314a6"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 8669,
+          "sha256": "e5d9a2fa880a068e03f3a8f78d6a8c7ca1576b2d4b86a92f91e8d7536e35c932"
+        },
+        {
+          "path": "skill.json",
+          "size": 1681,
+          "sha256": "9059ccda5c52df075d841e2edf5d9e5cc8c93bf5678718b74a8645020dc9f6a6"
+        }
+      ]
+    },
+    {
       "id": "home-assistant-admin",
       "name": "home-assistant-admin",
       "version": "1.0.1",
@@ -2782,6 +2842,75 @@
           "path": "dependencies.json",
           "size": 383,
           "sha256": "e1bcf4553f7118ff84ba5d8c75336bdfdea66ca6b34471d80a55cbb39da8fe15"
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "name": "Memory",
+      "version": "1.0.0",
+      "description": "Your second memory: every file you send — documents, spreadsheets, slides, books, mails, archives, pictures, recordings, videos — kept, read once, filed on a card and tied to a map of your life; ask it later, it answers with the file it comes from.",
+      "author": "Allkin",
+      "icon": "avatar.png",
+      "updatedAt": "2026-12-20T06:50:04.384Z",
+      "locales": {
+        "en": {
+          "name": "Memory",
+          "description": "Your second memory: every file you send — documents, spreadsheets, slides, books, mails, archives, pictures, recordings, videos — kept, read once, filed on a card and tied to a map of your life; ask it later, it answers with the file it comes from."
+        },
+        "fr": {
+          "name": "Memory",
+          "description": "Votre seconde mémoire : chaque fichier envoyé — documents, tableurs, présentations, livres, mails, archives, images, enregistrements, vidéos — gardé, lu une fois, résumé sur une fiche et relié à une carte de votre vie ; il répond en citant le fichier source."
+        },
+        "es": {
+          "name": "Memory",
+          "description": "Su segunda memoria: cada archivo enviado — documentos, hojas de cálculo, presentaciones, libros, correos, archivos, imágenes, grabaciones, vídeos — guardado, leído una vez, resumido en una ficha y ligado a un mapa de su vida; responde citando el archivo."
+        },
+        "de": {
+          "name": "Memory",
+          "description": "Ihr zweites Gedächtnis: jede gesendete Datei – Dokumente, Tabellen, Folien, Bücher, E-Mails, Archive, Bilder, Aufnahmen, Videos – aufbewahrt, einmal gelesen, auf einer Karte festgehalten und mit einer Landkarte Ihres Lebens verknüpft; er antwortet mit der Quelle."
+        }
+      },
+      "files": [
+        {
+          "path": "CLAUDE.md",
+          "size": 5079,
+          "sha256": "ba3eb24484ff5b38e6ccab13fd9258177ed784740a5e0ce7ff3f4277ec6d565c"
+        },
+        {
+          "path": "README-DE.md",
+          "size": 2490,
+          "sha256": "45cd3c304f033ec72b82974f50f9272c1f68997366bb043b4c9431c42eb83768"
+        },
+        {
+          "path": "README-ES.md",
+          "size": 2317,
+          "sha256": "c439031cd94a09f688ac4e5d92acade38127d9b00022693b10dac77e7501bb61"
+        },
+        {
+          "path": "README-FR.md",
+          "size": 2425,
+          "sha256": "c41bf7a2ffd9d44274ccbf26feeb135d6978bef70baa1e67ca62f22e5e1ad3da"
+        },
+        {
+          "path": "README.md",
+          "size": 2065,
+          "sha256": "fa2616d6563b012d1253295acec5eb05063c423c17b5955b5f1d2cd992df3dc7"
+        },
+        {
+          "path": "agent.json",
+          "size": 1745,
+          "sha256": "36437d55b26ae003890c6cf17f4b629d638923b975e85de65abe29f54983445d"
+        },
+        {
+          "path": "avatar.png",
+          "size": 135850,
+          "sha256": "b4371981dc84bb827a1bb2d27892eb927cfe6663d116e13f30f1f2a79ea56cfe"
+        },
+        {
+          "path": "dependencies.json",
+          "size": 675,
+          "sha256": "3f1ef743172792e89f1561cd2da69853d40fd1c52a3070f3f22beadd9bcfa254"
         }
       ]
     },
@@ -10901,7 +11030,7 @@
         "label": "Soniox",
         "authType": "api_key",
         "category": "ai",
-        "description": "Live and recorded transcription, speakers told apart",
+        "description": "Live and recorded transcription, speakers told apart, and text to speech",
         "glyph": "M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4",
         "color": "#2563eb",
         "apiBaseUrl": "https://api.soniox.com",
@@ -10910,17 +11039,17 @@
         "apiKeyPrefix": "Bearer ",
         "testPath": "/v1/models",
         "testExpect": "\"models\"",
-        "agentGuide": "Listening to a microphone in real time is the job of the Recordr plugin, not of this relay. Transcribe a recording by URL: POST /v1/transcriptions {\"model\": \"stt-async-v5\", \"audio_url\": \"https://.../audio.mp3\", \"language_hints\": [\"fr\"], \"enable_speaker_diarization\": true} returns an id; GET /v1/transcriptions/<id> until status is \"completed\" (or \"error\"), then GET /v1/transcriptions/<id>/transcript (text, and tokens with their speaker and start_ms). A local file cannot be sent through this relay (binary body): give a URL. Delete a transcription once read: DELETE /v1/transcriptions/<id>. Models: GET /v1/models. The key is set by Allkin.",
+        "agentGuide": "To transcribe a file of yours, use your tool `transcribe_audio`, and to say a text, your tool `speak`, when you have them (the page of this service switches them on): a local file cannot be sent through this relay. Listening to a microphone in real time is the job of the Recorder integration. Here, transcribe a recording by URL: POST /v1/transcriptions {\"model\": \"stt-async-v6\", \"audio_url\": \"https://.../audio.mp3\", \"language_hints\": [\"fr\"], \"enable_speaker_diarization\": true} returns an id; GET /v1/transcriptions/<id> until status is \"completed\" (or \"error\"), then GET /v1/transcriptions/<id>/transcript (text, and tokens with their speaker and start_ms). Delete a transcription once read: DELETE /v1/transcriptions/<id>. Models: GET /v1/models; voices of `speak`: GET /v1/tts-models. The key is set by Allkin.",
         "docUrl": "https://soniox.com/docs",
         "locales": {
           "fr": {
-            "description": "Transcription en direct et en différé, interlocuteurs distingués"
+            "description": "Transcription en direct et en différé, interlocuteurs distingués, et synthèse vocale"
           },
           "es": {
-            "description": "Transcripción en directo y en diferido, con interlocutores diferenciados"
+            "description": "Transcripción en directo y en diferido, con interlocutores diferenciados, y síntesis de voz"
           },
           "de": {
-            "description": "Live- und Datei-Transkription mit Sprechertrennung"
+            "description": "Live- und Datei-Transkription mit Sprechertrennung, und Sprachausgabe"
           }
         }
       },
