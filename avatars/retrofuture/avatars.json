@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "author": "Allkin",
+  "kind": "characters",
+  "order": 50,
+  "name": "Retrofuture",
+  "locales": {
+    "fr": "Rétrofutur",
+    "es": "Retrofuturo",
+    "de": "Retrofuturismus"
+  },
+  "items": [
+    {
+      "id": "tin-robot",
+      "file": "tin-robot.webp",
+      "name": "Wind-up robot",
+      "ground": "desert",
+      "locales": {
+        "fr": "Robot mécanique",
+        "es": "Robot de cuerda",
+        "de": "Aufzieh-Roboter"
+      }
+    },
+    {
+      "id": "brass-robot",
+      "file": "brass-robot.webp",
+      "name": "Brass robot",
+      "ground": "library",
+      "locales": {
+        "fr": "Robot en laiton",
+        "es": "Robot de latón",
+        "de": "Messing-Roboter"
+      }
+    },
+    {
+      "id": "dome-robot",
+      "file": "dome-robot.webp",
+      "name": "Dome robot",
+      "ground": "mountains",
+      "locales": {
+        "fr": "Robot à dôme",
+        "es": "Robot con cúpula",
+        "de": "Kuppel-Roboter"
+      }
+    },
+    {
+      "id": "golden-android",
+      "file": "golden-android.webp",
+      "name": "Golden android",
+      "ground": "nebula",
+      "locales": {
+        "fr": "Androïde dorée",
+        "es": "Androide dorada",
+        "de": "Goldene Androidin"
+      }
+    },
+    {
+      "id": "retro-android",
+      "file": "retro-android.webp",
+      "name": "Retro android",
+      "ground": "ocean",
+      "locales": {
+        "fr": "Androïde rétro",
+        "es": "Androide retro",
+        "de": "Retro-Androidin"
+      }
+    },
+    {
+      "id": "pilot-android",
+      "file": "pilot-android.webp",
+      "name": "Pilot android",
+      "ground": "hangar",
+      "locales": {
+        "fr": "Androïde pilote",
+        "es": "Androide piloto",
+        "de": "Piloten-Android"
+      }
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 /**
  * Checks the content of a repository for Allkin and writes `catalogue.json` —
  * the one file an Allkin downloads to list what the repository offers:
- * models of agents (agents/), integrations (plugins/), competences (skills/)
- * and services (services/). A repository holds one of these folders or
+ * models of agents (agents/), integrations (plugins/), competences (skills/),
+ * services (services/) and libraries of avatars (avatars/). A repository holds one of these folders or
  * several; the missing ones are simply empty in the catalogue.
  *
  *   node scripts/catalogue.mjs            rewrites catalogue.json and signs it (Allkin's own repository)
@@ -401,14 +401,73 @@ const agents = existsSync(AGENTS_DIR)
       .filter(Boolean)
   : [];
 
+/* Libraries of avatars (2026-12-22): a folder avatars/<id>/ holding pictures
+   and avatars.json — its version 1.0.N, its kind (`characters`, pictures on a
+   transparent ground, or `grounds`, what goes behind them), its name, and its
+   items: { id, file, name, locales, ground } — `ground` the one a character
+   wears until another is chosen, an item of a library of grounds. */
+const AVATARS_DIR = join(ROOT, "avatars");
+const AVATAR_FILE_PATTERN = /^[a-z0-9][a-z0-9-]*\.(?:webp|png|jpg)$/;
+const AVATAR_MAX_BYTES = 1024 * 1024;
+
+function readAvatars(id) {
+  const dir = join(AVATARS_DIR, id);
+  const failAvatars = (message) => errors.push(`avatars/${id}: ${message}`);
+  if (!ID_PATTERN.test(id)) return failAvatars("folder name: lowercase letters, digits and dashes.");
+  let m;
+  try {
+    m = JSON.parse(readFileSync(join(dir, "avatars.json"), "utf-8"));
+  } catch (err) {
+    return failAvatars(`avatars.json is missing or not valid JSON (${err.message}).`);
+  }
+  if (!VERSION_PATTERN.test(String(m.version ?? ""))) failAvatars("version expected as 1.0.N (1.0.0, 1.0.1, 1.0.12…).");
+  if (typeof m.name !== "string" || !m.name.trim()) failAvatars("name is required.");
+  if (m.kind !== "characters" && m.kind !== "grounds") failAvatars("kind: characters or grounds.");
+  if (!Array.isArray(m.items) || !m.items.length) return failAvatars("items is required.");
+  const seen = new Set();
+  for (const item of m.items) {
+    if (!ID_PATTERN.test(String(item?.id ?? "")) || seen.has(item.id)) failAvatars(`item id refused or used twice: ${item?.id}`);
+    seen.add(item?.id);
+    if (typeof item?.name !== "string" || !item.name.trim()) failAvatars(`${item?.id}: name is required.`);
+    if (!AVATAR_FILE_PATTERN.test(String(item?.file ?? "")) || !existsSync(join(dir, item.file))) failAvatars(`${item?.id}: file missing or refused (${item?.file}).`);
+  }
+  const files = listFiles(dir)
+    .filter(({ path }) => AVATAR_FILE_PATTERN.test(path))
+    .map(({ path, st }) => {
+      if (st.size > AVATAR_MAX_BYTES) failAvatars(`${path} exceeds 1 MB.`);
+      return { path, size: st.size, sha256: createHash("sha256").update(readFileSync(join(dir, path))).digest("hex") };
+    });
+  if (files.length > MAX_FILES) failAvatars(`more than ${MAX_FILES} files.`);
+  return {
+    id,
+    name: m.name,
+    version: m.version,
+    kind: m.kind,
+    ...(m.author ? { author: m.author } : {}),
+    ...(Number.isFinite(m.order) ? { order: m.order } : {}),
+    ...stamp(dir),
+    ...(m.locales && typeof m.locales === "object" ? { locales: m.locales } : {}),
+    items: m.items,
+    files,
+  };
+}
+
+const avatars = existsSync(AVATARS_DIR)
+  ? readdirSync(AVATARS_DIR)
+      .filter((name) => statSync(join(AVATARS_DIR, name)).isDirectory())
+      .sort()
+      .map(readAvatars)
+      .filter(Boolean)
+  : [];
+
 for (const w of warnings) console.warn(`warning    ${w}`);
 if (errors.length) {
   for (const e of errors) console.error(`error      ${e}`);
   process.exit(1);
 }
 
-// The four sections are always there, empty or not.
-const content = JSON.stringify({ schemaVersion: 1, plugins, skills, agents, services }, null, 2) + "\n";
+// The five sections are always there, empty or not.
+const content = JSON.stringify({ schemaVersion: 1, plugins, skills, agents, services, avatars }, null, 2) + "\n";
 if (process.argv.includes("--check")) {
   const current = existsSync(CATALOGUE_PATH) ? readFileSync(CATALOGUE_PATH, "utf-8") : "";
   if (current !== content) {
@@ -419,10 +478,10 @@ if (process.argv.includes("--check")) {
     console.error("catalogue.json.sig is missing or does not match: run node scripts/catalogue.mjs");
     process.exit(1);
   }
-  console.log(`catalogue.json up to date (${agents.length} agents, ${plugins.length} plugins, ${skills.length} skills, ${services.length} services).`);
+  console.log(`catalogue.json up to date (${agents.length} agents, ${plugins.length} plugins, ${skills.length} skills, ${services.length} services, ${avatars.length} libraries of avatars).`);
 } else if (process.argv.includes("--unsigned")) {
   writeFileSync(CATALOGUE_PATH, content);
-  console.log(`catalogue.json written, not signed (${agents.length} agents, ${plugins.length} plugins, ${skills.length} skills, ${services.length} services).`);
+  console.log(`catalogue.json written, not signed (${agents.length} agents, ${plugins.length} plugins, ${skills.length} skills, ${services.length} services, ${avatars.length} libraries of avatars).`);
 } else {
   if (!existsSync(KEY_PATH)) {
     console.error(`error      signing key not found (${KEY_PATH}): the catalogue is not written. For a repository that is not Allkin's, pass --unsigned.`);
@@ -436,5 +495,5 @@ if (process.argv.includes("--check")) {
   }
   writeFileSync(CATALOGUE_PATH, content);
   writeFileSync(SIGNATURE_PATH, signature.toString("base64") + "\n");
-  console.log(`catalogue.json written and signed (${agents.length} agents, ${plugins.length} plugins, ${skills.length} skills, ${services.length} services).`);
+  console.log(`catalogue.json written and signed (${agents.length} agents, ${plugins.length} plugins, ${skills.length} skills, ${services.length} services, ${avatars.length} libraries of avatars).`);
 }

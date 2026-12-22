@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "author": "Allkin",
+  "kind": "characters",
+  "order": 20,
+  "name": "Neo City",
+  "locales": {
+    "fr": "Néo-Cité",
+    "es": "Neo Ciudad",
+    "de": "Neo City"
+  },
+  "items": [
+    {
+      "id": "explorer",
+      "file": "explorer.webp",
+      "name": "Explorer",
+      "ground": "desert",
+      "locales": {
+        "fr": "Exploratrice",
+        "es": "Exploradora",
+        "de": "Entdeckerin"
+      }
+    },
+    {
+      "id": "worker-robot",
+      "file": "worker-robot.webp",
+      "name": "Robot",
+      "ground": "hangar",
+      "locales": {
+        "fr": "Robot",
+        "es": "Robot",
+        "de": "Roboter"
+      }
+    },
+    {
+      "id": "android",
+      "file": "android.webp",
+      "name": "Android",
+      "ground": "city",
+      "locales": {
+        "fr": "Androïde",
+        "es": "Androide",
+        "de": "Androidin"
+      }
+    },
+    {
+      "id": "cyborg",
+      "file": "cyborg.webp",
+      "name": "Cyborg",
+      "ground": "burst",
+      "locales": {
+        "fr": "Cyborg",
+        "es": "Cíborg",
+        "de": "Cyborg"
+      }
+    },
+    {
+      "id": "alien",
+      "file": "alien.webp",
+      "name": "Alien",
+      "ground": "nebula",
+      "locales": {
+        "fr": "Extraterrestre",
+        "es": "Extraterrestre",
+        "de": "Außerirdischer"
+      }
+    },
+    {
+      "id": "hologram",
+      "file": "hologram.webp",
+      "name": "Hologram",
+      "ground": "servers",
+      "locales": {
+        "fr": "Hologramme",
+        "es": "Holograma",
+        "de": "Hologramm"
+      }
+    }
+  ]
+}

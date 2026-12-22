@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "author": "Allkin",
+  "kind": "characters",
+  "order": 60,
+  "name": "Otherworld",
+  "locales": {
+    "fr": "Outremonde",
+    "es": "Otro Mundo",
+    "de": "Anderswelt"
+  },
+  "items": [
+    {
+      "id": "alien-lynx",
+      "file": "alien-lynx.webp",
+      "name": "Alien lynx",
+      "ground": "desert",
+      "locales": {
+        "fr": "Lynx extraterrestre",
+        "es": "Lince extraterrestre",
+        "de": "Außerirdischer Luchs"
+      }
+    },
+    {
+      "id": "alien-dragon",
+      "file": "alien-dragon.webp",
+      "name": "Alien dragon",
+      "ground": "ocean",
+      "locales": {
+        "fr": "Dragon extraterrestre",
+        "es": "Dragón extraterrestre",
+        "de": "Außerirdischer Drache"
+      }
+    },
+    {
+      "id": "alien-wolf",
+      "file": "alien-wolf.webp",
+      "name": "Alien wolf",
+      "ground": "nebula",
+      "locales": {
+        "fr": "Loup extraterrestre",
+        "es": "Lobo extraterrestre",
+        "de": "Außerirdischer Wolf"
+      }
+    }
+  ]
+}

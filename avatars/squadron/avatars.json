@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "author": "Allkin",
+  "kind": "characters",
+  "order": 30,
+  "name": "Squadron",
+  "locales": {
+    "fr": "Escadrille",
+    "es": "Escuadrón",
+    "de": "Staffel"
+  },
+  "items": [
+    {
+      "id": "fox",
+      "file": "fox.webp",
+      "name": "Fox",
+      "ground": "forest",
+      "locales": {
+        "fr": "Renard",
+        "es": "Zorro",
+        "de": "Fuchs"
+      }
+    },
+    {
+      "id": "bear",
+      "file": "bear.webp",
+      "name": "Bear",
+      "ground": "mountains",
+      "locales": {
+        "fr": "Ours",
+        "es": "Oso",
+        "de": "Bär"
+      }
+    },
+    {
+      "id": "falcon",
+      "file": "falcon.webp",
+      "name": "Falcon",
+      "ground": "clouds",
+      "locales": {
+        "fr": "Faucon",
+        "es": "Halcón",
+        "de": "Falke"
+      }
+    }
+  ]
+}

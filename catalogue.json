@@ -17,7 +17,7 @@
       "web": false,
       "ui": true,
       "icon": "icon.svg",
-      "updatedAt": "2026-11-15T10:10:43+01:00",
+      "updatedAt": "2026-12-20T07:50:04+01:00",
       "locales": {
         "en": {
           "name": "Browser",
@@ -1585,7 +1585,7 @@
       "author": "Allkin",
       "category": "organisation",
       "drawing": "brain",
-      "updatedAt": "2026-12-20T06:50:04.405Z",
+      "updatedAt": "2026-12-20T07:50:04+01:00",
       "locales": {
         "en": {
           "name": "File memory",
@@ -2064,6 +2064,86 @@
           "path": "tests/migrate.test.mjs",
           "size": 10648,
           "sha256": "c955e68e8f136f19a0bff8348f8fbb8b5f18989a4806fe9e90ab30ab950aea58"
+        }
+      ]
+    },
+    {
+      "id": "nginx-proxy-manager",
+      "name": "nginx-proxy-manager",
+      "version": "1.0.0",
+      "description": "Use when the user wants something done with Nginx Proxy Manager or their reverse proxy — \"publish this service on a domain\", \"put HTTPS on it\", \"protect it with a password\", \"redirect this domain\", \"which domains are published\", \"the certificate expires / will not renew\", \"my site shows 502 / a certificate warning / the default page\". The method and the exact calls to administer Nginx Proxy Manager through Allkin's service without cutting off what already works.",
+      "author": "Allkin",
+      "category": "operations",
+      "drawing": "network",
+      "updatedAt": "2026-12-22T11:49:20.299Z",
+      "locales": {
+        "en": {
+          "name": "Nginx Proxy Manager",
+          "description": "Administer Nginx Proxy Manager without cutting off what works: publish a service on a domain, HTTPS certificates, access by password or address, redirections, streams, and finding out why a site does not answer — each change explained first, checked afterwards, with its way back."
+        },
+        "fr": {
+          "name": "Gestion de Nginx Proxy Manager",
+          "description": "Administrer Nginx Proxy Manager sans couper ce qui marche : publier un service sur un domaine, certificats HTTPS, accès par mot de passe ou par adresse, redirections, flux, et recherche de la cause quand un site ne répond pas — chaque modification expliquée d'abord, vérifiée ensuite, avec son retour en arrière."
+        },
+        "es": {
+          "name": "Gestión de Nginx Proxy Manager",
+          "description": "Administrar Nginx Proxy Manager sin cortar lo que funciona: publicar un servicio en un dominio, certificados HTTPS, acceso por contraseña o por dirección, redirecciones, flujos, y búsqueda de la causa cuando un sitio no responde — cada cambio explicado primero, comprobado después, con su vuelta atrás."
+        },
+        "de": {
+          "name": "Nginx-Proxy-Manager-Verwaltung",
+          "description": "Nginx Proxy Manager verwalten, ohne zu unterbrechen, was läuft: einen Dienst unter einer Domain veröffentlichen, HTTPS-Zertifikate, Zugriff per Passwort oder Adresse, Weiterleitungen, Streams und die Ursache finden, wenn eine Seite nicht antwortet — jede Änderung zuerst erklärt, danach geprüft, mit ihrem Rückweg."
+        }
+      },
+      "files": [
+        {
+          "path": "README-DE.md",
+          "size": 2309,
+          "sha256": "0203bcfe1b6c566b7ea955eed0b662d72629c5a030934f7ed142a36367c56570"
+        },
+        {
+          "path": "README-ES.md",
+          "size": 2202,
+          "sha256": "e7e6bdd4c907a37ee40cc557208186cc5b5992190c5a174d97fa25eed427c652"
+        },
+        {
+          "path": "README-FR.md",
+          "size": 2298,
+          "sha256": "54577986e5d3e61e937497ff89b2d239c4481cdc85fa194d60d3b8bd0cff496f"
+        },
+        {
+          "path": "README.md",
+          "size": 2020,
+          "sha256": "72aaeb4e848bff955637e1b9ae4bb27d463467702814a9d669ccfc630b7b8e3e"
+        },
+        {
+          "path": "SKILL.md",
+          "size": 6841,
+          "sha256": "8d67c16d02c7a5e86dac443d4ce3db63bdae7dc21aa2a1993d8977554aac0590"
+        },
+        {
+          "path": "references/access-lists.md",
+          "size": 2680,
+          "sha256": "cb49a1b76de06041d5139fb8fddb86c5c4089fc6e698afeb44cec7ef9b748b59"
+        },
+        {
+          "path": "references/certificates.md",
+          "size": 3908,
+          "sha256": "516a5add7dcc76cf4ec8f4f885a4890c8ed7474d2844f898c392fea64eb81bad"
+        },
+        {
+          "path": "references/hosts.md",
+          "size": 5181,
+          "sha256": "34cb96b91f71941bc987b826ca13b76a43c624595e2be44de80fe8da2a29c830"
+        },
+        {
+          "path": "references/troubleshooting.md",
+          "size": 3633,
+          "sha256": "8d754eb09f912598080b62602e47e8a679e123c2833db65e11f936e8a61bfcf9"
+        },
+        {
+          "path": "skill.json",
+          "size": 1705,
+          "sha256": "c86cdf484b815d5d1526d2fe581c712260a4cd6a0f44232370a2881250d46d5e"
         }
       ]
     },
@@ -2852,7 +2932,7 @@
       "description": "Your second memory: every file you send — documents, spreadsheets, slides, books, mails, archives, pictures, recordings, videos — kept, read once, filed on a card and tied to a map of your life; ask it later, it answers with the file it comes from.",
       "author": "Allkin",
       "icon": "avatar.png",
-      "updatedAt": "2026-12-20T06:50:04.384Z",
+      "updatedAt": "2026-12-20T07:50:04+01:00",
       "locales": {
         "en": {
           "name": "Memory",
@@ -12422,6 +12502,794 @@
         "README-FR.md",
         "README-ES.md",
         "README-DE.md"
+      ]
+    }
+  ],
+  "avatars": [
+    {
+      "id": "cyberfauna",
+      "name": "Cyberfauna",
+      "version": "1.0.0",
+      "kind": "characters",
+      "author": "Allkin",
+      "order": 40,
+      "updatedAt": "2026-12-22T11:49:20.213Z",
+      "locales": {
+        "fr": "Cyberfaune",
+        "es": "Ciberfauna",
+        "de": "Cyberfauna"
+      },
+      "items": [
+        {
+          "id": "raccoon",
+          "file": "raccoon.webp",
+          "name": "Raccoon",
+          "ground": "city",
+          "locales": {
+            "fr": "Raton laveur",
+            "es": "Mapache",
+            "de": "Waschbär"
+          }
+        },
+        {
+          "id": "tiger",
+          "file": "tiger.webp",
+          "name": "Tiger",
+          "ground": "burst",
+          "locales": {
+            "fr": "Tigre",
+            "es": "Tigre",
+            "de": "Tiger"
+          }
+        },
+        {
+          "id": "owl",
+          "file": "owl.webp",
+          "name": "Owl",
+          "ground": "aurora",
+          "locales": {
+            "fr": "Hibou",
+            "es": "Búho",
+            "de": "Eule"
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "owl.webp",
+          "size": 67880,
+          "sha256": "a3069083aee17d229ccbef14fa97c79fe8bea50c542d6fe032c8bd84abb3d64e"
+        },
+        {
+          "path": "raccoon.webp",
+          "size": 75516,
+          "sha256": "f3c5ca21a24eae3c3405bf2be4e1e72ab8f1882a783a92fb2f6db1fe4184d277"
+        },
+        {
+          "path": "tiger.webp",
+          "size": 78728,
+          "sha256": "677998b494b0029a01d1b6af75b348c9935cf2696b3904ac486ffb9b0898d3ae"
+        }
+      ]
+    },
+    {
+      "id": "grounds",
+      "name": "Grounds",
+      "version": "1.0.0",
+      "kind": "grounds",
+      "author": "Allkin",
+      "order": 100,
+      "updatedAt": "2026-12-22T11:49:20.229Z",
+      "locales": {
+        "fr": "Décors",
+        "es": "Fondos",
+        "de": "Hintergründe"
+      },
+      "items": [
+        {
+          "id": "city",
+          "file": "city.webp",
+          "name": "Neon",
+          "locales": {
+            "fr": "Néon",
+            "es": "Neón",
+            "de": "Neon"
+          }
+        },
+        {
+          "id": "servers",
+          "file": "servers.webp",
+          "name": "Machine room",
+          "locales": {
+            "fr": "Salle des machines",
+            "es": "Sala de máquinas",
+            "de": "Maschinenraum"
+          }
+        },
+        {
+          "id": "nebula",
+          "file": "nebula.webp",
+          "name": "Nebula",
+          "locales": {
+            "fr": "Nébuleuse",
+            "es": "Nebulosa",
+            "de": "Nebel"
+          }
+        },
+        {
+          "id": "mountains",
+          "file": "mountains.webp",
+          "name": "Summits",
+          "locales": {
+            "fr": "Sommets",
+            "es": "Cumbres",
+            "de": "Gipfel"
+          }
+        },
+        {
+          "id": "forest",
+          "file": "forest.webp",
+          "name": "Undergrowth",
+          "locales": {
+            "fr": "Sous-bois",
+            "es": "Bosque",
+            "de": "Unterholz"
+          }
+        },
+        {
+          "id": "library",
+          "file": "library.webp",
+          "name": "Library",
+          "locales": {
+            "fr": "Bibliothèque",
+            "es": "Biblioteca",
+            "de": "Bibliothek"
+          }
+        },
+        {
+          "id": "hangar",
+          "file": "hangar.webp",
+          "name": "Hangar",
+          "locales": {
+            "fr": "Hangar",
+            "es": "Hangar",
+            "de": "Hangar"
+          }
+        },
+        {
+          "id": "ocean",
+          "file": "ocean.webp",
+          "name": "Deep sea",
+          "locales": {
+            "fr": "Grands fonds",
+            "es": "Fondo marino",
+            "de": "Tiefsee"
+          }
+        },
+        {
+          "id": "desert",
+          "file": "desert.webp",
+          "name": "Canyon",
+          "locales": {
+            "fr": "Canyon",
+            "es": "Cañón",
+            "de": "Canyon"
+          }
+        },
+        {
+          "id": "aurora",
+          "file": "aurora.webp",
+          "name": "Aurora",
+          "locales": {
+            "fr": "Aurore",
+            "es": "Aurora",
+            "de": "Polarlicht"
+          }
+        },
+        {
+          "id": "clouds",
+          "file": "clouds.webp",
+          "name": "Clouds",
+          "locales": {
+            "fr": "Nuages",
+            "es": "Nubes",
+            "de": "Wolken"
+          }
+        },
+        {
+          "id": "burst",
+          "file": "burst.webp",
+          "name": "Burst",
+          "locales": {
+            "fr": "Éclat",
+            "es": "Destello",
+            "de": "Strahlen"
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "aurora.webp",
+          "size": 8560,
+          "sha256": "41c12fa014380bcd75e8063587b4a0b6f017c9f699eab86951d9d9941860c671"
+        },
+        {
+          "path": "burst.webp",
+          "size": 43780,
+          "sha256": "a0504c7526b8fb5567bef3d7377feff65a350e1cc22b0763fd8afd996fa640e5"
+        },
+        {
+          "path": "city.webp",
+          "size": 16802,
+          "sha256": "a0ffcc64b3745bc8922ace2e4b31ac68affcb6cdde343732c863adad2a75ba4a"
+        },
+        {
+          "path": "clouds.webp",
+          "size": 6578,
+          "sha256": "3d0968a3724808e2bb69796f7bd0063f52caf59c6088077bb7786ab2b97d4e1b"
+        },
+        {
+          "path": "desert.webp",
+          "size": 10396,
+          "sha256": "74ba534b08646d5b285c2093d1e12f0eb5cba1108ddfa8c099d31d04f5e18ab3"
+        },
+        {
+          "path": "forest.webp",
+          "size": 25070,
+          "sha256": "687370889bacd3e7c687940879bda3950fa5a25d527f71c3b6df78da4998c10b"
+        },
+        {
+          "path": "hangar.webp",
+          "size": 11262,
+          "sha256": "013bde4d88234d1f0cf39f369a34b269e2bbdf9628b5e4906a45c402b05b2fb4"
+        },
+        {
+          "path": "library.webp",
+          "size": 18022,
+          "sha256": "f9c3dee3019e132aec848ae831d010ac99e3295731ae051bf8b372fa87fe83f6"
+        },
+        {
+          "path": "mountains.webp",
+          "size": 11254,
+          "sha256": "63c7900a5d1c3d134b29c36590bdd155adef4ad04206ace4b1a3c4868315875d"
+        },
+        {
+          "path": "nebula.webp",
+          "size": 10126,
+          "sha256": "f4ac8b8c7627f53addff23238e61c800c0f6b4a31d17480d4d89dc01ba456a22"
+        },
+        {
+          "path": "ocean.webp",
+          "size": 24402,
+          "sha256": "f594978191ed80c40526189802e568aff20dd4f011cc70371b6264ab6f3977d4"
+        },
+        {
+          "path": "servers.webp",
+          "size": 29578,
+          "sha256": "e68927e06d3dac868457e762fc53e8968087f70646354e9f2fc985e1742fa55d"
+        }
+      ]
+    },
+    {
+      "id": "neo-city",
+      "name": "Neo City",
+      "version": "1.0.0",
+      "kind": "characters",
+      "author": "Allkin",
+      "order": 20,
+      "updatedAt": "2026-12-22T11:49:20.243Z",
+      "locales": {
+        "fr": "Néo-Cité",
+        "es": "Neo Ciudad",
+        "de": "Neo City"
+      },
+      "items": [
+        {
+          "id": "explorer",
+          "file": "explorer.webp",
+          "name": "Explorer",
+          "ground": "desert",
+          "locales": {
+            "fr": "Exploratrice",
+            "es": "Exploradora",
+            "de": "Entdeckerin"
+          }
+        },
+        {
+          "id": "worker-robot",
+          "file": "worker-robot.webp",
+          "name": "Robot",
+          "ground": "hangar",
+          "locales": {
+            "fr": "Robot",
+            "es": "Robot",
+            "de": "Roboter"
+          }
+        },
+        {
+          "id": "android",
+          "file": "android.webp",
+          "name": "Android",
+          "ground": "city",
+          "locales": {
+            "fr": "Androïde",
+            "es": "Androide",
+            "de": "Androidin"
+          }
+        },
+        {
+          "id": "cyborg",
+          "file": "cyborg.webp",
+          "name": "Cyborg",
+          "ground": "burst",
+          "locales": {
+            "fr": "Cyborg",
+            "es": "Cíborg",
+            "de": "Cyborg"
+          }
+        },
+        {
+          "id": "alien",
+          "file": "alien.webp",
+          "name": "Alien",
+          "ground": "nebula",
+          "locales": {
+            "fr": "Extraterrestre",
+            "es": "Extraterrestre",
+            "de": "Außerirdischer"
+          }
+        },
+        {
+          "id": "hologram",
+          "file": "hologram.webp",
+          "name": "Hologram",
+          "ground": "servers",
+          "locales": {
+            "fr": "Hologramme",
+            "es": "Holograma",
+            "de": "Hologramm"
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "alien.webp",
+          "size": 48560,
+          "sha256": "f9e18d16a9205a7c05a05cf979c64b1c697341696e043426788719a697cd24ef"
+        },
+        {
+          "path": "android.webp",
+          "size": 52840,
+          "sha256": "5ade449334ca1320cb7fc2c45c7c88d650ce045fad4b15dae94212bb5dafb2e7"
+        },
+        {
+          "path": "cyborg.webp",
+          "size": 54534,
+          "sha256": "cff526f494ad0754128b392448603875156bb771eab49c59200e2bf3b64b1cf7"
+        },
+        {
+          "path": "explorer.webp",
+          "size": 60450,
+          "sha256": "326b67d68fe71a33f9d05cbf7baf91aea8c7607f878d9ede6e27770217c1d69b"
+        },
+        {
+          "path": "hologram.webp",
+          "size": 125756,
+          "sha256": "81b8988ee4e585de1611035434c7e90e31e72795c66da94b9d3a33754ea4014c"
+        },
+        {
+          "path": "worker-robot.webp",
+          "size": 60074,
+          "sha256": "5f4af41c07fcaf52b96f45f877d4a92656b5db2a006cfd159662332e77fa5bc9"
+        }
+      ]
+    },
+    {
+      "id": "otherworld",
+      "name": "Otherworld",
+      "version": "1.0.0",
+      "kind": "characters",
+      "author": "Allkin",
+      "order": 60,
+      "updatedAt": "2026-12-22T11:49:20.255Z",
+      "locales": {
+        "fr": "Outremonde",
+        "es": "Otro Mundo",
+        "de": "Anderswelt"
+      },
+      "items": [
+        {
+          "id": "alien-lynx",
+          "file": "alien-lynx.webp",
+          "name": "Alien lynx",
+          "ground": "desert",
+          "locales": {
+            "fr": "Lynx extraterrestre",
+            "es": "Lince extraterrestre",
+            "de": "Außerirdischer Luchs"
+          }
+        },
+        {
+          "id": "alien-dragon",
+          "file": "alien-dragon.webp",
+          "name": "Alien dragon",
+          "ground": "ocean",
+          "locales": {
+            "fr": "Dragon extraterrestre",
+            "es": "Dragón extraterrestre",
+            "de": "Außerirdischer Drache"
+          }
+        },
+        {
+          "id": "alien-wolf",
+          "file": "alien-wolf.webp",
+          "name": "Alien wolf",
+          "ground": "nebula",
+          "locales": {
+            "fr": "Loup extraterrestre",
+            "es": "Lobo extraterrestre",
+            "de": "Außerirdischer Wolf"
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "alien-dragon.webp",
+          "size": 79850,
+          "sha256": "324836ff957a2b89f2ec1d7920bf00baef56588fc0357214eedcb33a2a3cace5"
+        },
+        {
+          "path": "alien-lynx.webp",
+          "size": 73682,
+          "sha256": "5f136eea983ce086859d2ddf958b9e3fc724ceaa1f3b0a68efb6f291a85f0cbc"
+        },
+        {
+          "path": "alien-wolf.webp",
+          "size": 75074,
+          "sha256": "b7c50480ded94ad099a0669f60e20cf8aeef546150c0915c9e278be0aa5a040e"
+        }
+      ]
+    },
+    {
+      "id": "pros",
+      "name": "The Pros",
+      "version": "1.0.0",
+      "kind": "characters",
+      "author": "Allkin",
+      "order": 10,
+      "updatedAt": "2026-12-22T11:49:20.266Z",
+      "locales": {
+        "fr": "Les Pros",
+        "es": "Los Pros",
+        "de": "Die Profis"
+      },
+      "items": [
+        {
+          "id": "lawyer",
+          "file": "lawyer.webp",
+          "name": "Lawyer",
+          "ground": "library",
+          "locales": {
+            "fr": "Avocat",
+            "es": "Abogado",
+            "de": "Anwalt"
+          }
+        },
+        {
+          "id": "accountant",
+          "file": "accountant.webp",
+          "name": "Accountant",
+          "ground": "clouds",
+          "locales": {
+            "fr": "Comptable",
+            "es": "Contable",
+            "de": "Buchhalter"
+          }
+        },
+        {
+          "id": "developer",
+          "file": "developer.webp",
+          "name": "Developer",
+          "ground": "servers",
+          "locales": {
+            "fr": "Développeur",
+            "es": "Desarrollador",
+            "de": "Entwickler"
+          }
+        },
+        {
+          "id": "medic-robot",
+          "file": "medic-robot.webp",
+          "name": "Medic robot",
+          "ground": "clouds",
+          "locales": {
+            "fr": "Robot médecin",
+            "es": "Robot médico",
+            "de": "Medizin-Roboter"
+          }
+        },
+        {
+          "id": "trader-robot",
+          "file": "trader-robot.webp",
+          "name": "Trader robot",
+          "ground": "city",
+          "locales": {
+            "fr": "Robot trader",
+            "es": "Robot trader",
+            "de": "Trader-Roboter"
+          }
+        },
+        {
+          "id": "coder-robot",
+          "file": "coder-robot.webp",
+          "name": "Coder robot",
+          "ground": "servers",
+          "locales": {
+            "fr": "Robot codeur",
+            "es": "Robot programador",
+            "de": "Programmier-Roboter"
+          }
+        },
+        {
+          "id": "doctor-android",
+          "file": "doctor-android.webp",
+          "name": "Doctor android",
+          "ground": "aurora",
+          "locales": {
+            "fr": "Androïde médecin",
+            "es": "Androide médica",
+            "de": "Ärztin-Androidin"
+          }
+        },
+        {
+          "id": "banker-android",
+          "file": "banker-android.webp",
+          "name": "Banker android",
+          "ground": "city",
+          "locales": {
+            "fr": "Androïde banquière",
+            "es": "Androide banquera",
+            "de": "Bank-Androidin"
+          }
+        },
+        {
+          "id": "coder-android",
+          "file": "coder-android.webp",
+          "name": "Coder android",
+          "ground": "nebula",
+          "locales": {
+            "fr": "Androïde codeuse",
+            "es": "Androide programadora",
+            "de": "Programmier-Androidin"
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "accountant.webp",
+          "size": 49904,
+          "sha256": "3c7ed2c0cfd607d3a39db9c34338b91575637a74337c663b111cfaca868d7c42"
+        },
+        {
+          "path": "banker-android.webp",
+          "size": 42194,
+          "sha256": "e28cafb059d9ca2d8884e14f4ecfad006df9362d4bb0d03b511e7d5caf2b56c5"
+        },
+        {
+          "path": "coder-android.webp",
+          "size": 56688,
+          "sha256": "f2c3d0e194db0b3ebaf90036d32676b3b2851db1e8cc0b4df7a39ae0fdebe130"
+        },
+        {
+          "path": "coder-robot.webp",
+          "size": 54974,
+          "sha256": "a41eb904aa8b429248a201231e6719d8a7828b6f79a8459f0bd18d8c88fdb25f"
+        },
+        {
+          "path": "developer.webp",
+          "size": 50374,
+          "sha256": "0502f3178e11b42fb3056587d535dcdf0fefe87f02e0b7582374702ee13048cd"
+        },
+        {
+          "path": "doctor-android.webp",
+          "size": 48792,
+          "sha256": "f63725a665fdea736ed235dcd8c0f261eff857b504148ed8e3266781d271aec5"
+        },
+        {
+          "path": "lawyer.webp",
+          "size": 40174,
+          "sha256": "297a8588cedb630893d461c21c6d269f5f0eeb06d3f2af6b0a0e5c056aaa0023"
+        },
+        {
+          "path": "medic-robot.webp",
+          "size": 55886,
+          "sha256": "e77a41877bcce0bcfebbc1781d103dd973e87e2f3ed7807a738425f81d30a83d"
+        },
+        {
+          "path": "trader-robot.webp",
+          "size": 56476,
+          "sha256": "1d6e1123a2d6336fef9bc46c38a99a9979209441d684acaa9813267e22850f64"
+        }
+      ]
+    },
+    {
+      "id": "retrofuture",
+      "name": "Retrofuture",
+      "version": "1.0.0",
+      "kind": "characters",
+      "author": "Allkin",
+      "order": 50,
+      "updatedAt": "2026-12-22T11:49:20.277Z",
+      "locales": {
+        "fr": "Rétrofutur",
+        "es": "Retrofuturo",
+        "de": "Retrofuturismus"
+      },
+      "items": [
+        {
+          "id": "tin-robot",
+          "file": "tin-robot.webp",
+          "name": "Wind-up robot",
+          "ground": "desert",
+          "locales": {
+            "fr": "Robot mécanique",
+            "es": "Robot de cuerda",
+            "de": "Aufzieh-Roboter"
+          }
+        },
+        {
+          "id": "brass-robot",
+          "file": "brass-robot.webp",
+          "name": "Brass robot",
+          "ground": "library",
+          "locales": {
+            "fr": "Robot en laiton",
+            "es": "Robot de latón",
+            "de": "Messing-Roboter"
+          }
+        },
+        {
+          "id": "dome-robot",
+          "file": "dome-robot.webp",
+          "name": "Dome robot",
+          "ground": "mountains",
+          "locales": {
+            "fr": "Robot à dôme",
+            "es": "Robot con cúpula",
+            "de": "Kuppel-Roboter"
+          }
+        },
+        {
+          "id": "golden-android",
+          "file": "golden-android.webp",
+          "name": "Golden android",
+          "ground": "nebula",
+          "locales": {
+            "fr": "Androïde dorée",
+            "es": "Androide dorada",
+            "de": "Goldene Androidin"
+          }
+        },
+        {
+          "id": "retro-android",
+          "file": "retro-android.webp",
+          "name": "Retro android",
+          "ground": "ocean",
+          "locales": {
+            "fr": "Androïde rétro",
+            "es": "Androide retro",
+            "de": "Retro-Androidin"
+          }
+        },
+        {
+          "id": "pilot-android",
+          "file": "pilot-android.webp",
+          "name": "Pilot android",
+          "ground": "hangar",
+          "locales": {
+            "fr": "Androïde pilote",
+            "es": "Androide piloto",
+            "de": "Piloten-Android"
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "brass-robot.webp",
+          "size": 64120,
+          "sha256": "0a0ca2b465c2b11913e34b8153bc055a5224760de3f15b7d90eae8be2d4d810a"
+        },
+        {
+          "path": "dome-robot.webp",
+          "size": 61158,
+          "sha256": "39167b412697a31adf219844f255b3d6499e55b54574e3e65a0d9856ad8a3b5f"
+        },
+        {
+          "path": "golden-android.webp",
+          "size": 64216,
+          "sha256": "ae96f77799e75c2d194f401e4f8538f4cae472fc6ab780c5c0d319c0d2617add"
+        },
+        {
+          "path": "pilot-android.webp",
+          "size": 60246,
+          "sha256": "6e3fad2045ec28c3ade3f2b74e7c3209cd06c1d15f9c71d84c5f8da9bfc4b8e3"
+        },
+        {
+          "path": "retro-android.webp",
+          "size": 54168,
+          "sha256": "94160de5179af08c672f14c608399c5e8bf8425182deb2a90deccd971a99dcc5"
+        },
+        {
+          "path": "tin-robot.webp",
+          "size": 68260,
+          "sha256": "e3f3aac2f0ebe160a0f1a949d68e59099d90b46537f7d80c4801843d41e3b828"
+        }
+      ]
+    },
+    {
+      "id": "squadron",
+      "name": "Squadron",
+      "version": "1.0.0",
+      "kind": "characters",
+      "author": "Allkin",
+      "order": 30,
+      "updatedAt": "2026-12-22T11:49:20.288Z",
+      "locales": {
+        "fr": "Escadrille",
+        "es": "Escuadrón",
+        "de": "Staffel"
+      },
+      "items": [
+        {
+          "id": "fox",
+          "file": "fox.webp",
+          "name": "Fox",
+          "ground": "forest",
+          "locales": {
+            "fr": "Renard",
+            "es": "Zorro",
+            "de": "Fuchs"
+          }
+        },
+        {
+          "id": "bear",
+          "file": "bear.webp",
+          "name": "Bear",
+          "ground": "mountains",
+          "locales": {
+            "fr": "Ours",
+            "es": "Oso",
+            "de": "Bär"
+          }
+        },
+        {
+          "id": "falcon",
+          "file": "falcon.webp",
+          "name": "Falcon",
+          "ground": "clouds",
+          "locales": {
+            "fr": "Faucon",
+            "es": "Halcón",
+            "de": "Falke"
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "bear.webp",
+          "size": 59808,
+          "sha256": "1d587bbdd318ef9b38fd23f270d595f021a34b7bafe35e18bc6f024d412c3337"
+        },
+        {
+          "path": "falcon.webp",
+          "size": 60154,
+          "sha256": "9e7bb94bd66a49ad64d5ebcf0e632d06ca8add4dfad600bb280f56e945d29065"
+        },
+        {
+          "path": "fox.webp",
+          "size": 58726,
+          "sha256": "7af7e2a63acd4b1d128e659015de49789cf3f30b993c6dff1a986becf92c1f16"
+        }
       ]
     }
   ]

@@ -1,0 +1,24 @@
+{
+  "version": "1.0.0",
+  "author": "Allkin",
+  "category": "operations",
+  "drawing": "network",
+  "locales": {
+    "en": {
+      "name": "Nginx Proxy Manager",
+      "description": "Administer Nginx Proxy Manager without cutting off what works: publish a service on a domain, HTTPS certificates, access by password or address, redirections, streams, and finding out why a site does not answer — each change explained first, checked afterwards, with its way back."
+    },
+    "fr": {
+      "name": "Gestion de Nginx Proxy Manager",
+      "description": "Administrer Nginx Proxy Manager sans couper ce qui marche : publier un service sur un domaine, certificats HTTPS, accès par mot de passe ou par adresse, redirections, flux, et recherche de la cause quand un site ne répond pas — chaque modification expliquée d'abord, vérifiée ensuite, avec son retour en arrière."
+    },
+    "es": {
+      "name": "Gestión de Nginx Proxy Manager",
+      "description": "Administrar Nginx Proxy Manager sin cortar lo que funciona: publicar un servicio en un dominio, certificados HTTPS, acceso por contraseña o por dirección, redirecciones, flujos, y búsqueda de la causa cuando un sitio no responde — cada cambio explicado primero, comprobado después, con su vuelta atrás."
+    },
+    "de": {
+      "name": "Nginx-Proxy-Manager-Verwaltung",
+      "description": "Nginx Proxy Manager verwalten, ohne zu unterbrechen, was läuft: einen Dienst unter einer Domain veröffentlichen, HTTPS-Zertifikate, Zugriff per Passwort oder Adresse, Weiterleitungen, Streams und die Ursache finden, wenn eine Seite nicht antwortet — jede Änderung zuerst erklärt, danach geprüft, mit ihrem Rückweg."
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "version": "1.0.0",
+  "author": "Allkin",
+  "kind": "grounds",
+  "order": 100,
+  "name": "Grounds",
+  "locales": {
+    "fr": "Décors",
+    "es": "Fondos",
+    "de": "Hintergründe"
+  },
+  "items": [
+    {
+      "id": "city",
+      "file": "city.webp",
+      "name": "Neon",
+      "locales": {
+        "fr": "Néon",
+        "es": "Neón",
+        "de": "Neon"
+      }
+    },
+    {
+      "id": "servers",
+      "file": "servers.webp",
+      "name": "Machine room",
+      "locales": {
+        "fr": "Salle des machines",
+        "es": "Sala de máquinas",
+        "de": "Maschinenraum"
+      }
+    },
+    {
+      "id": "nebula",
+      "file": "nebula.webp",
+      "name": "Nebula",
+      "locales": {
+        "fr": "Nébuleuse",
+        "es": "Nebulosa",
+        "de": "Nebel"
+      }
+    },
+    {
+      "id": "mountains",
+      "file": "mountains.webp",
+      "name": "Summits",
+      "locales": {
+        "fr": "Sommets",
+        "es": "Cumbres",
+        "de": "Gipfel"
+      }
+    },
+    {
+      "id": "forest",
+      "file": "forest.webp",
+      "name": "Undergrowth",
+      "locales": {
+        "fr": "Sous-bois",
+        "es": "Bosque",
+        "de": "Unterholz"
+      }
+    },
+    {
+      "id": "library",
+      "file": "library.webp",
+      "name": "Library",
+      "locales": {
+        "fr": "Bibliothèque",
+        "es": "Biblioteca",
+        "de": "Bibliothek"
+      }
+    },
+    {
+      "id": "hangar",
+      "file": "hangar.webp",
+      "name": "Hangar",
+      "locales": {
+        "fr": "Hangar",
+        "es": "Hangar",
+        "de": "Hangar"
+      }
+    },
+    {
+      "id": "ocean",
+      "file": "ocean.webp",
+      "name": "Deep sea",
+      "locales": {
+        "fr": "Grands fonds",
+        "es": "Fondo marino",
+        "de": "Tiefsee"
+      }
+    },
+    {
+      "id": "desert",
+      "file": "desert.webp",
+      "name": "Canyon",
+      "locales": {
+        "fr": "Canyon",
+        "es": "Cañón",
+        "de": "Canyon"
+      }
+    },
+    {
+      "id": "aurora",
+      "file": "aurora.webp",
+      "name": "Aurora",
+      "locales": {
+        "fr": "Aurore",
+        "es": "Aurora",
+        "de": "Polarlicht"
+      }
+    },
+    {
+      "id": "clouds",
+      "file": "clouds.webp",
+      "name": "Clouds",
+      "locales": {
+        "fr": "Nuages",
+        "es": "Nubes",
+        "de": "Wolken"
+      }
+    },
+    {
+      "id": "burst",
+      "file": "burst.webp",
+      "name": "Burst",
+      "locales": {
+        "fr": "Éclat",
+        "es": "Destello",
+        "de": "Strahlen"
+      }
+    }
+  ]
+}

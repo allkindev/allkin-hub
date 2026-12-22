@@ -1,0 +1,113 @@
+{
+  "version": "1.0.0",
+  "author": "Allkin",
+  "kind": "characters",
+  "order": 10,
+  "name": "The Pros",
+  "locales": {
+    "fr": "Les Pros",
+    "es": "Los Pros",
+    "de": "Die Profis"
+  },
+  "items": [
+    {
+      "id": "lawyer",
+      "file": "lawyer.webp",
+      "name": "Lawyer",
+      "ground": "library",
+      "locales": {
+        "fr": "Avocat",
+        "es": "Abogado",
+        "de": "Anwalt"
+      }
+    },
+    {
+      "id": "accountant",
+      "file": "accountant.webp",
+      "name": "Accountant",
+      "ground": "clouds",
+      "locales": {
+        "fr": "Comptable",
+        "es": "Contable",
+        "de": "Buchhalter"
+      }
+    },
+    {
+      "id": "developer",
+      "file": "developer.webp",
+      "name": "Developer",
+      "ground": "servers",
+      "locales": {
+        "fr": "Développeur",
+        "es": "Desarrollador",
+        "de": "Entwickler"
+      }
+    },
+    {
+      "id": "medic-robot",
+      "file": "medic-robot.webp",
+      "name": "Medic robot",
+      "ground": "clouds",
+      "locales": {
+        "fr": "Robot médecin",
+        "es": "Robot médico",
+        "de": "Medizin-Roboter"
+      }
+    },
+    {
+      "id": "trader-robot",
+      "file": "trader-robot.webp",
+      "name": "Trader robot",
+      "ground": "city",
+      "locales": {
+        "fr": "Robot trader",
+        "es": "Robot trader",
+        "de": "Trader-Roboter"
+      }
+    },
+    {
+      "id": "coder-robot",
+      "file": "coder-robot.webp",
+      "name": "Coder robot",
+      "ground": "servers",
+      "locales": {
+        "fr": "Robot codeur",
+        "es": "Robot programador",
+        "de": "Programmier-Roboter"
+      }
+    },
+    {
+      "id": "doctor-android",
+      "file": "doctor-android.webp",
+      "name": "Doctor android",
+      "ground": "aurora",
+      "locales": {
+        "fr": "Androïde médecin",
+        "es": "Androide médica",
+        "de": "Ärztin-Androidin"
+      }
+    },
+    {
+      "id": "banker-android",
+      "file": "banker-android.webp",
+      "name": "Banker android",
+      "ground": "city",
+      "locales": {
+        "fr": "Androïde banquière",
+        "es": "Androide banquera",
+        "de": "Bank-Androidin"
+      }
+    },
+    {
+      "id": "coder-android",
+      "file": "coder-android.webp",
+      "name": "Coder android",
+      "ground": "nebula",
+      "locales": {
+        "fr": "Androïde codeuse",
+        "es": "Androide programadora",
+        "de": "Programmier-Androidin"
+      }
+    }
+  ]
+}

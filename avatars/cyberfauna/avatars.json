@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "author": "Allkin",
+  "kind": "characters",
+  "order": 40,
+  "name": "Cyberfauna",
+  "locales": {
+    "fr": "Cyberfaune",
+    "es": "Ciberfauna",
+    "de": "Cyberfauna"
+  },
+  "items": [
+    {
+      "id": "raccoon",
+      "file": "raccoon.webp",
+      "name": "Raccoon",
+      "ground": "city",
+      "locales": {
+        "fr": "Raton laveur",
+        "es": "Mapache",
+        "de": "Waschbär"
+      }
+    },
+    {
+      "id": "tiger",
+      "file": "tiger.webp",
+      "name": "Tiger",
+      "ground": "burst",
+      "locales": {
+        "fr": "Tigre",
+        "es": "Tigre",
+        "de": "Tiger"
+      }
+    },
+    {
+      "id": "owl",
+      "file": "owl.webp",
+      "name": "Owl",
+      "ground": "aurora",
+      "locales": {
+        "fr": "Hibou",
+        "es": "Búho",
+        "de": "Eule"
+      }
+    }
+  ]
+}

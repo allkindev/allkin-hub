@@ -1,6 +1,6 @@
 # Allkin Hub
 
-Ready-made agents, integrations, competences and services for [Allkin](https://allk.in).
+Ready-made agents, integrations, competences, services and avatars for [Allkin](https://allk.in).
 
 Everything here is published by Allkin, and every Allkin reads it: there is nothing to set up.
 
@@ -42,6 +42,13 @@ In Allkin, open the **Services** page and press **Add a service**: the ones offe
 the list. Connect it with your own account, then give it to the agents that need it, from their
 page. An agent uses only the services you gave it.
 
+## Avatars
+
+Characters for the picture of an agent, or for yours, and the scenes to put behind them.
+
+In Allkin, press the pencil on a picture and choose the gallery. Pick a character, pick what is
+behind it, then press **Use this avatar**.
+
 ## What is where
 
 | Folder | What it holds |
@@ -50,6 +57,7 @@ page. An agent uses only the services you gave it.
 | `plugins/` | The integrations |
 | `skills/` | The competences |
 | `services/` | The services |
+| `avatars/` | The libraries of avatars |
 
 `catalogue.json` lists all of it, and `catalogue.json.sig` is its signature: Allkin reads
 nothing from here without it.
