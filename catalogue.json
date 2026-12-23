@@ -516,7 +516,7 @@
     {
       "id": "telegram-bridge",
       "name": "Pont Telegram",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "description": "Parlez à vos agents depuis Telegram : plusieurs bots, chacun relié à un ou plusieurs agents, gérés depuis une page dédiée — qui peut leur écrire, quel agent répond, les conversations en cours. Les commandes à valider arrivent avec deux boutons.",
       "author": "Allkin",
       "permissions": [
@@ -541,7 +541,7 @@
       "web": true,
       "ui": true,
       "icon": "icon.svg",
-      "updatedAt": "2026-12-15T14:27:14+01:00",
+      "updatedAt": "2026-12-23T07:38:28+01:00",
       "locales": {
         "en": {
           "name": "Telegram bridge",
@@ -577,28 +577,28 @@
       "files": [
         {
           "path": "README-DE.md",
-          "size": 6398,
-          "sha256": "57394b91ebe5150369dc2107ea5468536a599527a0546c1a01a74ab030647c34"
+          "size": 6746,
+          "sha256": "2477307312811177dd01f0e59bdc75574f163314dc832325b814ef63349a6c2d"
         },
         {
           "path": "README-ES.md",
-          "size": 6179,
-          "sha256": "36d1db765dedf0d7ea4c0deb66d4631ef02d849f594ff6bf3f604d0607c6dfc0"
+          "size": 6519,
+          "sha256": "87ecdf888ee107f68fa40cca728fc77f981bfc24afdd3225c43eb9a9ee370a52"
         },
         {
           "path": "README-FR.md",
-          "size": 6348,
-          "sha256": "01cdb45d9af9a2c2f1c0edb932c0e6196ef5c79fde452c15af8e9dbaa86debff"
+          "size": 6704,
+          "sha256": "f6d99ceb8299f402199bd72229764edca79df58eff4dd0b1f90d2e5bcb675d1f"
         },
         {
           "path": "README.md",
-          "size": 5736,
-          "sha256": "6bc7287c4112ae52773de25defc5e23e12cc273ad66d44002779dcbc709d176e"
+          "size": 6037,
+          "sha256": "9c2ed2eceb4a6e8231bd676634241599e75a078baa87c95f27e59e4c03455af3"
         },
         {
           "path": "bridge.mjs",
-          "size": 52227,
-          "sha256": "62c1989047812b29239f97b901c6d860c3db1c6bf08b7e97fd0a418b7d5493b1"
+          "size": 60348,
+          "sha256": "b43601d1fcff438d81483a026c498c44c5e09ba08c3f634f3579e75cbe65f1c8"
         },
         {
           "path": "icon.svg",
@@ -612,13 +612,13 @@
         },
         {
           "path": "markdown.mjs",
-          "size": 12984,
-          "sha256": "c51bd726794e500efa067d1892d588753c0efc8fd7c04cc8f6e913551e341be6"
+          "size": 13370,
+          "sha256": "8c95fc3aa597baf33bb1a29adeb3e6b44118235c79a96e6ac5ccafc30174e826"
         },
         {
           "path": "plugin.json",
           "size": 9203,
-          "sha256": "2f9f708b612fc26490acabcf471aadc8b31080dbe41298714a6cd80e3500354e"
+          "sha256": "936c47a79dff517d6bea7c61a9e46d776e5f3ba1aee497cce6784796ab470fcc"
         },
         {
           "path": "telegram.css",

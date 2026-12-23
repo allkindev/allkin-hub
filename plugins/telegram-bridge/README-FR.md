@@ -62,6 +62,11 @@ Les réponses gardent leur mise en forme : gras, italique, liens, citations et c
 tels. Telegram n'a pas de format pour le reste : un titre arrive en gras, un petit tableau en chasse
 fixe, un tableau large en liste, ligne par ligne.
 
+**Les fichiers passent dans les deux sens.** Ce que vous envoyez (photo, document, vocal, vidéo,
+autocollant ; 20 Mo au plus) arrive dans `Upload/` de l'agent. Ce que l'agent montre ou cite en lien,
+depuis son dossier ou le dossier partagé, et les images, vidéos et voix qu'il génère arrivent dans le
+chat (50 Mo au plus, dix fichiers par réponse).
+
 Chaque chat garde sa conversation : elle survit aux redémarrages et se retrouve dans l'historique
 de l'agent. Les **formulaires** qu'un agent peut demander ne se remplissent pas depuis Telegram :
 ils sont annulés avec un mot d'explication.

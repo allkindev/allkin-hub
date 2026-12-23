@@ -17,6 +17,8 @@ const MAX_TABLE_WIDTH = 36;
 class Out {
   text = "";
   entities = [];
+  /** The agent's own files the text names: `{ path, label, image }`. */
+  files = [];
   add(text) {
     this.text += text;
   }
@@ -121,8 +123,11 @@ function inline(out, source) {
         // Telegram opens web addresses only: a file of the agent keeps its name.
         const url = /^(https?:\/\/|tg:\/\/|mailto:)/i.test(target) ? target : null;
         const write = () => (label.trim() ? inline(out, label) : out.add(target));
+        const file = url || /^(#|\/\/|[a-z][a-z0-9+.-]*:)/i.test(target) ? null : { path: target, label: plain(label), image: char === "!" };
+        if (file) out.files.push(file);
         if (url) out.mark("text_link", write, { url });
-        else write();
+        // A picture is sent with its description: not said twice.
+        else if (!file?.image) write();
         i += whole.length;
         continue;
       }
@@ -213,11 +218,11 @@ function table(out, head, rows) {
   });
 }
 
-/** The whole of an answer: `{ text, entities }`. */
+/** The whole of an answer: `{ text, entities, files }`. */
 export function toTelegram(markdown) {
   const out = new Out();
   blocks(out, String(markdown ?? "").replace(/\r\n?/g, "\n").split("\n"));
-  return tidy(out);
+  return { ...tidy(out), files: out.files };
 }
 
 function blocks(out, lines, quoted = false) {

@@ -21,8 +21,8 @@
 import { createServer } from "node:http";
 import { connect } from "node:net";
 import { randomBytes } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, openAsBlob, readFileSync, realpathSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { basename, extname, join, sep } from "node:path";
 import { slices, toTelegram } from "./markdown.mjs";
 
 const settings = JSON.parse(process.env.ALLKIN_PLUGIN_SETTINGS ?? "{}");
@@ -172,6 +172,10 @@ const TEXTS = {
     filesOff: "This bot does not take files.",
     fileSaved: "File received: {name}",
     fileFailed: "Could not fetch the file from Telegram: {message}",
+    fileTooBig: "The file is over 20 MB, the most Telegram lets a bot download: {name}",
+    unsupported: "This kind of message is not supported.",
+    sendFailed: "⚠️ The file could not be sent: {name} ({message})",
+    notFound: "not found in the agent's files",
     fileNote: "[File dropped in Upload/{name}]",
     cmdAgent: "Choose the agent you talk to",
     cmdNew: "Start a fresh conversation",
@@ -204,6 +208,10 @@ const TEXTS = {
     filesOff: "Ce bot ne prend pas de fichiers.",
     fileSaved: "Fichier reçu : {name}",
     fileFailed: "Impossible de récupérer le fichier depuis Telegram : {message}",
+    fileTooBig: "Le fichier dépasse 20 Mo, la limite de Telegram pour ce qu'un bot peut télécharger : {name}",
+    unsupported: "Ce type de message n'est pas pris en charge.",
+    sendFailed: "⚠️ Le fichier n'a pas pu être envoyé : {name} ({message})",
+    notFound: "introuvable dans les fichiers de l'agent",
     fileNote: "[Fichier déposé dans Upload/{name}]",
     cmdAgent: "Choisir l'agent à qui vous parlez",
     cmdNew: "Repartir sur une conversation vierge",
@@ -236,6 +244,10 @@ const TEXTS = {
     filesOff: "Este bot no acepta archivos.",
     fileSaved: "Archivo recibido: {name}",
     fileFailed: "No se pudo obtener el archivo de Telegram: {message}",
+    fileTooBig: "El archivo supera los 20 MB, el máximo que Telegram deja descargar a un bot: {name}",
+    unsupported: "Este tipo de mensaje no es compatible.",
+    sendFailed: "⚠️ No se pudo enviar el archivo: {name} ({message})",
+    notFound: "no está en los archivos del agente",
     fileNote: "[Archivo depositado en Upload/{name}]",
     cmdAgent: "Elegir el agente con el que habla",
     cmdNew: "Empezar una conversación nueva",
@@ -268,6 +280,10 @@ const TEXTS = {
     filesOff: "Dieser Bot nimmt keine Dateien an.",
     fileSaved: "Datei erhalten: {name}",
     fileFailed: "Die Datei konnte nicht von Telegram geholt werden: {message}",
+    fileTooBig: "Die Datei ist größer als 20 MB, mehr lässt Telegram einen Bot nicht herunterladen: {name}",
+    unsupported: "Diese Art von Nachricht wird nicht unterstützt.",
+    sendFailed: "⚠️ Die Datei konnte nicht gesendet werden: {name} ({message})",
+    notFound: "nicht in den Dateien des Agenten gefunden",
     fileNote: "[Datei in Upload/{name} abgelegt]",
     cmdAgent: "Den Agenten wählen, mit dem Sie sprechen",
     cmdNew: "Eine neue Unterhaltung beginnen",
@@ -307,9 +323,110 @@ async function send(bot, chatId, text, extra = {}) {
 }
 
 /** Sends what an agent wrote: its Markdown becomes Telegram's own formatting. */
-async function sendMarkdown(bot, chatId, markdown) {
-  return sendParts(bot, chatId, slices(toTelegram(markdown)));
+async function sendMarkdown(bot, chatId, link, markdown) {
+  const message = toTelegram(markdown);
+  await sendParts(bot, chatId, slices(message));
+  for (const file of message.files) {
+    // A picture left the text for its file: missing, it is said.
+    if (file.image && !agentFile(link.agentId, file.path)) {
+      await send(bot, chatId, textOf(bot, "sendFailed", { name: file.label || file.path, message: textOf(bot, "notFound") }));
+    } else await sendAgentFile(bot, chatId, link, file.path, file.label);
+  }
 }
+
+/* ---- Files to the chat -----------------------------------------------------
+   What the agent shows (a picture, a link to one of its files) and what its
+   tools made (an image, a video, a voice) is sent as a file. Only its own
+   folder and the shared one are read, links followed first. */
+const MAX_SENT_BYTES = 50 * 1024 * 1024;
+const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
+const MAX_FILES_A_TURN = 10;
+const SENDERS = {
+  ".jpg": ["sendPhoto", "photo", "image/jpeg"],
+  ".jpeg": ["sendPhoto", "photo", "image/jpeg"],
+  ".png": ["sendPhoto", "photo", "image/png"],
+  ".webp": ["sendPhoto", "photo", "image/webp"],
+  ".gif": ["sendAnimation", "animation", "image/gif"],
+  ".mp4": ["sendVideo", "video", "video/mp4"],
+  ".mp3": ["sendAudio", "audio", "audio/mpeg"],
+  ".m4a": ["sendAudio", "audio", "audio/mp4"],
+  ".ogg": ["sendVoice", "voice", "audio/ogg"],
+};
+
+/** The file a path of the agent names, or null: not there, or out of reach. */
+function agentFile(agentId, path) {
+  const dataRoot = join(allkinDir, "agents", agentId, "data");
+  const shareRoot = join(allkinDir, "share");
+  const names = [path];
+  try {
+    names.push(decodeURIComponent(path));
+  } catch {
+    // Not an encoded address: the name as it is.
+  }
+  for (const name of names) {
+    const candidates = name.startsWith("/")
+      ? [name]
+      : [join(dataRoot, name), join(dataRoot, name.replace(/^data\//, "")), ...(name.startsWith("share/") ? [join(allkinDir, name)] : [])];
+    for (const candidate of candidates) {
+      try {
+        const real = realpathSync(candidate);
+        const inside = [dataRoot, shareRoot].some((root) => existsSync(root) && real.startsWith(realpathSync(root) + sep));
+        const stat = statSync(real);
+        if (inside && stat.isFile()) return { path: real, size: stat.size };
+      } catch {
+        // Not there: the next one.
+      }
+    }
+  }
+  return null;
+}
+
+async function tgUpload(token, method, fields, field, file, type) {
+  const form = new FormData();
+  for (const [key, value] of Object.entries(fields)) form.set(key, String(value));
+  form.set(field, await openAsBlob(file.path, { type }), basename(file.path));
+  const res = await fetch(`${apiBase}/bot${token}/${method}`, { method: "POST", body: form, signal: AbortSignal.timeout(180_000) });
+  const data = await res.json().catch(() => ({}));
+  if (!data.ok) throw new TelegramError(method, data.error_code ?? res.status, data.description);
+  return data.result;
+}
+
+async function sendAgentFile(bot, chatId, link, path, caption = "") {
+  const file = agentFile(link.agentId, path);
+  // Already sent in this turn (made by a tool, then shown by the agent): once.
+  if (!file || link.sent.has(file.path) || link.sent.size >= MAX_FILES_A_TURN) return;
+  link.sent.add(file.path);
+  const name = basename(file.path);
+  const fields = { chat_id: chatId, ...(caption.trim() ? { caption: caption.trim().slice(0, 1000) } : {}) };
+  try {
+    if (file.size > MAX_SENT_BYTES) throw new Error("> 50 MB");
+    if (file.size === 0) throw new Error("0 B");
+    let [method, field, type] = SENDERS[extname(name).toLowerCase()] ?? [];
+    if (field === "photo" && file.size > MAX_PHOTO_BYTES) method = undefined;
+    if (method) {
+      try {
+        await tgUpload(bot.token, method, fields, field, file, type);
+        return;
+      } catch (error) {
+        // Its size or its format refused as a picture, a video…: as a plain file.
+        if (error.status !== 400) throw error;
+        log(`[${bot.username || bot.id}] ${error.message}: sent as a document`);
+      }
+    }
+    await tgUpload(bot.token, "sendDocument", fields, "document", file, type ?? "application/octet-stream");
+  } catch (error) {
+    log(`[${bot.username || bot.id}] file not sent: ${error.message}`);
+    await send(bot, chatId, textOf(bot, "sendFailed", { name, message: error.message }));
+  }
+}
+
+/** What the agent is told of the chat, once per connection: Allkin hands it to
+ *  the model alone, the thread keeps the person's words. */
+const CHAT_CONTEXT =
+  "[Allkin] This conversation is held in Telegram. Your Markdown is formatted there. To send the user a picture or any other file, " +
+  "name it in your answer: ![description](images/plan.png) or [report.pdf](report.pdf), with its path relative to data/, or share/… " +
+  "for the shared folder: the bot attaches the file (50 MB at most). A file the user sends arrives in Upload/ and the message names it: " +
+  "Read a picture to look at it.";
 
 async function sendParts(bot, chatId, parts, extra = {}) {
   let last = null;
@@ -397,7 +514,7 @@ function connectLink(bot, chatId, agentId, sessionId) {
   return new Promise((resolve, reject) => {
     const key = chatKey(bot, chatId);
     const socket = connect(socketPath);
-    const link = { socket, agentId, sessionId: null, ready: false, name: agentId };
+    const link = { socket, agentId, sessionId: null, ready: false, name: agentId, sent: new Set(), told: false, queue: Promise.resolve() };
     let buffer = "";
     let settled = false;
     socket.on("connect", () => {
@@ -429,7 +546,10 @@ function connectLink(bot, chatId, agentId, sessionId) {
           }
           continue;
         }
-        void onAgentEvent(bot, chatId, link, msg);
+        // One after the other: a text never overtakes the file sent before it.
+        link.queue = link.queue
+          .then(() => onAgentEvent(bot, chatId, link, msg))
+          .catch((error) => log(`event ${msg.type} of chat ${key} failed: ${error.message}`));
       }
     });
     socket.on("error", (error) => {
@@ -500,7 +620,14 @@ function sendToLink(link, payload) {
 async function onAgentEvent(bot, chatId, link, msg) {
   switch (msg.type) {
     case "assistant_text":
-      await sendMarkdown(bot, chatId, msg.text);
+      await sendMarkdown(bot, chatId, link, msg.text);
+      break;
+    case "image_generated":
+      // The captures an agent works with are not sent, unless it shows one.
+      if (!msg.image?.screenshot && msg.image?.path) await sendAgentFile(bot, chatId, link, msg.image.path);
+      break;
+    case "media_generated":
+      if (msg.media?.path) await sendAgentFile(bot, chatId, link, msg.media.path);
       break;
     case "turn_done":
       stopTyping(bot, chatId);
@@ -710,11 +837,22 @@ async function onMessage(bot, message) {
   // Attachments first: the agent is told where they landed.
   const notes = [];
   const files = [];
-  if (message.document) files.push({ id: message.document.file_id, name: message.document.file_name });
+  if (message.animation) files.push({ id: message.animation.file_id, name: message.animation.file_name ?? `animation-${message.message_id}.mp4` });
+  else if (message.document) files.push({ id: message.document.file_id, name: message.document.file_name });
   if (message.photo?.length) files.push({ id: message.photo[message.photo.length - 1].file_id, name: `photo-${message.message_id}.jpg` });
   if (message.voice) files.push({ id: message.voice.file_id, name: `voice-${message.message_id}.ogg` });
   if (message.audio) files.push({ id: message.audio.file_id, name: message.audio.file_name ?? `audio-${message.message_id}.mp3` });
   if (message.video) files.push({ id: message.video.file_id, name: message.video.file_name ?? `video-${message.message_id}.mp4` });
+  if (message.video_note) files.push({ id: message.video_note.file_id, name: `video-${message.message_id}.mp4` });
+  if (message.sticker) files.push({ id: message.sticker.file_id, name: `sticker-${message.message_id}${message.sticker.is_video ? ".webm" : message.sticker.is_animated ? ".tgs" : ".webp"}` });
+  if (!files.length && !text) {
+    // A contact, a place, a poll…: said, but not for a notice of the chat itself.
+    if (["contact", "location", "venue", "poll", "dice", "story", "paid_media", "checklist", "game"].some((kind) => message[kind])) {
+      await send(bot, chatId, textOf(bot, "unsupported"));
+    }
+    log(`[${bot.username}] message ${message.message_id} left out: ${Object.keys(message).filter((k) => !["message_id", "from", "chat", "date"].includes(k)).join(", ")}`);
+    return;
+  }
   if (files.length && !bot.options.files) {
     await send(bot, chatId, textOf(bot, "filesOff"));
     files.length = 0;
@@ -725,7 +863,10 @@ async function onMessage(bot, message) {
       notes.push(textOf(bot, "fileNote", { name: saved }));
       await send(bot, chatId, textOf(bot, "fileSaved", { name: saved }));
     } catch (error) {
-      await send(bot, chatId, textOf(bot, "fileFailed", { message: error.message }));
+      log(`[${bot.username}] file of message ${message.message_id} not fetched: ${error.message}`);
+      // Telegram gives this refusal no code of its own.
+      const tooBig = error.status === 400 && /too big/i.test(error.description ?? "");
+      await send(bot, chatId, tooBig ? textOf(bot, "fileTooBig", { name: file.name ?? "" }) : textOf(bot, "fileFailed", { message: error.message }));
     }
   }
   const outgoing = [text, ...notes].filter(Boolean).join("\n");
@@ -738,7 +879,9 @@ async function onMessage(bot, message) {
   record.hasFile = files.length > 0;
   saveChats();
   startTyping(bot, chatId);
-  sendToLink(link, { type: "message", text: outgoing });
+  link.sent.clear();
+  sendToLink(link, { type: "message", text: outgoing, ...(link.told ? {} : { context: CHAT_CONTEXT }) });
+  link.told = true;
 }
 
 async function switchAgent(bot, chatId, info, agentId) {

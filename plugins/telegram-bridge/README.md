@@ -61,6 +61,10 @@ Answers keep their formatting: bold, italics, links, quotes and code are shown a
 no format for the rest: a heading comes in bold, a small table in fixed width, a wide one as a list,
 row by row.
 
+**Files go both ways.** What you send (photo, document, voice, video, sticker; 20 MB at most) lands in
+the agent's `Upload/`. What the agent shows or links from its folder or the shared folder, and the
+images, videos and voices it generates, arrive in the chat (50 MB at most, ten files per answer).
+
 Every chat keeps its conversation: it survives restarts and shows in the agent's history.
 **Forms** an agent may ask for cannot be filled from Telegram: they are cancelled with a word of
 explanation.

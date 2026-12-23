@@ -63,6 +63,11 @@ Antworten behalten ihre Formatierung: Fett, Kursiv, Links, Zitate und Code werde
 Für den Rest hat Telegram kein Format: Eine Überschrift kommt fett, eine kleine Tabelle in
 fester Breite, eine breite als Liste, Zeile für Zeile.
 
+**Dateien gehen in beide Richtungen.** Was Sie senden (Foto, Dokument, Sprachnachricht, Video,
+Sticker; höchstens 20 MB), landet in `Upload/` des Agenten. Was der Agent aus seinem oder dem
+gemeinsamen Ordner zeigt oder verlinkt, und die Bilder, Videos und Stimmen, die er erzeugt, kommen
+in den Chat (höchstens 50 MB, zehn Dateien pro Antwort).
+
 Jeder Chat behält seine Unterhaltung: Sie übersteht Neustarts und erscheint im Verlauf des
 Agenten. **Formulare**, die ein Agent anfordern kann, lassen sich aus Telegram nicht ausfüllen:
 Sie werden mit einer Erklärung abgebrochen.

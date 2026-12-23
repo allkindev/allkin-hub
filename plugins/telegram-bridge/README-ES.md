@@ -62,6 +62,11 @@ Las respuestas conservan su formato: negrita, cursiva, enlaces, citas y código 
 tales. Telegram no tiene formato para lo demás: un título llega en negrita, una tabla pequeña en
 ancho fijo, una tabla ancha como lista, fila por fila.
 
+**Los archivos van en los dos sentidos.** Lo que usted envía (foto, documento, voz, vídeo, sticker;
+20 MB como máximo) llega a `Upload/` del agente. Lo que el agente muestra o enlaza desde su carpeta o
+la carpeta compartida, y las imágenes, vídeos y voces que genera, llegan al chat (50 MB como máximo,
+diez archivos por respuesta).
+
 Cada chat conserva su conversación: sobrevive a los reinicios y aparece en el historial del
 agente. Los **formularios** que un agente puede pedir no se rellenan desde Telegram: se cancelan
 con una explicación.
