@@ -516,7 +516,7 @@
     {
       "id": "telegram-bridge",
       "name": "Pont Telegram",
-      "version": "1.0.10",
+      "version": "1.0.11",
       "description": "Parlez à vos agents depuis Telegram : plusieurs bots, chacun relié à un ou plusieurs agents, gérés depuis une page dédiée — qui peut leur écrire, quel agent répond, les conversations en cours. Les commandes à valider arrivent avec deux boutons.",
       "author": "Allkin",
       "permissions": [
@@ -577,28 +577,28 @@
       "files": [
         {
           "path": "README-DE.md",
-          "size": 6152,
-          "sha256": "5c84ef9783a1f31e02b05b1c53bb96eb31e24788aba65dab22ec6127fedcfb81"
+          "size": 6398,
+          "sha256": "57394b91ebe5150369dc2107ea5468536a599527a0546c1a01a74ab030647c34"
         },
         {
           "path": "README-ES.md",
-          "size": 5926,
-          "sha256": "565b8da8d52513841f5cd5cd97a712410f74ee0067965e643b58e840aa731dee"
+          "size": 6179,
+          "sha256": "36d1db765dedf0d7ea4c0deb66d4631ef02d849f594ff6bf3f604d0607c6dfc0"
         },
         {
           "path": "README-FR.md",
-          "size": 6094,
-          "sha256": "cd0a36efb235c2ad5e48ff72629441ad27a1b23bf2b870daf49737a40167260d"
+          "size": 6348,
+          "sha256": "01cdb45d9af9a2c2f1c0edb932c0e6196ef5c79fde452c15af8e9dbaa86debff"
         },
         {
           "path": "README.md",
-          "size": 5521,
-          "sha256": "02cd0459e084d2ed7c61a660d23e1786e5ec6bba03b70cdfcb3fb758483dd50d"
+          "size": 5736,
+          "sha256": "6bc7287c4112ae52773de25defc5e23e12cc273ad66d44002779dcbc709d176e"
         },
         {
           "path": "bridge.mjs",
-          "size": 51765,
-          "sha256": "2915cec6b2b2e0e7256d8872949a3f31344d8e78b4c56ef9944fe64043e320dd"
+          "size": 52227,
+          "sha256": "62c1989047812b29239f97b901c6d860c3db1c6bf08b7e97fd0a418b7d5493b1"
         },
         {
           "path": "icon.svg",
@@ -611,24 +611,29 @@
           "sha256": "888839fd684024c8e3a83b2c426341e9a49d39e8e11b1e2098c3aa7dce71198c"
         },
         {
+          "path": "markdown.mjs",
+          "size": 12984,
+          "sha256": "c51bd726794e500efa067d1892d588753c0efc8fd7c04cc8f6e913551e341be6"
+        },
+        {
           "path": "plugin.json",
           "size": 9203,
-          "sha256": "402261ce8cf387520b8f117fe00931daa23027951a416f59be701a46aee4c36a"
+          "sha256": "2f9f708b612fc26490acabcf471aadc8b31080dbe41298714a6cd80e3500354e"
         },
         {
           "path": "telegram.css",
-          "size": 20435,
-          "sha256": "8f1fddcfd01e7fac90e3dd3da1c82906d850944edad60647beabd648a5d548c2"
+          "size": 20406,
+          "sha256": "c0a057bbc86334788c07c250e32fd2a97fe62d9dbfcc496d700344db423f27f2"
         },
         {
           "path": "telegram.js",
-          "size": 59538,
-          "sha256": "ebd30061dbfb14e88b7b89210825b13d1025de3557c4031ab576f6d25e0e05eb"
+          "size": 59509,
+          "sha256": "221c85884d453a207b82702963de47959ac8ff8544d0d06d4bb9d94b87e407c1"
         },
         {
           "path": "view.html",
-          "size": 2008,
-          "sha256": "bc0de365dfd0393af76f2274b21f2d76d19fec97f62fb8c518fe26325e377736"
+          "size": 1979,
+          "sha256": "139b506fe4400e7d56d16de6fb6481710cd33456b32ef3add5b2067ff2734fd3"
         }
       ]
     },
@@ -2075,7 +2080,7 @@
       "author": "Allkin",
       "category": "operations",
       "drawing": "network",
-      "updatedAt": "2026-12-22T11:49:20.299Z",
+      "updatedAt": "2026-12-22T12:49:21+01:00",
       "locales": {
         "en": {
           "name": "Nginx Proxy Manager",
@@ -12513,7 +12518,7 @@
       "kind": "characters",
       "author": "Allkin",
       "order": 40,
-      "updatedAt": "2026-12-22T11:49:20.213Z",
+      "updatedAt": "2026-12-22T12:49:21+01:00",
       "locales": {
         "fr": "Cyberfaune",
         "es": "Ciberfauna",
@@ -12579,7 +12584,7 @@
       "kind": "grounds",
       "author": "Allkin",
       "order": 100,
-      "updatedAt": "2026-12-22T11:49:20.229Z",
+      "updatedAt": "2026-12-22T12:49:21+01:00",
       "locales": {
         "fr": "Décors",
         "es": "Fondos",
@@ -12777,7 +12782,7 @@
       "kind": "characters",
       "author": "Allkin",
       "order": 20,
-      "updatedAt": "2026-12-22T11:49:20.243Z",
+      "updatedAt": "2026-12-22T12:49:21+01:00",
       "locales": {
         "fr": "Néo-Cité",
         "es": "Neo Ciudad",
@@ -12891,7 +12896,7 @@
       "kind": "characters",
       "author": "Allkin",
       "order": 60,
-      "updatedAt": "2026-12-22T11:49:20.255Z",
+      "updatedAt": "2026-12-22T12:49:21+01:00",
       "locales": {
         "fr": "Outremonde",
         "es": "Otro Mundo",
@@ -12957,7 +12962,7 @@
       "kind": "characters",
       "author": "Allkin",
       "order": 10,
-      "updatedAt": "2026-12-22T11:49:20.266Z",
+      "updatedAt": "2026-12-22T12:49:21+01:00",
       "locales": {
         "fr": "Les Pros",
         "es": "Los Pros",
@@ -13119,7 +13124,7 @@
       "kind": "characters",
       "author": "Allkin",
       "order": 50,
-      "updatedAt": "2026-12-22T11:49:20.277Z",
+      "updatedAt": "2026-12-22T12:49:21+01:00",
       "locales": {
         "fr": "Rétrofutur",
         "es": "Retrofuturo",
@@ -13233,7 +13238,7 @@
       "kind": "characters",
       "author": "Allkin",
       "order": 30,
-      "updatedAt": "2026-12-22T11:49:20.288Z",
+      "updatedAt": "2026-12-22T12:49:21+01:00",
       "locales": {
         "fr": "Escadrille",
         "es": "Escuadrón",

@@ -57,6 +57,10 @@ answers only allowed people, when it is mentioned or answered.
 | `/who`   | the agent and the conversation of this chat                    |
 | `/help`  | what the bot understands                                       |
 
+Answers keep their formatting: bold, italics, links, quotes and code are shown as such. Telegram has
+no format for the rest: a heading comes in bold, a small table in fixed width, a wide one as a list,
+row by row.
+
 Every chat keeps its conversation: it survives restarts and shows in the agent's history.
 **Forms** an agent may ask for cannot be filled from Telegram: they are cancelled with a word of
 explanation.

@@ -58,6 +58,10 @@ mentionne ou qu'on lui répond.
 | `/who`    | l'agent et la conversation de ce chat                              |
 | `/help`   | ce que le bot comprend                                             |
 
+Les réponses gardent leur mise en forme : gras, italique, liens, citations et code s'affichent comme
+tels. Telegram n'a pas de format pour le reste : un titre arrive en gras, un petit tableau en chasse
+fixe, un tableau large en liste, ligne par ligne.
+
 Chaque chat garde sa conversation : elle survit aux redémarrages et se retrouve dans l'historique
 de l'agent. Les **formulaires** qu'un agent peut demander ne se remplissent pas depuis Telegram :
 ils sont annulés avec un mot d'explication.

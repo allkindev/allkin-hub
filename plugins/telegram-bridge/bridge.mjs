@@ -1,7 +1,7 @@
 // Telegram bridge — the background service of the integration.
 //
-// Several bots, each serving one agent or several (2026-11-06, style D of
-// mockups/telegram in Allkin's repository). Every bot has its own polling loop
+// Several bots, each serving one agent or several (2026-11-06).
+// Every bot has its own polling loop
 // (getUpdates, long polling: no public address, no webhook to set up). Every
 // chat a bot holds is bound to one of the bot's agents through the Unix socket
 // of Allkin, with the same protocol as the CLI: one socket connection per chat,
@@ -23,6 +23,7 @@ import { connect } from "node:net";
 import { randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { slices, toTelegram } from "./markdown.mjs";
 
 const settings = JSON.parse(process.env.ALLKIN_PLUGIN_SETTINGS ?? "{}");
 const dataDir = process.env.ALLKIN_PLUGIN_DATA ?? join(process.cwd(), "data");
@@ -300,22 +301,27 @@ async function tgCall(token, method, params = {}, { timeoutMs = 30_000 } = {}) {
   return data.result;
 }
 
-/** Telegram caps a message at 4096 characters: longer answers go in slices. */
+/** Sends a message, in slices when it is longer than Telegram takes. */
 async function send(bot, chatId, text, extra = {}) {
-  const chunks = [];
-  let rest = String(text ?? "");
-  if (!rest.trim()) return null;
-  while (rest.length > 4000) {
-    let cut = rest.lastIndexOf("\n", 4000);
-    if (cut < 1000) cut = 4000;
-    chunks.push(rest.slice(0, cut));
-    rest = rest.slice(cut);
-  }
-  chunks.push(rest);
+  return sendParts(bot, chatId, slices({ text: String(text ?? ""), entities: [] }), extra);
+}
+
+/** Sends what an agent wrote: its Markdown becomes Telegram's own formatting. */
+async function sendMarkdown(bot, chatId, markdown) {
+  return sendParts(bot, chatId, slices(toTelegram(markdown)));
+}
+
+async function sendParts(bot, chatId, parts, extra = {}) {
   let last = null;
-  for (const [i, chunk] of chunks.entries()) {
+  for (const [i, { text, entities }] of parts.entries()) {
+    const params = { chat_id: chatId, text, ...(i === parts.length - 1 ? extra : {}) };
     try {
-      last = await tgCall(bot.token, "sendMessage", { chat_id: chatId, text: chunk, ...(i === chunks.length - 1 ? extra : {}) });
+      last = await tgCall(bot.token, "sendMessage", entities.length ? { ...params, entities } : params).catch((error) => {
+        // A formatting Telegram refuses never costs the answer: the text alone.
+        if (error.status !== 400 || !entities.length) throw error;
+        log(`[${bot.username || bot.id}] formatting refused: ${error.message}`);
+        return tgCall(bot.token, "sendMessage", params);
+      });
     } catch (error) {
       log(`[${bot.username || bot.id}] sendMessage failed: ${error.message}`);
     }
@@ -494,7 +500,7 @@ function sendToLink(link, payload) {
 async function onAgentEvent(bot, chatId, link, msg) {
   switch (msg.type) {
     case "assistant_text":
-      await send(bot, chatId, msg.text);
+      await sendMarkdown(bot, chatId, msg.text);
       break;
     case "turn_done":
       stopTyping(bot, chatId);

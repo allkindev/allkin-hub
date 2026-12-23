@@ -58,6 +58,10 @@ le responde.
 | `/who`   | el agente y la conversación de este chat                         |
 | `/help`  | lo que entiende el bot                                           |
 
+Las respuestas conservan su formato: negrita, cursiva, enlaces, citas y código se muestran como
+tales. Telegram no tiene formato para lo demás: un título llega en negrita, una tabla pequeña en
+ancho fijo, una tabla ancha como lista, fila por fila.
+
 Cada chat conserva su conversación: sobrevive a los reinicios y aparece en el historial del
 agente. Los **formularios** que un agente puede pedir no se rellenan desde Telegram: se cancelan
 con una explicación.

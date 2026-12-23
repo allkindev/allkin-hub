@@ -1,6 +1,6 @@
 "use strict";
 /* ============================================================================
-   Telegram integration: its page (2026-11-06, style D of mockups/telegram).
+   Telegram integration: its page (2026-11-06).
    ----------------------------------------------------------------------------
    A table of the bots — each bound to one agent or several —, a row
    unfolding on the bot's conversations (who talks to which agent, where it

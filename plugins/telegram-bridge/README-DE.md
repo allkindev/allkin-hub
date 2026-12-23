@@ -59,6 +59,10 @@ ihm geantwortet wird.
 | `/who`   | Agent und Unterhaltung dieses Chats                                  |
 | `/help`  | was der Bot versteht                                                 |
 
+Antworten behalten ihre Formatierung: Fett, Kursiv, Links, Zitate und Code werden so angezeigt.
+Für den Rest hat Telegram kein Format: Eine Überschrift kommt fett, eine kleine Tabelle in
+fester Breite, eine breite als Liste, Zeile für Zeile.
+
 Jeder Chat behält seine Unterhaltung: Sie übersteht Neustarts und erscheint im Verlauf des
 Agenten. **Formulare**, die ein Agent anfordern kann, lassen sich aus Telegram nicht ausfüllen:
 Sie werden mit einer Erklärung abgebrochen.
