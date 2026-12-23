@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Allkin",
   "kind": "grounds",
   "order": 100,
@@ -128,6 +128,106 @@
         "fr": "Éclat",
         "es": "Destello",
         "de": "Strahlen"
+      }
+    },
+    {
+      "id": "beach",
+      "file": "beach.webp",
+      "name": "Beach",
+      "locales": {
+        "fr": "Plage",
+        "es": "Playa",
+        "de": "Strand"
+      }
+    },
+    {
+      "id": "volcano",
+      "file": "volcano.webp",
+      "name": "Volcano",
+      "locales": {
+        "fr": "Volcan",
+        "es": "Volcán",
+        "de": "Vulkan"
+      }
+    },
+    {
+      "id": "sakura",
+      "file": "sakura.webp",
+      "name": "Cherry blossom",
+      "locales": {
+        "fr": "Cerisiers en fleurs",
+        "es": "Cerezos en flor",
+        "de": "Kirschblüte"
+      }
+    },
+    {
+      "id": "castle",
+      "file": "castle.webp",
+      "name": "Castle",
+      "locales": {
+        "fr": "Château",
+        "es": "Castillo",
+        "de": "Schloss"
+      }
+    },
+    {
+      "id": "moon",
+      "file": "moon.webp",
+      "name": "Moon base",
+      "locales": {
+        "fr": "Base lunaire",
+        "es": "Base lunar",
+        "de": "Mondbasis"
+      }
+    },
+    {
+      "id": "meadow",
+      "file": "meadow.webp",
+      "name": "Meadow",
+      "locales": {
+        "fr": "Prairie",
+        "es": "Pradera",
+        "de": "Wiese"
+      }
+    },
+    {
+      "id": "winter",
+      "file": "winter.webp",
+      "name": "Snowy village",
+      "locales": {
+        "fr": "Village enneigé",
+        "es": "Pueblo nevado",
+        "de": "Winterdorf"
+      }
+    },
+    {
+      "id": "crystals",
+      "file": "crystals.webp",
+      "name": "Crystal cave",
+      "locales": {
+        "fr": "Grotte de cristal",
+        "es": "Cueva de cristal",
+        "de": "Kristallhöhle"
+      }
+    },
+    {
+      "id": "stage",
+      "file": "stage.webp",
+      "name": "Concert",
+      "locales": {
+        "fr": "Concert",
+        "es": "Concierto",
+        "de": "Konzert"
+      }
+    },
+    {
+      "id": "horizon",
+      "file": "horizon.webp",
+      "name": "Synthwave",
+      "locales": {
+        "fr": "Synthwave",
+        "es": "Synthwave",
+        "de": "Synthwave"
       }
     }
   ]

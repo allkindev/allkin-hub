@@ -541,7 +541,7 @@
       "web": true,
       "ui": true,
       "icon": "icon.svg",
-      "updatedAt": "2026-12-23T08:03:40+01:00",
+      "updatedAt": "2026-12-23T08:46:50+01:00",
       "locales": {
         "en": {
           "name": "Telegram bridge",
@@ -12580,7 +12580,7 @@
     {
       "id": "grounds",
       "name": "Grounds",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "grounds",
       "author": "Allkin",
       "order": 100,
@@ -12710,6 +12710,106 @@
             "es": "Destello",
             "de": "Strahlen"
           }
+        },
+        {
+          "id": "beach",
+          "file": "beach.webp",
+          "name": "Beach",
+          "locales": {
+            "fr": "Plage",
+            "es": "Playa",
+            "de": "Strand"
+          }
+        },
+        {
+          "id": "volcano",
+          "file": "volcano.webp",
+          "name": "Volcano",
+          "locales": {
+            "fr": "Volcan",
+            "es": "Volcán",
+            "de": "Vulkan"
+          }
+        },
+        {
+          "id": "sakura",
+          "file": "sakura.webp",
+          "name": "Cherry blossom",
+          "locales": {
+            "fr": "Cerisiers en fleurs",
+            "es": "Cerezos en flor",
+            "de": "Kirschblüte"
+          }
+        },
+        {
+          "id": "castle",
+          "file": "castle.webp",
+          "name": "Castle",
+          "locales": {
+            "fr": "Château",
+            "es": "Castillo",
+            "de": "Schloss"
+          }
+        },
+        {
+          "id": "moon",
+          "file": "moon.webp",
+          "name": "Moon base",
+          "locales": {
+            "fr": "Base lunaire",
+            "es": "Base lunar",
+            "de": "Mondbasis"
+          }
+        },
+        {
+          "id": "meadow",
+          "file": "meadow.webp",
+          "name": "Meadow",
+          "locales": {
+            "fr": "Prairie",
+            "es": "Pradera",
+            "de": "Wiese"
+          }
+        },
+        {
+          "id": "winter",
+          "file": "winter.webp",
+          "name": "Snowy village",
+          "locales": {
+            "fr": "Village enneigé",
+            "es": "Pueblo nevado",
+            "de": "Winterdorf"
+          }
+        },
+        {
+          "id": "crystals",
+          "file": "crystals.webp",
+          "name": "Crystal cave",
+          "locales": {
+            "fr": "Grotte de cristal",
+            "es": "Cueva de cristal",
+            "de": "Kristallhöhle"
+          }
+        },
+        {
+          "id": "stage",
+          "file": "stage.webp",
+          "name": "Concert",
+          "locales": {
+            "fr": "Concert",
+            "es": "Concierto",
+            "de": "Konzert"
+          }
+        },
+        {
+          "id": "horizon",
+          "file": "horizon.webp",
+          "name": "Synthwave",
+          "locales": {
+            "fr": "Synthwave",
+            "es": "Synthwave",
+            "de": "Synthwave"
+          }
         }
       ],
       "files": [
@@ -12719,9 +12819,19 @@
           "sha256": "41c12fa014380bcd75e8063587b4a0b6f017c9f699eab86951d9d9941860c671"
         },
         {
+          "path": "beach.webp",
+          "size": 25376,
+          "sha256": "37e831df0bd282033414827fcff9a66033e57ef32f0b06c8fcd6b8b140c98a0c"
+        },
+        {
           "path": "burst.webp",
           "size": 43780,
           "sha256": "a0504c7526b8fb5567bef3d7377feff65a350e1cc22b0763fd8afd996fa640e5"
+        },
+        {
+          "path": "castle.webp",
+          "size": 13164,
+          "sha256": "71ad592125f68f70d7225eb3f9245e681f036aeba5d44f52e22b35e2202b94e4"
         },
         {
           "path": "city.webp",
@@ -12732,6 +12842,11 @@
           "path": "clouds.webp",
           "size": 6578,
           "sha256": "3d0968a3724808e2bb69796f7bd0063f52caf59c6088077bb7786ab2b97d4e1b"
+        },
+        {
+          "path": "crystals.webp",
+          "size": 19570,
+          "sha256": "a3362d8b9d15fd25d599ba0cafb3e4628d7f6adcac4df0db77a8092924e223f7"
         },
         {
           "path": "desert.webp",
@@ -12749,9 +12864,24 @@
           "sha256": "013bde4d88234d1f0cf39f369a34b269e2bbdf9628b5e4906a45c402b05b2fb4"
         },
         {
+          "path": "horizon.webp",
+          "size": 28046,
+          "sha256": "35b426bc77f0052bdf0ec27b9fdafa9c08ddd0156362b1a1273fbcd4759859cf"
+        },
+        {
           "path": "library.webp",
           "size": 18022,
           "sha256": "f9c3dee3019e132aec848ae831d010ac99e3295731ae051bf8b372fa87fe83f6"
+        },
+        {
+          "path": "meadow.webp",
+          "size": 22110,
+          "sha256": "1acb251f078dca871afaac80a064af9f16231b67be1e886b8519e4003b19eebd"
+        },
+        {
+          "path": "moon.webp",
+          "size": 13852,
+          "sha256": "0d30d4ca2db958ee0ee93bda819ded25ff5cf97693f0dabb9c22ad1e9511a8e8"
         },
         {
           "path": "mountains.webp",
@@ -12769,9 +12899,29 @@
           "sha256": "f594978191ed80c40526189802e568aff20dd4f011cc70371b6264ab6f3977d4"
         },
         {
+          "path": "sakura.webp",
+          "size": 22490,
+          "sha256": "fbee55472d791cc3c0a34a52d5b3de6d96218e07a36e842b70f9a79187a43ca8"
+        },
+        {
           "path": "servers.webp",
           "size": 29578,
           "sha256": "e68927e06d3dac868457e762fc53e8968087f70646354e9f2fc985e1742fa55d"
+        },
+        {
+          "path": "stage.webp",
+          "size": 21516,
+          "sha256": "83f85ccbc32c16fab63e1194bcc21a466c64680c195d190ccbb4e7e247c2024b"
+        },
+        {
+          "path": "volcano.webp",
+          "size": 14984,
+          "sha256": "459e7e303c451f872833d7c5691595cf079bf9e08a9063e5a1d79119de404466"
+        },
+        {
+          "path": "winter.webp",
+          "size": 19448,
+          "sha256": "8e6b1fbde7340ff3ece8c2ea55fa14ed0f353c5971a6e051584976c74f90c36d"
         }
       ]
     },
