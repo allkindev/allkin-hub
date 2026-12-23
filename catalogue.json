@@ -516,7 +516,7 @@
     {
       "id": "telegram-bridge",
       "name": "Pont Telegram",
-      "version": "1.0.12",
+      "version": "1.0.13",
       "description": "Parlez à vos agents depuis Telegram : plusieurs bots, chacun relié à un ou plusieurs agents, gérés depuis une page dédiée — qui peut leur écrire, quel agent répond, les conversations en cours. Les commandes à valider arrivent avec deux boutons.",
       "author": "Allkin",
       "permissions": [
@@ -541,7 +541,7 @@
       "web": true,
       "ui": true,
       "icon": "icon.svg",
-      "updatedAt": "2026-12-23T07:38:28+01:00",
+      "updatedAt": "2026-12-23T08:03:40+01:00",
       "locales": {
         "en": {
           "name": "Telegram bridge",
@@ -618,12 +618,12 @@
         {
           "path": "plugin.json",
           "size": 9203,
-          "sha256": "936c47a79dff517d6bea7c61a9e46d776e5f3ba1aee497cce6784796ab470fcc"
+          "sha256": "d63f025e480f9fc15ba60c3cd23950b6d02acb87ea0deef5c8da12de9a91cea5"
         },
         {
           "path": "telegram.css",
-          "size": 20406,
-          "sha256": "c0a057bbc86334788c07c250e32fd2a97fe62d9dbfcc496d700344db423f27f2"
+          "size": 20485,
+          "sha256": "dd0f2f64f3f8b68e7441e4842bb9ad4eb16686d3a75bfacedc1adb13569eee21"
         },
         {
           "path": "telegram.js",
