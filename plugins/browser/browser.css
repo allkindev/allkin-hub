@@ -38,7 +38,12 @@
 .brw-view[data-hand="user"] .brw-img { cursor: default; }
 .brw-view[data-hand="agent"] .brw-frame::after { content: ""; position: sticky; display: block; inset: 0; pointer-events: none; }
 .brw-view[data-hand="agent"] .brw-img { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); }
-.brw-img:not([src]) { min-height: 240px; }
+/* No picture yet: no white rectangle, the frame says it waits (1.0.6). */
+.brw-img:not([src]) { display: none; }
+.brw-wait { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-3); color: var(--text-dim); font-size: var(--text-sm); pointer-events: none; }
+.brw-wait-ring { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); border-top-color: var(--accent); animation: brw-spin 0.9s linear infinite; }
+@keyframes brw-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .brw-wait-ring { animation: none; } }
 
 /* The keyboard of the user: out of sight, never out of focus while they have the hand. */
 .brw-keys { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; resize: none; }

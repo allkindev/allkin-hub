@@ -136,6 +136,15 @@ function render(state) {
     el("brw-dialog-dismiss").classList.toggle("hidden", dialog.type === "alert");
   }
   el("brw-closed").classList.add("hidden");
+  // A browser with nothing open: said while the agent has the hand; taken, the address is where one types.
+  const empty = Boolean(state) && (!state.url || state.url === "about:blank") && !dialog;
+  el("brw-empty").classList.toggle("hidden", !(empty && hand !== "user"));
+  if (empty) el("brw-empty-text").textContent = t("plugin.browser.empty.text", { agent: name });
+  if (empty && hand === "user" && !current.emptyFocused) {
+    current.emptyFocused = true;
+    url.focus({ preventScroll: true });
+  }
+  if (!empty) current.emptyFocused = false;
   el("brw-foot-text").textContent = hand === "user" ? t("plugin.browser.keys.hint") : `${t("plugin.browser.live")} · ${size().width} × ${size().height}${current.fps ? ` · ${t("plugin.browser.fps", { n: current.fps })}` : ""}`;
 }
 
@@ -149,12 +158,20 @@ function showClosed() {
     ? t("plugin.browser.closed.text.computer", { agent: agentName(current.agentId), computer: computerName() })
     : t("plugin.browser.closed.text", { agent: agentName(current.agentId) });
   el("brw-dialog").classList.add("hidden");
+  el("brw-empty").classList.add("hidden");
+  waiting(null);
   el("brw-foot-text").textContent = t("plugin.browser.closed.title");
   el("brw-cap-title").textContent = agentName(current.agentId);
   el("brw-cap-note").textContent = t("plugin.browser.closed.title");
 }
 
 /* ---- The socket: frames down, gestures up ------------------------------- */
+
+/** What the frame says while it has no picture: a key of the dictionaries, or null once one is there. */
+function waiting(key) {
+  el("brw-wait").classList.toggle("hidden", !key);
+  if (key) el("brw-wait-text").textContent = t(key);
+}
 
 function openSocket() {
   if (!current || current.ws) return;
@@ -173,6 +190,10 @@ function openSocket() {
     }
     if (msg.type === "frame") {
       el("brw-img").src = `data:image/jpeg;base64,${msg.data}`;
+      if (!current.seen) {
+        current.seen = true;
+        waiting(null);
+      }
       current.frames += 1;
       // The size of the picture: the window's on a PC (the first frame says it, and a resize).
       if (msg.width && msg.height && (current.size?.width !== msg.width || current.size?.height !== msg.height)) {
@@ -190,7 +211,12 @@ function openSocket() {
     current.ws = null;
     // The browser closed (4004): said. Anything else: the page lost its socket, it comes back.
     if (event.code === 4004) showClosed();
-    else if (current.state) current.retry = setTimeout(() => current && !current.ws && void connect(current.path, true), 2000);
+    else if (current.state) {
+      // Said, and tried again: a socket that never opens was a white page nobody explained.
+      current.seen = false;
+      waiting("plugin.browser.lost");
+      current.retry = setTimeout(() => current && !current.ws && void connect(current.path, true), 2000);
+    }
   });
 }
 
@@ -212,6 +238,7 @@ async function connect(path, again = false) {
     const open = status?.open?.find((b) => b.agentId === agentId && (b.computer?.id ?? null) === computerId);
     current = { path, agentId, computerId, computerName: open?.computer?.name ?? null, ws: null, state: null, frames: 0, fps: 0, size: null };
     el("brw-img").removeAttribute("src");
+    waiting("plugin.browser.wait");
     core.renderAgentAvatar?.(el("brw-avatar"), agentId);
     current.fpsTimer = setInterval(() => {
       if (!current) return;
@@ -224,6 +251,7 @@ async function connect(path, again = false) {
     const data = await api(`/api/browser/${encodeURIComponent(agentId)}${query()}`);
     if (!current || current.path !== path) return;
     render(data.state);
+    if (!current.seen && !again) waiting("plugin.browser.wait");
     openSocket();
   } catch {
     if (current && current.path === path) showClosed();
@@ -408,11 +436,13 @@ function bindBar() {
     core.menu(event.currentTarget, items);
   });
   el("brw-hand").addEventListener("click", () => void setHand(current?.state?.hand === "user" ? "agent" : "user"));
+  el("brw-empty-hand").addEventListener("click", () => void setHand("user"));
   el("brw-open").addEventListener("click", async () => {
     if (!current) return;
     el("brw-open").disabled = true;
     try {
       await api(`/api/browser/${encodeURIComponent(current.agentId)}/open${query()}`, { method: "POST" });
+      waiting("plugin.browser.wait");
       await connect(current.path, true);
     } catch (err) {
       toast(t("plugin.browser.error", { error: err.message }), "ko");

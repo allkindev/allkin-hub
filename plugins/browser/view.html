@@ -35,6 +35,22 @@
         <button type="button" class="page-bar-primary" id="brw-hand"></button>
       </div>
 
+      <!-- Before the first picture arrives, and while the socket comes
+           back: said in the frame, never a white rectangle (1.0.6). -->
+      <div class="brw-wait hidden" id="brw-wait"><span class="brw-wait-ring" aria-hidden="true"></span><span id="brw-wait-text"></span></div>
+
+      <!-- A browser that has nothing open yet: said, with the way to use it. -->
+      <div class="brw-overlay hidden" id="brw-empty">
+        <div class="brw-card">
+          <span class="brw-card-icon" data-brw-icon="globe" aria-hidden="true"></span>
+          <h3 data-i18n="plugin.browser.empty.title"></h3>
+          <p id="brw-empty-text"></p>
+          <div class="brw-card-actions">
+            <button type="button" id="brw-empty-hand" data-brw-icon="hand" data-brw-label="plugin.browser.hand.take"></button>
+          </div>
+        </div>
+      </div>
+
       <div class="brw-overlay hidden" id="brw-dialog">
         <div class="brw-card">
           <h3 data-i18n="plugin.browser.dialog.title"></h3>

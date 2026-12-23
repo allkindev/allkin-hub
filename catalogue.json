@@ -4,7 +4,7 @@
     {
       "id": "browser",
       "name": "Navigateur",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "La vue en direct du navigateur de vos agents : un onglet par agent où vous regardez la page qu'il manipule, reprenez la main d'un clic pour vous connecter à un site ou corriger, puis la lui rendez. Les outils du navigateur sont ceux d'Allkin (droit « Navigateur » de la page de l'agent) : cette intégration les montre.",
       "author": "Allkin",
       "permissions": [
@@ -64,13 +64,13 @@
         },
         {
           "path": "browser.css",
-          "size": 6428,
-          "sha256": "54e106779e270cf471b8e113d4049d2b8da1c3406a2dcd5ba16cecb52703b27a"
+          "size": 7043,
+          "sha256": "b643e82c73f5ccd0c6ddc9e55419e14cebf5efa15bd32ecaeb6bcbfa323ef38a"
         },
         {
           "path": "browser.js",
-          "size": 37991,
-          "sha256": "9e1c5c3bb0bc7fe06d6d0ced0bf88dd5e35dce2963d47966bf0d37887c3d16de"
+          "size": 39315,
+          "sha256": "6387f2208e9dd59cd32ce3e20bd815303f737a4b120d7ade39ef30a497d67bfb"
         },
         {
           "path": "icon.svg",
@@ -79,18 +79,18 @@
         },
         {
           "path": "locales.js",
-          "size": 11106,
-          "sha256": "cdef62739bbe33c7ab8d8ac4dfbefd5036c8d5e6685a4076ee156f11254d9052"
+          "size": 12509,
+          "sha256": "4161084cd8afaded68da78d232014699c310760452c9315bda4d5fe834f34d48"
         },
         {
           "path": "plugin.json",
           "size": 2476,
-          "sha256": "b3395c5491049f2046374cdebc56f974e77c61e153f8748550cc21679ce9d391"
+          "sha256": "a428f963071672dbdec2ebc21280207bea2e73b896da98fd7701db92fff8440d"
         },
         {
           "path": "view.html",
-          "size": 4615,
-          "sha256": "071dbf192690f84e26470fd57c0136090e390265c5d9817300df24db02057b7b"
+          "size": 5468,
+          "sha256": "fdbd785acd5f5447f94bf50ed5f09dd0e38636cb2a951a84d035003ba480d165"
         }
       ]
     },
@@ -12584,7 +12584,7 @@
       "kind": "grounds",
       "author": "Allkin",
       "order": 100,
-      "updatedAt": "2026-12-22T12:49:21+01:00",
+      "updatedAt": "2026-12-23T12:51:33+01:00",
       "locales": {
         "fr": "Décors",
         "es": "Fondos",
